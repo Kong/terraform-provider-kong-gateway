@@ -17,7 +17,11 @@ resource "kong-gateway_plugin_graphql_proxy_cache_advanced" "my_plugingraphqlpro
   condition = "...my_condition..."
   config = {
     bypass_on_err = false
+    cache_control = false
     cache_ttl     = 9
+    content_type = [
+      "..."
+    ]
     memory = {
       dictionary_name = "...my_dictionary_name..."
     }
@@ -91,6 +95,9 @@ resource "kong-gateway_plugin_graphql_proxy_cache_advanced" "my_plugingraphqlpro
       ssl_verify        = false
       username          = "...my_username..."
     }
+    response_code = [
+      204
+    ]
     strategy = "memory"
     vary_headers = [
       "..."
@@ -158,7 +165,7 @@ resource "kong-gateway_plugin_graphql_proxy_cache_advanced" "my_plugingraphqlpro
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -166,9 +173,12 @@ resource "kong-gateway_plugin_graphql_proxy_cache_advanced" "my_plugingraphqlpro
 Optional:
 
 - `bypass_on_err` (Boolean) Unhandled errors while trying to retrieve a cache entry (such as redis down) are resolved with `Bypass`, with the request going upstream.
+- `cache_control` (Boolean) When enabled, respect the Cache-Control behaviors defined in RFC7234.
 - `cache_ttl` (Number) TTL in seconds of cache entities. Must be a value greater than 0.
+- `content_type` (List of String) Upstream response content types considered cacheable. The plugin matches each specified value's type, subtype, and parameters exactly.
 - `memory` (Attributes) (see [below for nested schema](#nestedatt--config--memory))
 - `redis` (Attributes) (see [below for nested schema](#nestedatt--config--redis))
+- `response_code` (List of Number) Upstream response status code considered cacheable.
 - `strategy` (String) The backing data store in which to hold cached entities. Accepted value is `memory`. must be one of ["memory", "redis"]
 - `vary_headers` (List of String) Relevant headers considered for the cache key. If undefined, none of the headers are taken into consideration.
 

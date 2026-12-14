@@ -381,7 +381,7 @@ resource "kong-gateway_plugin_ai_proxy_advanced" "my_pluginaiproxyadvanced" {
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -421,8 +421,8 @@ Optional:
 Optional:
 
 - `allow_override` (Boolean) If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
-- `aws_access_key_id` (String) Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
-- `aws_secret_access_key` (String) Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+- `aws_access_key_id` (String) Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
+- `aws_secret_access_key` (String) Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 - `azure_client_id` (String) If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 - `azure_client_secret` (String) If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client secret.
 - `azure_tenant_id` (String) If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the tenant ID.
@@ -633,17 +633,17 @@ Optional:
 Optional:
 
 - `algorithm` (String) Which load balancing algorithm to use. must be one of ["consistent-hashing", "least-connections", "lowest-latency", "lowest-usage", "priority", "round-robin", "semantic"]
-- `connect_timeout` (Number)
+- `connect_timeout` (Number) The timeout, in milliseconds, to connect to a target. The plugin ignores the `connect_timeout` value of the Gateway Service.
 - `fail_timeout` (Number) The period of time (in milliseconds) the target will be considered unavailable after the number of unsuccessful attempts reaches `max_fails`.
 - `failover_criteria` (List of String) Specifies in which cases an upstream response should be failover to the next target. Each option in the array is equivalent to the function of http://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream
 - `hash_on_header` (String) The header to use for consistent-hashing.
 - `latency_strategy` (String) What metrics to use for latency. Available values are: `tpot` (time-per-output-token) and `e2e`. must be one of ["e2e", "tpot"]
 - `max_fails` (Number) Number of unsuccessful attempts to communicate with a target that should occur in the duration defined by `fail_timeout` before the target is considered unavailable. The zero value disables the circuit breaker. What is considered an unsuccessful attempt is defined by `failover_criteria`. Note the cases of `error`, `timeout` and `invalid_header` are always considered unsuccessful attempts, while the cases of `http_403` and `http_404` are never considered unsuccessful attempts.
-- `read_timeout` (Number)
-- `retries` (Number) The number of retries to execute upon failure to proxy.
+- `read_timeout` (Number) The timeout, in milliseconds, between two successive read operations from a target. The plugin ignores the `read_timeout` value of the Gateway Service.
+- `retries` (Number) The number of retries to execute upon failure to proxy. The plugin ignores the `retries` value of the Gateway Service. Retries also apply when the plugin has only one target. A request that uses a non-idempotent method, such as POST, is retried only if `non_idempotent` is in `failover_criteria`.
 - `slots` (Number) The number of slots in the load balancer algorithm.
 - `tokens_count_strategy` (String) What tokens to use for usage calculation. Available values are: `total_tokens` `prompt_tokens`, `completion_tokens` and `cost`. must be one of ["completion-tokens", "cost", "llm-accuracy", "prompt-tokens", "total-tokens"]
-- `write_timeout` (Number)
+- `write_timeout` (Number) The timeout, in milliseconds, between two successive write operations to a target. The plugin ignores the `write_timeout` value of the Gateway Service.
 
 
 <a id="nestedatt--config--embeddings"></a>
@@ -660,8 +660,8 @@ Optional:
 Optional:
 
 - `allow_override` (Boolean) If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
-- `aws_access_key_id` (String) Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
-- `aws_secret_access_key` (String) Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+- `aws_access_key_id` (String) Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
+- `aws_secret_access_key` (String) Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 - `azure_client_id` (String) If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 - `azure_client_secret` (String) If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client secret.
 - `azure_tenant_id` (String) If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the tenant ID.

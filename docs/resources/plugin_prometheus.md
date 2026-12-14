@@ -18,6 +18,7 @@ resource "kong-gateway_plugin_prometheus" "my_pluginprometheus" {
   config = {
     ai_metrics              = true
     bandwidth_metrics       = true
+    config_risk_metrics     = false
     latency_metrics         = true
     per_consumer            = false
     status_code_metrics     = true
@@ -86,15 +87,16 @@ resource "kong-gateway_plugin_prometheus" "my_pluginprometheus" {
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
 
 Optional:
 
-- `ai_metrics` (Boolean) A boolean value that determines if ai metrics should be collected. If enabled, the `ai_llm_requests_total`, `ai_llm_cost_total` and `ai_llm_tokens_total` metrics will be exported.
+- `ai_metrics` (Boolean) A boolean value that determines if AI metrics should be collected. If enabled, the `ai_llm_requests_total`, `ai_llm_cost_total`, and `ai_llm_tokens_total` metrics will be exported. Additionally, if AI MCP plugins are used, MCP-related metrics like `kong_ai_mcp_response_body_size_bytes`, `kong_ai_mcp_latency_ms`, and `kong_ai_mcp_error_total` will also be exported.
 - `bandwidth_metrics` (Boolean) A boolean value that determines if bandwidth metrics should be collected. If enabled, `bandwidth_bytes` and `stream_sessions_total` metrics will be exported.
+- `config_risk_metrics` (Boolean) A boolean value that determines if configuration risk metrics, such as `config_risk_active`, are exported on nodes where `config_risk_detection` is on. If any instance of this plugin enables it, the metrics count the findings of all workspaces. The Status API, which has no authentication, also serves them. A control plane and a node without proxy listeners read this option from the database, after their first configuration risk scan.
 - `latency_metrics` (Boolean) A boolean value that determines if latency metrics should be collected. If enabled, `kong_latency_ms`, `upstream_latency_ms` and `request_latency_ms` metrics will be exported.
 - `per_consumer` (Boolean) A boolean value that determines if per-consumer metrics should be collected. If enabled, the `kong_http_requests_total` and `kong_bandwidth_bytes` metrics fill in the consumer label when available.
 - `status_code_metrics` (Boolean) A boolean value that determines if status code metrics should be collected. If enabled, `http_requests_total`, `stream_sessions_total` metrics will be exported.

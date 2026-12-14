@@ -12,7 +12,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -74,6 +76,11 @@ func (r *PluginForwardProxyResource) Schema(ctx context.Context, req resource.Sc
 				Computed: true,
 				Optional: true,
 				Attributes: map[string]schema.Attribute{
+					"allow_response_buffering": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Whether to buffer the proxied response so that response-phase plugins and the PDK can read it. When unset or false, the plugin streams the response and the response phase does not run. When true and a plugin on the route needs the response body, Kong buffers the whole response in memory and runs the response phase over it. Event-stream responses are always streamed, because they never end. Do not turn this option on for an upstream that streams its responses.`,
+					},
 					"auth_password": schema.StringAttribute{
 						Computed: true,
 						Optional: true,
@@ -122,6 +129,22 @@ func (r *PluginForwardProxyResource) Schema(ctx context.Context, req resource.Sc
 						Computed:    true,
 						Optional:    true,
 						Description: `Whether the server certificate will be verified. When ca_certificates is configured, those certificates are used for verification. Otherwise, verification uses the CA certificates specified in lua_ssl_trusted_certificate.`,
+					},
+					"keepalive_idle_timeout": schema.Int64Attribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `The maximum time, in milliseconds, that an upstream connection stays in the connection pool. Set ` + "`" + `0` + "`" + ` to close the connection after each response, which stops connection reuse. Use a low value, or ` + "`" + `0` + "`" + `, when a component on the path to the upstream server drops idle connections without a TCP close. When unset, the ` + "`" + `lua_socket_keepalive_timeout` + "`" + ` NGINX directive decides the value.`,
+						Validators: []validator.Int64{
+							int64validator.Between(0, 2147483646),
+						},
+					},
+					"keepalive_pool_size": schema.Int64Attribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `The maximum number of upstream connections that the connection pool keeps. When unset, the ` + "`" + `lua_socket_pool_size` + "`" + ` NGINX directive decides the value.`,
+						Validators: []validator.Int64{
+							int64validator.Between(1, 2147483646),
+						},
 					},
 					"proxy_scheme": schema.StringAttribute{
 						Computed:    true,
@@ -276,10 +299,13 @@ func (r *PluginForwardProxyResource) Schema(ctx context.Context, req resource.Sc
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

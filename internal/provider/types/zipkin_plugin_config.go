@@ -22,7 +22,7 @@ type ZipkinPluginConfig struct {
 	ReadTimeout                  types.Int64   `tfsdk:"read_timeout"`
 	SampleRatio                  types.Float64 `tfsdk:"sample_ratio"`
 	SendTimeout                  types.Int64   `tfsdk:"send_timeout"`
-	StaticTags                   []StaticTags  `tfsdk:"static_tags"`
+	StaticTags                   []Dimensions  `tfsdk:"static_tags"`
 	TagsHeader                   types.String  `tfsdk:"tags_header"`
 	TraceidByteCount             types.Int64   `tfsdk:"traceid_byte_count"`
 }

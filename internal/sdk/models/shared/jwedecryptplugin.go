@@ -131,6 +131,8 @@ type JweDecryptPluginConfig struct {
 	LookupHeaderName *string `json:"lookup_header_name,omitempty"`
 	// Defines how the plugin behaves in cases where no token was found in the request. When using `strict` mode, the request requires a token to be present and subsequently raise an error if none could be found.
 	Strict *bool `json:"strict,omitempty"`
+	// Defines how the plugin behaves when the JWK algorithm doesn't match the JWE header algorithm, or when an RSA key used with `RSA-OAEP`, `RSA-OAEP-256`, `RSA-OAEP-384`, or `RSA-OAEP-512` is smaller than 2048 bits. When `false` (default), the plugin logs a warning and continues to decrypt the token. When `true`, the plugin rejects the request with an HTTP 403 response.
+	StrictKeyCheck *bool `json:"strict_key_check,omitempty"`
 }
 
 func (j JweDecryptPluginConfig) MarshalJSON() ([]byte, error) {
@@ -170,6 +172,13 @@ func (j *JweDecryptPluginConfig) GetStrict() *bool {
 		return nil
 	}
 	return j.Strict
+}
+
+func (j *JweDecryptPluginConfig) GetStrictKeyCheck() *bool {
+	if j == nil {
+		return nil
+	}
+	return j.StrictKeyCheck
 }
 
 type JweDecryptPluginProtocols string

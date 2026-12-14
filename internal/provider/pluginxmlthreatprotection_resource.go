@@ -13,7 +13,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -193,6 +195,11 @@ func (r *PluginXMLThreatProtectionResource) Schema(ctx context.Context, req reso
 						Optional:    true,
 						Description: `Maximum size of the prefix. This applies to tags and attributes. This value is required if parsing is namespace-aware.`,
 					},
+					"scan_multipart_parts": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Inspect the XML parts of multipart requests. When true, the plugin parses a multipart request body and validates each part whose content type matches ` + "`" + `checked_content_types` + "`" + `, including the parts of nested multipart bodies and the parts that have no name. The plugin does not reject the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response.`,
+					},
 					"text": schema.Int64Attribute{
 						Computed:    true,
 						Optional:    true,
@@ -331,10 +338,13 @@ func (r *PluginXMLThreatProtectionResource) Schema(ctx context.Context, req reso
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

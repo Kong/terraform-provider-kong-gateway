@@ -222,6 +222,18 @@ const (
 func (e KeyAuthEncPluginProtocols) ToPointer() *KeyAuthEncPluginProtocols {
 	return &e
 }
+
+// KeyAuthEncPluginProtocolsValues returns every known KeyAuthEncPluginProtocols value in schema order.
+func KeyAuthEncPluginProtocolsValues() []KeyAuthEncPluginProtocols {
+	return []KeyAuthEncPluginProtocols{
+		KeyAuthEncPluginProtocolsGrpc,
+		KeyAuthEncPluginProtocolsGrpcs,
+		KeyAuthEncPluginProtocolsHTTP,
+		KeyAuthEncPluginProtocolsHTTPS,
+		KeyAuthEncPluginProtocolsWs,
+		KeyAuthEncPluginProtocolsWss,
+	}
+}
 func (e *KeyAuthEncPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

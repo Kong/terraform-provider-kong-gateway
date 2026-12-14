@@ -133,6 +133,15 @@ const (
 func (e JSONTypes) ToPointer() *JSONTypes {
 	return &e
 }
+
+// JSONTypesValues returns every known JSONTypes value in schema order.
+func JSONTypesValues() []JSONTypes {
+	return []JSONTypes{
+		JSONTypesBoolean,
+		JSONTypesNumber,
+		JSONTypesString,
+	}
+}
 func (e *JSONTypes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -229,6 +238,15 @@ const (
 
 func (e RequestTransformerAdvancedPluginJSONTypes) ToPointer() *RequestTransformerAdvancedPluginJSONTypes {
 	return &e
+}
+
+// RequestTransformerAdvancedPluginJSONTypesValues returns every known RequestTransformerAdvancedPluginJSONTypes value in schema order.
+func RequestTransformerAdvancedPluginJSONTypesValues() []RequestTransformerAdvancedPluginJSONTypes {
+	return []RequestTransformerAdvancedPluginJSONTypes{
+		RequestTransformerAdvancedPluginJSONTypesBoolean,
+		RequestTransformerAdvancedPluginJSONTypesNumber,
+		RequestTransformerAdvancedPluginJSONTypesString,
+	}
 }
 func (e *RequestTransformerAdvancedPluginJSONTypes) UnmarshalJSON(data []byte) error {
 	var v string
@@ -380,6 +398,15 @@ const (
 
 func (e RequestTransformerAdvancedPluginConfigJSONTypes) ToPointer() *RequestTransformerAdvancedPluginConfigJSONTypes {
 	return &e
+}
+
+// RequestTransformerAdvancedPluginConfigJSONTypesValues returns every known RequestTransformerAdvancedPluginConfigJSONTypes value in schema order.
+func RequestTransformerAdvancedPluginConfigJSONTypesValues() []RequestTransformerAdvancedPluginConfigJSONTypes {
+	return []RequestTransformerAdvancedPluginConfigJSONTypes{
+		RequestTransformerAdvancedPluginConfigJSONTypesBoolean,
+		RequestTransformerAdvancedPluginConfigJSONTypesNumber,
+		RequestTransformerAdvancedPluginConfigJSONTypesString,
+	}
 }
 func (e *RequestTransformerAdvancedPluginConfigJSONTypes) UnmarshalJSON(data []byte) error {
 	var v string
@@ -599,6 +626,16 @@ const (
 
 func (e RequestTransformerAdvancedPluginProtocols) ToPointer() *RequestTransformerAdvancedPluginProtocols {
 	return &e
+}
+
+// RequestTransformerAdvancedPluginProtocolsValues returns every known RequestTransformerAdvancedPluginProtocols value in schema order.
+func RequestTransformerAdvancedPluginProtocolsValues() []RequestTransformerAdvancedPluginProtocols {
+	return []RequestTransformerAdvancedPluginProtocols{
+		RequestTransformerAdvancedPluginProtocolsGrpc,
+		RequestTransformerAdvancedPluginProtocolsGrpcs,
+		RequestTransformerAdvancedPluginProtocolsHTTP,
+		RequestTransformerAdvancedPluginProtocolsHTTPS,
+	}
 }
 func (e *RequestTransformerAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

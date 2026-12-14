@@ -132,6 +132,14 @@ const (
 func (e Scope) ToPointer() *Scope {
 	return &e
 }
+
+// ScopeValues returns every known Scope value in schema order.
+func ScopeValues() []Scope {
+	return []Scope{
+		ScopeCp,
+		ScopeRealm,
+	}
+}
 func (e *Scope) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -344,6 +352,18 @@ const (
 
 func (e KeyAuthPluginProtocols) ToPointer() *KeyAuthPluginProtocols {
 	return &e
+}
+
+// KeyAuthPluginProtocolsValues returns every known KeyAuthPluginProtocols value in schema order.
+func KeyAuthPluginProtocolsValues() []KeyAuthPluginProtocols {
+	return []KeyAuthPluginProtocols{
+		KeyAuthPluginProtocolsGrpc,
+		KeyAuthPluginProtocolsGrpcs,
+		KeyAuthPluginProtocolsHTTP,
+		KeyAuthPluginProtocolsHTTPS,
+		KeyAuthPluginProtocolsWs,
+		KeyAuthPluginProtocolsWss,
+	}
 }
 func (e *KeyAuthPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -135,6 +135,16 @@ const (
 func (e KafkaLogPluginMechanism) ToPointer() *KafkaLogPluginMechanism {
 	return &e
 }
+
+// KafkaLogPluginMechanismValues returns every known KafkaLogPluginMechanism value in schema order.
+func KafkaLogPluginMechanismValues() []KafkaLogPluginMechanism {
+	return []KafkaLogPluginMechanism{
+		KafkaLogPluginMechanismOauthbearer,
+		KafkaLogPluginMechanismPlain,
+		KafkaLogPluginMechanismScramSha256,
+		KafkaLogPluginMechanismScramSha512,
+	}
+}
 func (e *KafkaLogPluginMechanism) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -233,6 +243,13 @@ const (
 
 func (e KafkaLogPluginStrategy) ToPointer() *KafkaLogPluginStrategy {
 	return &e
+}
+
+// KafkaLogPluginStrategyValues returns every known KafkaLogPluginStrategy value in schema order.
+func KafkaLogPluginStrategyValues() []KafkaLogPluginStrategy {
+	return []KafkaLogPluginStrategy{
+		KafkaLogPluginStrategySasl,
+	}
 }
 func (e *KafkaLogPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -361,6 +378,16 @@ const (
 func (e KafkaLogPluginCompressionType) ToPointer() *KafkaLogPluginCompressionType {
 	return &e
 }
+
+// KafkaLogPluginCompressionTypeValues returns every known KafkaLogPluginCompressionType value in schema order.
+func KafkaLogPluginCompressionTypeValues() []KafkaLogPluginCompressionType {
+	return []KafkaLogPluginCompressionType{
+		KafkaLogPluginCompressionTypeGzip,
+		KafkaLogPluginCompressionTypeLz4,
+		KafkaLogPluginCompressionTypeNone,
+		KafkaLogPluginCompressionTypeSnappy,
+	}
+}
 func (e *KafkaLogPluginCompressionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -392,6 +419,15 @@ const (
 
 func (e KafkaLogPluginProducerRequestAcks) ToPointer() *KafkaLogPluginProducerRequestAcks {
 	return &e
+}
+
+// KafkaLogPluginProducerRequestAcksValues returns every known KafkaLogPluginProducerRequestAcks value in schema order.
+func KafkaLogPluginProducerRequestAcksValues() []KafkaLogPluginProducerRequestAcks {
+	return []KafkaLogPluginProducerRequestAcks{
+		KafkaLogPluginProducerRequestAcksMinus1,
+		KafkaLogPluginProducerRequestAcksZero,
+		KafkaLogPluginProducerRequestAcksOne,
+	}
 }
 func (e *KafkaLogPluginProducerRequestAcks) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -453,6 +489,15 @@ const (
 func (e KafkaLogPluginMode) ToPointer() *KafkaLogPluginMode {
 	return &e
 }
+
+// KafkaLogPluginModeValues returns every known KafkaLogPluginMode value in schema order.
+func KafkaLogPluginModeValues() []KafkaLogPluginMode {
+	return []KafkaLogPluginMode{
+		KafkaLogPluginModeBasic,
+		KafkaLogPluginModeNone,
+		KafkaLogPluginModeOauth2,
+	}
+}
 func (e *KafkaLogPluginMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -481,6 +526,14 @@ const (
 
 func (e KafkaLogPluginGrantType) ToPointer() *KafkaLogPluginGrantType {
 	return &e
+}
+
+// KafkaLogPluginGrantTypeValues returns every known KafkaLogPluginGrantType value in schema order.
+func KafkaLogPluginGrantTypeValues() []KafkaLogPluginGrantType {
+	return []KafkaLogPluginGrantType{
+		KafkaLogPluginGrantTypeClientCredentials,
+		KafkaLogPluginGrantTypePassword,
+	}
 }
 func (e *KafkaLogPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -618,6 +671,16 @@ const (
 func (e KafkaLogPluginAuthMethod) ToPointer() *KafkaLogPluginAuthMethod {
 	return &e
 }
+
+// KafkaLogPluginAuthMethodValues returns every known KafkaLogPluginAuthMethod value in schema order.
+func KafkaLogPluginAuthMethodValues() []KafkaLogPluginAuthMethod {
+	return []KafkaLogPluginAuthMethod{
+		KafkaLogPluginAuthMethodClientSecretBasic,
+		KafkaLogPluginAuthMethodClientSecretJwt,
+		KafkaLogPluginAuthMethodClientSecretPost,
+		KafkaLogPluginAuthMethodNone,
+	}
+}
 func (e *KafkaLogPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -648,6 +711,14 @@ const (
 
 func (e KafkaLogPluginClientSecretJwtAlg) ToPointer() *KafkaLogPluginClientSecretJwtAlg {
 	return &e
+}
+
+// KafkaLogPluginClientSecretJwtAlgValues returns every known KafkaLogPluginClientSecretJwtAlg value in schema order.
+func KafkaLogPluginClientSecretJwtAlgValues() []KafkaLogPluginClientSecretJwtAlg {
+	return []KafkaLogPluginClientSecretJwtAlg{
+		KafkaLogPluginClientSecretJwtAlgHs256,
+		KafkaLogPluginClientSecretJwtAlgHs512,
+	}
 }
 func (e *KafkaLogPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
@@ -857,6 +928,14 @@ const (
 func (e KafkaLogPluginPayloadEncoding) ToPointer() *KafkaLogPluginPayloadEncoding {
 	return &e
 }
+
+// KafkaLogPluginPayloadEncodingValues returns every known KafkaLogPluginPayloadEncoding value in schema order.
+func KafkaLogPluginPayloadEncodingValues() []KafkaLogPluginPayloadEncoding {
+	return []KafkaLogPluginPayloadEncoding{
+		KafkaLogPluginPayloadEncodingAvroJSON,
+		KafkaLogPluginPayloadEncodingSimpleJSON,
+	}
+}
 func (e *KafkaLogPluginPayloadEncoding) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -924,6 +1003,14 @@ const (
 
 func (e KafkaLogPluginConfigPayloadEncoding) ToPointer() *KafkaLogPluginConfigPayloadEncoding {
 	return &e
+}
+
+// KafkaLogPluginConfigPayloadEncodingValues returns every known KafkaLogPluginConfigPayloadEncoding value in schema order.
+func KafkaLogPluginConfigPayloadEncodingValues() []KafkaLogPluginConfigPayloadEncoding {
+	return []KafkaLogPluginConfigPayloadEncoding{
+		KafkaLogPluginConfigPayloadEncodingAvroJSON,
+		KafkaLogPluginConfigPayloadEncodingSimpleJSON,
+	}
 }
 func (e *KafkaLogPluginConfigPayloadEncoding) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1355,6 +1442,18 @@ const (
 
 func (e KafkaLogPluginProtocols) ToPointer() *KafkaLogPluginProtocols {
 	return &e
+}
+
+// KafkaLogPluginProtocolsValues returns every known KafkaLogPluginProtocols value in schema order.
+func KafkaLogPluginProtocolsValues() []KafkaLogPluginProtocols {
+	return []KafkaLogPluginProtocols{
+		KafkaLogPluginProtocolsGrpc,
+		KafkaLogPluginProtocolsGrpcs,
+		KafkaLogPluginProtocolsHTTP,
+		KafkaLogPluginProtocolsHTTPS,
+		KafkaLogPluginProtocolsWs,
+		KafkaLogPluginProtocolsWss,
+	}
 }
 func (e *KafkaLogPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

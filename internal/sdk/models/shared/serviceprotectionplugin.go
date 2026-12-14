@@ -135,6 +135,16 @@ const (
 func (e ServiceProtectionPluginAuthProvider) ToPointer() *ServiceProtectionPluginAuthProvider {
 	return &e
 }
+
+// ServiceProtectionPluginAuthProviderValues returns every known ServiceProtectionPluginAuthProvider value in schema order.
+func ServiceProtectionPluginAuthProviderValues() []ServiceProtectionPluginAuthProvider {
+	return []ServiceProtectionPluginAuthProvider{
+		ServiceProtectionPluginAuthProviderAws,
+		ServiceProtectionPluginAuthProviderAzure,
+		ServiceProtectionPluginAuthProviderGcp,
+		ServiceProtectionPluginAuthProviderOauth,
+	}
+}
 func (e *ServiceProtectionPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -167,6 +177,15 @@ const (
 func (e ServiceProtectionPluginAuthMethod) ToPointer() *ServiceProtectionPluginAuthMethod {
 	return &e
 }
+
+// ServiceProtectionPluginAuthMethodValues returns every known ServiceProtectionPluginAuthMethod value in schema order.
+func ServiceProtectionPluginAuthMethodValues() []ServiceProtectionPluginAuthMethod {
+	return []ServiceProtectionPluginAuthMethod{
+		ServiceProtectionPluginAuthMethodClientSecretBasic,
+		ServiceProtectionPluginAuthMethodClientSecretJwt,
+		ServiceProtectionPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *ServiceProtectionPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -196,6 +215,14 @@ const (
 func (e ServiceProtectionPluginClientSecretJwtAlg) ToPointer() *ServiceProtectionPluginClientSecretJwtAlg {
 	return &e
 }
+
+// ServiceProtectionPluginClientSecretJwtAlgValues returns every known ServiceProtectionPluginClientSecretJwtAlg value in schema order.
+func ServiceProtectionPluginClientSecretJwtAlgValues() []ServiceProtectionPluginClientSecretJwtAlg {
+	return []ServiceProtectionPluginClientSecretJwtAlg{
+		ServiceProtectionPluginClientSecretJwtAlgHs256,
+		ServiceProtectionPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *ServiceProtectionPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -222,6 +249,14 @@ const (
 
 func (e ServiceProtectionPluginGrantType) ToPointer() *ServiceProtectionPluginGrantType {
 	return &e
+}
+
+// ServiceProtectionPluginGrantTypeValues returns every known ServiceProtectionPluginGrantType value in schema order.
+func ServiceProtectionPluginGrantTypeValues() []ServiceProtectionPluginGrantType {
+	return []ServiceProtectionPluginGrantType{
+		ServiceProtectionPluginGrantTypeClientCredentials,
+		ServiceProtectionPluginGrantTypePassword,
+	}
 }
 func (e *ServiceProtectionPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -597,6 +632,15 @@ const (
 func (e ServiceProtectionPluginSentinelRole) ToPointer() *ServiceProtectionPluginSentinelRole {
 	return &e
 }
+
+// ServiceProtectionPluginSentinelRoleValues returns every known ServiceProtectionPluginSentinelRole value in schema order.
+func ServiceProtectionPluginSentinelRoleValues() []ServiceProtectionPluginSentinelRole {
+	return []ServiceProtectionPluginSentinelRole{
+		ServiceProtectionPluginSentinelRoleAny,
+		ServiceProtectionPluginSentinelRoleMaster,
+		ServiceProtectionPluginSentinelRoleSlave,
+	}
+}
 func (e *ServiceProtectionPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -839,6 +883,15 @@ const (
 func (e ServiceProtectionPluginStrategy) ToPointer() *ServiceProtectionPluginStrategy {
 	return &e
 }
+
+// ServiceProtectionPluginStrategyValues returns every known ServiceProtectionPluginStrategy value in schema order.
+func ServiceProtectionPluginStrategyValues() []ServiceProtectionPluginStrategy {
+	return []ServiceProtectionPluginStrategy{
+		ServiceProtectionPluginStrategyCluster,
+		ServiceProtectionPluginStrategyLocal,
+		ServiceProtectionPluginStrategyRedis,
+	}
+}
 func (e *ServiceProtectionPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -867,6 +920,14 @@ const (
 
 func (e ServiceProtectionPluginWindowType) ToPointer() *ServiceProtectionPluginWindowType {
 	return &e
+}
+
+// ServiceProtectionPluginWindowTypeValues returns every known ServiceProtectionPluginWindowType value in schema order.
+func ServiceProtectionPluginWindowTypeValues() []ServiceProtectionPluginWindowType {
+	return []ServiceProtectionPluginWindowType{
+		ServiceProtectionPluginWindowTypeFixed,
+		ServiceProtectionPluginWindowTypeSliding,
+	}
 }
 func (e *ServiceProtectionPluginWindowType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1034,6 +1095,16 @@ const (
 
 func (e ServiceProtectionPluginProtocols) ToPointer() *ServiceProtectionPluginProtocols {
 	return &e
+}
+
+// ServiceProtectionPluginProtocolsValues returns every known ServiceProtectionPluginProtocols value in schema order.
+func ServiceProtectionPluginProtocolsValues() []ServiceProtectionPluginProtocols {
+	return []ServiceProtectionPluginProtocols{
+		ServiceProtectionPluginProtocolsGrpc,
+		ServiceProtectionPluginProtocolsGrpcs,
+		ServiceProtectionPluginProtocolsHTTP,
+		ServiceProtectionPluginProtocolsHTTPS,
+	}
 }
 func (e *ServiceProtectionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

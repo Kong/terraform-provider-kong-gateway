@@ -158,6 +158,17 @@ const (
 func (e RequestMethod) ToPointer() *RequestMethod {
 	return &e
 }
+
+// RequestMethodValues returns every known RequestMethod value in schema order.
+func RequestMethodValues() []RequestMethod {
+	return []RequestMethod{
+		RequestMethodGet,
+		RequestMethodHead,
+		RequestMethodPatch,
+		RequestMethodPost,
+		RequestMethodPut,
+	}
+}
 func (e *RequestMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -228,6 +239,13 @@ const (
 
 func (e ProxyCachePluginStrategy) ToPointer() *ProxyCachePluginStrategy {
 	return &e
+}
+
+// ProxyCachePluginStrategyValues returns every known ProxyCachePluginStrategy value in schema order.
+func ProxyCachePluginStrategyValues() []ProxyCachePluginStrategy {
+	return []ProxyCachePluginStrategy{
+		ProxyCachePluginStrategyMemory,
+	}
 }
 func (e *ProxyCachePluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -436,6 +454,22 @@ const (
 
 func (e ProxyCachePluginProtocols) ToPointer() *ProxyCachePluginProtocols {
 	return &e
+}
+
+// ProxyCachePluginProtocolsValues returns every known ProxyCachePluginProtocols value in schema order.
+func ProxyCachePluginProtocolsValues() []ProxyCachePluginProtocols {
+	return []ProxyCachePluginProtocols{
+		ProxyCachePluginProtocolsGrpc,
+		ProxyCachePluginProtocolsGrpcs,
+		ProxyCachePluginProtocolsHTTP,
+		ProxyCachePluginProtocolsHTTPS,
+		ProxyCachePluginProtocolsTCP,
+		ProxyCachePluginProtocolsTLS,
+		ProxyCachePluginProtocolsTLSPassthrough,
+		ProxyCachePluginProtocolsUDP,
+		ProxyCachePluginProtocolsWs,
+		ProxyCachePluginProtocolsWss,
+	}
 }
 func (e *ProxyCachePluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

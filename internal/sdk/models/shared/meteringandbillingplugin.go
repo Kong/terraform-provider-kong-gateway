@@ -133,6 +133,14 @@ const (
 func (e Source) ToPointer() *Source {
 	return &e
 }
+
+// SourceValues returns every known Source value in schema order.
+func SourceValues() []Source {
+	return []Source{
+		SourceHeader,
+		SourceQuery,
+	}
+}
 func (e *Source) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -200,6 +208,14 @@ const (
 
 func (e MeteringAndBillingPluginConcurrencyLimit) ToPointer() *MeteringAndBillingPluginConcurrencyLimit {
 	return &e
+}
+
+// MeteringAndBillingPluginConcurrencyLimitValues returns every known MeteringAndBillingPluginConcurrencyLimit value in schema order.
+func MeteringAndBillingPluginConcurrencyLimitValues() []MeteringAndBillingPluginConcurrencyLimit {
+	return []MeteringAndBillingPluginConcurrencyLimit{
+		MeteringAndBillingPluginConcurrencyLimitMinus1,
+		MeteringAndBillingPluginConcurrencyLimitOne,
+	}
 }
 func (e *MeteringAndBillingPluginConcurrencyLimit) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -333,6 +349,16 @@ const (
 
 func (e MeteringAndBillingPluginLookUpValueIn) ToPointer() *MeteringAndBillingPluginLookUpValueIn {
 	return &e
+}
+
+// MeteringAndBillingPluginLookUpValueInValues returns every known MeteringAndBillingPluginLookUpValueIn value in schema order.
+func MeteringAndBillingPluginLookUpValueInValues() []MeteringAndBillingPluginLookUpValueIn {
+	return []MeteringAndBillingPluginLookUpValueIn{
+		MeteringAndBillingPluginLookUpValueInApplication,
+		MeteringAndBillingPluginLookUpValueInConsumer,
+		MeteringAndBillingPluginLookUpValueInHeader,
+		MeteringAndBillingPluginLookUpValueInQuery,
+	}
 }
 func (e *MeteringAndBillingPluginLookUpValueIn) UnmarshalJSON(data []byte) error {
 	var v string
@@ -540,6 +566,22 @@ const (
 
 func (e MeteringAndBillingPluginProtocols) ToPointer() *MeteringAndBillingPluginProtocols {
 	return &e
+}
+
+// MeteringAndBillingPluginProtocolsValues returns every known MeteringAndBillingPluginProtocols value in schema order.
+func MeteringAndBillingPluginProtocolsValues() []MeteringAndBillingPluginProtocols {
+	return []MeteringAndBillingPluginProtocols{
+		MeteringAndBillingPluginProtocolsGrpc,
+		MeteringAndBillingPluginProtocolsGrpcs,
+		MeteringAndBillingPluginProtocolsHTTP,
+		MeteringAndBillingPluginProtocolsHTTPS,
+		MeteringAndBillingPluginProtocolsTCP,
+		MeteringAndBillingPluginProtocolsTLS,
+		MeteringAndBillingPluginProtocolsTLSPassthrough,
+		MeteringAndBillingPluginProtocolsUDP,
+		MeteringAndBillingPluginProtocolsWs,
+		MeteringAndBillingPluginProtocolsWss,
+	}
 }
 func (e *MeteringAndBillingPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

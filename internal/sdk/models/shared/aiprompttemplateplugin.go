@@ -262,6 +262,16 @@ const (
 func (e AiPromptTemplatePluginProtocols) ToPointer() *AiPromptTemplatePluginProtocols {
 	return &e
 }
+
+// AiPromptTemplatePluginProtocolsValues returns every known AiPromptTemplatePluginProtocols value in schema order.
+func AiPromptTemplatePluginProtocolsValues() []AiPromptTemplatePluginProtocols {
+	return []AiPromptTemplatePluginProtocols{
+		AiPromptTemplatePluginProtocolsGrpc,
+		AiPromptTemplatePluginProtocolsGrpcs,
+		AiPromptTemplatePluginProtocolsHTTP,
+		AiPromptTemplatePluginProtocolsHTTPS,
+	}
+}
 func (e *AiPromptTemplatePluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

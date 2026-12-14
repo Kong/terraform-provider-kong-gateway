@@ -138,6 +138,19 @@ const (
 func (e AiProxyAdvancedPluginConfigType) ToPointer() *AiProxyAdvancedPluginConfigType {
 	return &e
 }
+
+// AiProxyAdvancedPluginConfigTypeValues returns every known AiProxyAdvancedPluginConfigType value in schema order.
+func AiProxyAdvancedPluginConfigTypeValues() []AiProxyAdvancedPluginConfigType {
+	return []AiProxyAdvancedPluginConfigType{
+		AiProxyAdvancedPluginConfigTypeConsumer,
+		AiProxyAdvancedPluginConfigTypeConsumerGroup,
+		AiProxyAdvancedPluginConfigTypeHeader,
+		AiProxyAdvancedPluginConfigTypeIP,
+		AiProxyAdvancedPluginConfigTypeModel,
+		AiProxyAdvancedPluginConfigTypePath,
+		AiProxyAdvancedPluginConfigTypeProvider,
+	}
+}
 func (e *AiProxyAdvancedPluginConfigType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -245,6 +258,19 @@ const (
 
 func (e AiProxyAdvancedPluginType) ToPointer() *AiProxyAdvancedPluginType {
 	return &e
+}
+
+// AiProxyAdvancedPluginTypeValues returns every known AiProxyAdvancedPluginType value in schema order.
+func AiProxyAdvancedPluginTypeValues() []AiProxyAdvancedPluginType {
+	return []AiProxyAdvancedPluginType{
+		AiProxyAdvancedPluginTypeConsumer,
+		AiProxyAdvancedPluginTypeConsumerGroup,
+		AiProxyAdvancedPluginTypeHeader,
+		AiProxyAdvancedPluginTypeIP,
+		AiProxyAdvancedPluginTypeModel,
+		AiProxyAdvancedPluginTypePath,
+		AiProxyAdvancedPluginTypeProvider,
+	}
 }
 func (e *AiProxyAdvancedPluginType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -387,6 +413,19 @@ const (
 func (e AiProxyAdvancedPluginAlgorithm) ToPointer() *AiProxyAdvancedPluginAlgorithm {
 	return &e
 }
+
+// AiProxyAdvancedPluginAlgorithmValues returns every known AiProxyAdvancedPluginAlgorithm value in schema order.
+func AiProxyAdvancedPluginAlgorithmValues() []AiProxyAdvancedPluginAlgorithm {
+	return []AiProxyAdvancedPluginAlgorithm{
+		AiProxyAdvancedPluginAlgorithmConsistentHashing,
+		AiProxyAdvancedPluginAlgorithmLeastConnections,
+		AiProxyAdvancedPluginAlgorithmLowestLatency,
+		AiProxyAdvancedPluginAlgorithmLowestUsage,
+		AiProxyAdvancedPluginAlgorithmPriority,
+		AiProxyAdvancedPluginAlgorithmRoundRobin,
+		AiProxyAdvancedPluginAlgorithmSemantic,
+	}
+}
 func (e *AiProxyAdvancedPluginAlgorithm) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -431,6 +470,23 @@ const (
 
 func (e FailoverCriteria) ToPointer() *FailoverCriteria {
 	return &e
+}
+
+// FailoverCriteriaValues returns every known FailoverCriteria value in schema order.
+func FailoverCriteriaValues() []FailoverCriteria {
+	return []FailoverCriteria{
+		FailoverCriteriaError,
+		FailoverCriteriaHttp403,
+		FailoverCriteriaHttp404,
+		FailoverCriteriaHttp429,
+		FailoverCriteriaHttp500,
+		FailoverCriteriaHttp502,
+		FailoverCriteriaHttp503,
+		FailoverCriteriaHttp504,
+		FailoverCriteriaInvalidHeader,
+		FailoverCriteriaNonIdempotent,
+		FailoverCriteriaTimeout,
+	}
 }
 func (e *FailoverCriteria) UnmarshalJSON(data []byte) error {
 	var v string
@@ -477,6 +533,14 @@ const (
 func (e LatencyStrategy) ToPointer() *LatencyStrategy {
 	return &e
 }
+
+// LatencyStrategyValues returns every known LatencyStrategy value in schema order.
+func LatencyStrategyValues() []LatencyStrategy {
+	return []LatencyStrategy{
+		LatencyStrategyE2e,
+		LatencyStrategyTpot,
+	}
+}
 func (e *LatencyStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -506,6 +570,17 @@ const (
 
 func (e AiProxyAdvancedPluginTokensCountStrategy) ToPointer() *AiProxyAdvancedPluginTokensCountStrategy {
 	return &e
+}
+
+// AiProxyAdvancedPluginTokensCountStrategyValues returns every known AiProxyAdvancedPluginTokensCountStrategy value in schema order.
+func AiProxyAdvancedPluginTokensCountStrategyValues() []AiProxyAdvancedPluginTokensCountStrategy {
+	return []AiProxyAdvancedPluginTokensCountStrategy{
+		AiProxyAdvancedPluginTokensCountStrategyCompletionTokens,
+		AiProxyAdvancedPluginTokensCountStrategyCost,
+		AiProxyAdvancedPluginTokensCountStrategyLlmAccuracy,
+		AiProxyAdvancedPluginTokensCountStrategyPromptTokens,
+		AiProxyAdvancedPluginTokensCountStrategyTotalTokens,
+	}
 }
 func (e *AiProxyAdvancedPluginTokensCountStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -658,6 +733,14 @@ const (
 
 func (e AiProxyAdvancedPluginParamLocation) ToPointer() *AiProxyAdvancedPluginParamLocation {
 	return &e
+}
+
+// AiProxyAdvancedPluginParamLocationValues returns every known AiProxyAdvancedPluginParamLocation value in schema order.
+func AiProxyAdvancedPluginParamLocationValues() []AiProxyAdvancedPluginParamLocation {
+	return []AiProxyAdvancedPluginParamLocation{
+		AiProxyAdvancedPluginParamLocationBody,
+		AiProxyAdvancedPluginParamLocationQuery,
+	}
 }
 func (e *AiProxyAdvancedPluginParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1114,6 +1197,19 @@ const (
 func (e AiProxyAdvancedPluginProvider) ToPointer() *AiProxyAdvancedPluginProvider {
 	return &e
 }
+
+// AiProxyAdvancedPluginProviderValues returns every known AiProxyAdvancedPluginProvider value in schema order.
+func AiProxyAdvancedPluginProviderValues() []AiProxyAdvancedPluginProvider {
+	return []AiProxyAdvancedPluginProvider{
+		AiProxyAdvancedPluginProviderAzure,
+		AiProxyAdvancedPluginProviderBedrock,
+		AiProxyAdvancedPluginProviderGemini,
+		AiProxyAdvancedPluginProviderHuggingface,
+		AiProxyAdvancedPluginProviderMistral,
+		AiProxyAdvancedPluginProviderOllama,
+		AiProxyAdvancedPluginProviderOpenai,
+	}
+}
 func (e *AiProxyAdvancedPluginProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1227,6 +1323,19 @@ const (
 func (e AiProxyAdvancedPluginGenaiCategory) ToPointer() *AiProxyAdvancedPluginGenaiCategory {
 	return &e
 }
+
+// AiProxyAdvancedPluginGenaiCategoryValues returns every known AiProxyAdvancedPluginGenaiCategory value in schema order.
+func AiProxyAdvancedPluginGenaiCategoryValues() []AiProxyAdvancedPluginGenaiCategory {
+	return []AiProxyAdvancedPluginGenaiCategory{
+		AiProxyAdvancedPluginGenaiCategoryAudioSpeech,
+		AiProxyAdvancedPluginGenaiCategoryAudioTranscription,
+		AiProxyAdvancedPluginGenaiCategoryImageGeneration,
+		AiProxyAdvancedPluginGenaiCategoryRealtimeGeneration,
+		AiProxyAdvancedPluginGenaiCategoryTextEmbeddings,
+		AiProxyAdvancedPluginGenaiCategoryTextGeneration,
+		AiProxyAdvancedPluginGenaiCategoryVideoGeneration,
+	}
+}
 func (e *AiProxyAdvancedPluginGenaiCategory) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1268,6 +1377,18 @@ const (
 func (e AiProxyAdvancedPluginLlmFormat) ToPointer() *AiProxyAdvancedPluginLlmFormat {
 	return &e
 }
+
+// AiProxyAdvancedPluginLlmFormatValues returns every known AiProxyAdvancedPluginLlmFormat value in schema order.
+func AiProxyAdvancedPluginLlmFormatValues() []AiProxyAdvancedPluginLlmFormat {
+	return []AiProxyAdvancedPluginLlmFormat{
+		AiProxyAdvancedPluginLlmFormatAnthropic,
+		AiProxyAdvancedPluginLlmFormatBedrock,
+		AiProxyAdvancedPluginLlmFormatCohere,
+		AiProxyAdvancedPluginLlmFormatGemini,
+		AiProxyAdvancedPluginLlmFormatHuggingface,
+		AiProxyAdvancedPluginLlmFormatOpenai,
+	}
+}
 func (e *AiProxyAdvancedPluginLlmFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1304,6 +1425,15 @@ const (
 func (e AiProxyAdvancedPluginResponseStreaming) ToPointer() *AiProxyAdvancedPluginResponseStreaming {
 	return &e
 }
+
+// AiProxyAdvancedPluginResponseStreamingValues returns every known AiProxyAdvancedPluginResponseStreaming value in schema order.
+func AiProxyAdvancedPluginResponseStreamingValues() []AiProxyAdvancedPluginResponseStreaming {
+	return []AiProxyAdvancedPluginResponseStreaming{
+		AiProxyAdvancedPluginResponseStreamingAllow,
+		AiProxyAdvancedPluginResponseStreamingAlways,
+		AiProxyAdvancedPluginResponseStreamingDeny,
+	}
+}
 func (e *AiProxyAdvancedPluginResponseStreaming) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1332,6 +1462,14 @@ const (
 
 func (e AiProxyAdvancedPluginConfigParamLocation) ToPointer() *AiProxyAdvancedPluginConfigParamLocation {
 	return &e
+}
+
+// AiProxyAdvancedPluginConfigParamLocationValues returns every known AiProxyAdvancedPluginConfigParamLocation value in schema order.
+func AiProxyAdvancedPluginConfigParamLocationValues() []AiProxyAdvancedPluginConfigParamLocation {
+	return []AiProxyAdvancedPluginConfigParamLocation{
+		AiProxyAdvancedPluginConfigParamLocationBody,
+		AiProxyAdvancedPluginConfigParamLocationQuery,
+	}
 }
 func (e *AiProxyAdvancedPluginConfigParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1678,6 +1816,17 @@ const (
 func (e AiProxyAdvancedPluginEmbeddingInputType) ToPointer() *AiProxyAdvancedPluginEmbeddingInputType {
 	return &e
 }
+
+// AiProxyAdvancedPluginEmbeddingInputTypeValues returns every known AiProxyAdvancedPluginEmbeddingInputType value in schema order.
+func AiProxyAdvancedPluginEmbeddingInputTypeValues() []AiProxyAdvancedPluginEmbeddingInputType {
+	return []AiProxyAdvancedPluginEmbeddingInputType{
+		AiProxyAdvancedPluginEmbeddingInputTypeClassification,
+		AiProxyAdvancedPluginEmbeddingInputTypeClustering,
+		AiProxyAdvancedPluginEmbeddingInputTypeImage,
+		AiProxyAdvancedPluginEmbeddingInputTypeSearchDocument,
+		AiProxyAdvancedPluginEmbeddingInputTypeSearchQuery,
+	}
+}
 func (e *AiProxyAdvancedPluginEmbeddingInputType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1912,6 +2061,15 @@ const (
 func (e AiProxyAdvancedPluginLlama2Format) ToPointer() *AiProxyAdvancedPluginLlama2Format {
 	return &e
 }
+
+// AiProxyAdvancedPluginLlama2FormatValues returns every known AiProxyAdvancedPluginLlama2Format value in schema order.
+func AiProxyAdvancedPluginLlama2FormatValues() []AiProxyAdvancedPluginLlama2Format {
+	return []AiProxyAdvancedPluginLlama2Format{
+		AiProxyAdvancedPluginLlama2FormatOllama,
+		AiProxyAdvancedPluginLlama2FormatOpenai,
+		AiProxyAdvancedPluginLlama2FormatRaw,
+	}
+}
 func (e *AiProxyAdvancedPluginLlama2Format) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1940,6 +2098,14 @@ const (
 
 func (e AiProxyAdvancedPluginMistralFormat) ToPointer() *AiProxyAdvancedPluginMistralFormat {
 	return &e
+}
+
+// AiProxyAdvancedPluginMistralFormatValues returns every known AiProxyAdvancedPluginMistralFormat value in schema order.
+func AiProxyAdvancedPluginMistralFormatValues() []AiProxyAdvancedPluginMistralFormat {
+	return []AiProxyAdvancedPluginMistralFormat{
+		AiProxyAdvancedPluginMistralFormatOllama,
+		AiProxyAdvancedPluginMistralFormatOpenai,
+	}
 }
 func (e *AiProxyAdvancedPluginMistralFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2256,6 +2422,28 @@ const (
 func (e AiProxyAdvancedPluginConfigProvider) ToPointer() *AiProxyAdvancedPluginConfigProvider {
 	return &e
 }
+
+// AiProxyAdvancedPluginConfigProviderValues returns every known AiProxyAdvancedPluginConfigProvider value in schema order.
+func AiProxyAdvancedPluginConfigProviderValues() []AiProxyAdvancedPluginConfigProvider {
+	return []AiProxyAdvancedPluginConfigProvider{
+		AiProxyAdvancedPluginConfigProviderAnthropic,
+		AiProxyAdvancedPluginConfigProviderAzure,
+		AiProxyAdvancedPluginConfigProviderBedrock,
+		AiProxyAdvancedPluginConfigProviderCerebras,
+		AiProxyAdvancedPluginConfigProviderCohere,
+		AiProxyAdvancedPluginConfigProviderDashscope,
+		AiProxyAdvancedPluginConfigProviderDatabricks,
+		AiProxyAdvancedPluginConfigProviderDeepseek,
+		AiProxyAdvancedPluginConfigProviderGemini,
+		AiProxyAdvancedPluginConfigProviderHuggingface,
+		AiProxyAdvancedPluginConfigProviderLlama2,
+		AiProxyAdvancedPluginConfigProviderMistral,
+		AiProxyAdvancedPluginConfigProviderOllama,
+		AiProxyAdvancedPluginConfigProviderOpenai,
+		AiProxyAdvancedPluginConfigProviderVllm,
+		AiProxyAdvancedPluginConfigProviderXai,
+	}
+}
 func (e *AiProxyAdvancedPluginConfigProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2373,6 +2561,27 @@ const (
 
 func (e AiProxyAdvancedPluginRouteType) ToPointer() *AiProxyAdvancedPluginRouteType {
 	return &e
+}
+
+// AiProxyAdvancedPluginRouteTypeValues returns every known AiProxyAdvancedPluginRouteType value in schema order.
+func AiProxyAdvancedPluginRouteTypeValues() []AiProxyAdvancedPluginRouteType {
+	return []AiProxyAdvancedPluginRouteType{
+		AiProxyAdvancedPluginRouteTypeAudioV1AudioSpeech,
+		AiProxyAdvancedPluginRouteTypeAudioV1AudioTranscriptions,
+		AiProxyAdvancedPluginRouteTypeAudioV1AudioTranslations,
+		AiProxyAdvancedPluginRouteTypeImageV1ImagesEdits,
+		AiProxyAdvancedPluginRouteTypeImageV1ImagesGenerations,
+		AiProxyAdvancedPluginRouteTypeLlmV1Assistants,
+		AiProxyAdvancedPluginRouteTypeLlmV1Batches,
+		AiProxyAdvancedPluginRouteTypeLlmV1Chat,
+		AiProxyAdvancedPluginRouteTypeLlmV1Completions,
+		AiProxyAdvancedPluginRouteTypeLlmV1Embeddings,
+		AiProxyAdvancedPluginRouteTypeLlmV1Files,
+		AiProxyAdvancedPluginRouteTypeLlmV1Responses,
+		AiProxyAdvancedPluginRouteTypePreserve,
+		AiProxyAdvancedPluginRouteTypeRealtimeV1Realtime,
+		AiProxyAdvancedPluginRouteTypeVideoV1VideosGenerations,
+	}
 }
 func (e *AiProxyAdvancedPluginRouteType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2501,6 +2710,14 @@ const (
 func (e DistanceMetric) ToPointer() *DistanceMetric {
 	return &e
 }
+
+// DistanceMetricValues returns every known DistanceMetric value in schema order.
+func DistanceMetricValues() []DistanceMetric {
+	return []DistanceMetric{
+		DistanceMetricCosine,
+		DistanceMetricEuclidean,
+	}
+}
 func (e *DistanceMetric) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2528,6 +2745,15 @@ const (
 
 func (e SslVersion) ToPointer() *SslVersion {
 	return &e
+}
+
+// SslVersionValues returns every known SslVersion value in schema order.
+func SslVersionValues() []SslVersion {
+	return []SslVersion{
+		SslVersionAny,
+		SslVersionTlsv12,
+		SslVersionTlsv13,
+	}
 }
 func (e *SslVersion) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2682,6 +2908,16 @@ const (
 func (e AiProxyAdvancedPluginAuthProvider) ToPointer() *AiProxyAdvancedPluginAuthProvider {
 	return &e
 }
+
+// AiProxyAdvancedPluginAuthProviderValues returns every known AiProxyAdvancedPluginAuthProvider value in schema order.
+func AiProxyAdvancedPluginAuthProviderValues() []AiProxyAdvancedPluginAuthProvider {
+	return []AiProxyAdvancedPluginAuthProvider{
+		AiProxyAdvancedPluginAuthProviderAws,
+		AiProxyAdvancedPluginAuthProviderAzure,
+		AiProxyAdvancedPluginAuthProviderGcp,
+		AiProxyAdvancedPluginAuthProviderOauth,
+	}
+}
 func (e *AiProxyAdvancedPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2714,6 +2950,15 @@ const (
 func (e AiProxyAdvancedPluginAuthMethod) ToPointer() *AiProxyAdvancedPluginAuthMethod {
 	return &e
 }
+
+// AiProxyAdvancedPluginAuthMethodValues returns every known AiProxyAdvancedPluginAuthMethod value in schema order.
+func AiProxyAdvancedPluginAuthMethodValues() []AiProxyAdvancedPluginAuthMethod {
+	return []AiProxyAdvancedPluginAuthMethod{
+		AiProxyAdvancedPluginAuthMethodClientSecretBasic,
+		AiProxyAdvancedPluginAuthMethodClientSecretJwt,
+		AiProxyAdvancedPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *AiProxyAdvancedPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2743,6 +2988,14 @@ const (
 func (e AiProxyAdvancedPluginClientSecretJwtAlg) ToPointer() *AiProxyAdvancedPluginClientSecretJwtAlg {
 	return &e
 }
+
+// AiProxyAdvancedPluginClientSecretJwtAlgValues returns every known AiProxyAdvancedPluginClientSecretJwtAlg value in schema order.
+func AiProxyAdvancedPluginClientSecretJwtAlgValues() []AiProxyAdvancedPluginClientSecretJwtAlg {
+	return []AiProxyAdvancedPluginClientSecretJwtAlg{
+		AiProxyAdvancedPluginClientSecretJwtAlgHs256,
+		AiProxyAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AiProxyAdvancedPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2769,6 +3022,14 @@ const (
 
 func (e AiProxyAdvancedPluginGrantType) ToPointer() *AiProxyAdvancedPluginGrantType {
 	return &e
+}
+
+// AiProxyAdvancedPluginGrantTypeValues returns every known AiProxyAdvancedPluginGrantType value in schema order.
+func AiProxyAdvancedPluginGrantTypeValues() []AiProxyAdvancedPluginGrantType {
+	return []AiProxyAdvancedPluginGrantType{
+		AiProxyAdvancedPluginGrantTypeClientCredentials,
+		AiProxyAdvancedPluginGrantTypePassword,
+	}
 }
 func (e *AiProxyAdvancedPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -3144,6 +3405,15 @@ const (
 func (e AiProxyAdvancedPluginSentinelRole) ToPointer() *AiProxyAdvancedPluginSentinelRole {
 	return &e
 }
+
+// AiProxyAdvancedPluginSentinelRoleValues returns every known AiProxyAdvancedPluginSentinelRole value in schema order.
+func AiProxyAdvancedPluginSentinelRoleValues() []AiProxyAdvancedPluginSentinelRole {
+	return []AiProxyAdvancedPluginSentinelRole{
+		AiProxyAdvancedPluginSentinelRoleAny,
+		AiProxyAdvancedPluginSentinelRoleMaster,
+		AiProxyAdvancedPluginSentinelRoleSlave,
+	}
+}
 func (e *AiProxyAdvancedPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3384,6 +3654,14 @@ const (
 
 func (e AiProxyAdvancedPluginStrategy) ToPointer() *AiProxyAdvancedPluginStrategy {
 	return &e
+}
+
+// AiProxyAdvancedPluginStrategyValues returns every known AiProxyAdvancedPluginStrategy value in schema order.
+func AiProxyAdvancedPluginStrategyValues() []AiProxyAdvancedPluginStrategy {
+	return []AiProxyAdvancedPluginStrategy{
+		AiProxyAdvancedPluginStrategyPgvector,
+		AiProxyAdvancedPluginStrategyRedis,
+	}
 }
 func (e *AiProxyAdvancedPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -3626,6 +3904,18 @@ const (
 
 func (e AiProxyAdvancedPluginProtocols) ToPointer() *AiProxyAdvancedPluginProtocols {
 	return &e
+}
+
+// AiProxyAdvancedPluginProtocolsValues returns every known AiProxyAdvancedPluginProtocols value in schema order.
+func AiProxyAdvancedPluginProtocolsValues() []AiProxyAdvancedPluginProtocols {
+	return []AiProxyAdvancedPluginProtocols{
+		AiProxyAdvancedPluginProtocolsGrpc,
+		AiProxyAdvancedPluginProtocolsGrpcs,
+		AiProxyAdvancedPluginProtocolsHTTP,
+		AiProxyAdvancedPluginProtocolsHTTPS,
+		AiProxyAdvancedPluginProtocolsWs,
+		AiProxyAdvancedPluginProtocolsWss,
+	}
 }
 func (e *AiProxyAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

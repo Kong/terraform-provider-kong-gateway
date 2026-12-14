@@ -138,6 +138,19 @@ const (
 func (e GenaiCategory) ToPointer() *GenaiCategory {
 	return &e
 }
+
+// GenaiCategoryValues returns every known GenaiCategory value in schema order.
+func GenaiCategoryValues() []GenaiCategory {
+	return []GenaiCategory{
+		GenaiCategoryAudioSpeech,
+		GenaiCategoryAudioTranscription,
+		GenaiCategoryImageGeneration,
+		GenaiCategoryRealtimeGeneration,
+		GenaiCategoryTextEmbeddings,
+		GenaiCategoryTextGeneration,
+		GenaiCategoryVideoGeneration,
+	}
+}
 func (e *GenaiCategory) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -178,6 +191,18 @@ const (
 
 func (e AiPromptGuardPluginLlmFormat) ToPointer() *AiPromptGuardPluginLlmFormat {
 	return &e
+}
+
+// AiPromptGuardPluginLlmFormatValues returns every known AiPromptGuardPluginLlmFormat value in schema order.
+func AiPromptGuardPluginLlmFormatValues() []AiPromptGuardPluginLlmFormat {
+	return []AiPromptGuardPluginLlmFormat{
+		AiPromptGuardPluginLlmFormatAnthropic,
+		AiPromptGuardPluginLlmFormatBedrock,
+		AiPromptGuardPluginLlmFormatCohere,
+		AiPromptGuardPluginLlmFormatGemini,
+		AiPromptGuardPluginLlmFormatHuggingface,
+		AiPromptGuardPluginLlmFormatOpenai,
+	}
 }
 func (e *AiPromptGuardPluginLlmFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -337,6 +362,16 @@ const (
 
 func (e AiPromptGuardPluginProtocols) ToPointer() *AiPromptGuardPluginProtocols {
 	return &e
+}
+
+// AiPromptGuardPluginProtocolsValues returns every known AiPromptGuardPluginProtocols value in schema order.
+func AiPromptGuardPluginProtocolsValues() []AiPromptGuardPluginProtocols {
+	return []AiPromptGuardPluginProtocols{
+		AiPromptGuardPluginProtocolsGrpc,
+		AiPromptGuardPluginProtocolsGrpcs,
+		AiPromptGuardPluginProtocolsHTTP,
+		AiPromptGuardPluginProtocolsHTTPS,
+	}
 }
 func (e *AiPromptGuardPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

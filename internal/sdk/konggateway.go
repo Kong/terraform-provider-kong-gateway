@@ -2,7 +2,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 3.16.0 and generator version 2.950.13
+// Generated from OpenAPI doc version 3.16.0 and generator version 2.973.1
 
 import (
 	"context"
@@ -249,6 +249,14 @@ const (
 func (e ServerProtocol) ToPointer() *ServerProtocol {
 	return &e
 }
+
+// ServerProtocolValues returns every known ServerProtocol value in schema order.
+func ServerProtocolValues() []ServerProtocol {
+	return []ServerProtocol{
+		ServerProtocolHTTP,
+		ServerProtocolHTTPS,
+	}
+}
 func (e *ServerProtocol) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -319,9 +327,9 @@ func New(opts ...SDKOption) *KongGateway {
 	sdk := &KongGateway{
 		SDKVersion: "1.4.1",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 1.4.1 2.950.13 3.16.0 github.com/kong/terraform-provider-kong-gateway/internal/sdk",
+			UserAgent:         "speakeasy-sdk/terraform 1.4.1 2.973.1 3.16.0 github.com/kong/terraform-provider-kong-gateway/internal/sdk",
 			SDKVersion:        "1.4.1",
-			GenVersion:        "2.950.13",
+			GenVersion:        "2.973.1",
 			OpenAPIDocVersion: "3.16.0",
 			ServerList:        ServerList,
 			ServerVariables: []map[string]string{

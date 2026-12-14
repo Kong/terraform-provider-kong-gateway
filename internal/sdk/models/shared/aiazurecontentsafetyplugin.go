@@ -164,6 +164,15 @@ const (
 func (e AiAzureContentSafetyPluginGuardingMode) ToPointer() *AiAzureContentSafetyPluginGuardingMode {
 	return &e
 }
+
+// AiAzureContentSafetyPluginGuardingModeValues returns every known AiAzureContentSafetyPluginGuardingMode value in schema order.
+func AiAzureContentSafetyPluginGuardingModeValues() []AiAzureContentSafetyPluginGuardingMode {
+	return []AiAzureContentSafetyPluginGuardingMode{
+		AiAzureContentSafetyPluginGuardingModeBoth,
+		AiAzureContentSafetyPluginGuardingModeInput,
+		AiAzureContentSafetyPluginGuardingModeOutput,
+	}
+}
 func (e *AiAzureContentSafetyPluginGuardingMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -193,6 +202,14 @@ const (
 func (e OutputType) ToPointer() *OutputType {
 	return &e
 }
+
+// OutputTypeValues returns every known OutputType value in schema order.
+func OutputTypeValues() []OutputType {
+	return []OutputType{
+		OutputTypeEightSeverityLevels,
+		OutputTypeFourSeverityLevels,
+	}
+}
 func (e *OutputType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -220,6 +237,15 @@ const (
 
 func (e AiAzureContentSafetyPluginTextSource) ToPointer() *AiAzureContentSafetyPluginTextSource {
 	return &e
+}
+
+// AiAzureContentSafetyPluginTextSourceValues returns every known AiAzureContentSafetyPluginTextSource value in schema order.
+func AiAzureContentSafetyPluginTextSourceValues() []AiAzureContentSafetyPluginTextSource {
+	return []AiAzureContentSafetyPluginTextSource{
+		AiAzureContentSafetyPluginTextSourceConcatenateAllContent,
+		AiAzureContentSafetyPluginTextSourceConcatenateUserContent,
+		AiAzureContentSafetyPluginTextSourceLastMessage,
+	}
 }
 func (e *AiAzureContentSafetyPluginTextSource) UnmarshalJSON(data []byte) error {
 	var v string
@@ -426,6 +452,16 @@ const (
 
 func (e AiAzureContentSafetyPluginProtocols) ToPointer() *AiAzureContentSafetyPluginProtocols {
 	return &e
+}
+
+// AiAzureContentSafetyPluginProtocolsValues returns every known AiAzureContentSafetyPluginProtocols value in schema order.
+func AiAzureContentSafetyPluginProtocolsValues() []AiAzureContentSafetyPluginProtocols {
+	return []AiAzureContentSafetyPluginProtocols{
+		AiAzureContentSafetyPluginProtocolsGrpc,
+		AiAzureContentSafetyPluginProtocolsGrpcs,
+		AiAzureContentSafetyPluginProtocolsHTTP,
+		AiAzureContentSafetyPluginProtocolsHTTPS,
+	}
 }
 func (e *AiAzureContentSafetyPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

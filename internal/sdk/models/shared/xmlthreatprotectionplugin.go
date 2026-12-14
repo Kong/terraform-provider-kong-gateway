@@ -378,6 +378,16 @@ const (
 func (e XMLThreatProtectionPluginProtocols) ToPointer() *XMLThreatProtectionPluginProtocols {
 	return &e
 }
+
+// XMLThreatProtectionPluginProtocolsValues returns every known XMLThreatProtectionPluginProtocols value in schema order.
+func XMLThreatProtectionPluginProtocolsValues() []XMLThreatProtectionPluginProtocols {
+	return []XMLThreatProtectionPluginProtocols{
+		XMLThreatProtectionPluginProtocolsGrpc,
+		XMLThreatProtectionPluginProtocolsGrpcs,
+		XMLThreatProtectionPluginProtocolsHTTP,
+		XMLThreatProtectionPluginProtocolsHTTPS,
+	}
+}
 func (e *XMLThreatProtectionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

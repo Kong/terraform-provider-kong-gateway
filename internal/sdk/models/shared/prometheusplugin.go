@@ -240,6 +240,22 @@ const (
 func (e PrometheusPluginProtocols) ToPointer() *PrometheusPluginProtocols {
 	return &e
 }
+
+// PrometheusPluginProtocolsValues returns every known PrometheusPluginProtocols value in schema order.
+func PrometheusPluginProtocolsValues() []PrometheusPluginProtocols {
+	return []PrometheusPluginProtocols{
+		PrometheusPluginProtocolsGrpc,
+		PrometheusPluginProtocolsGrpcs,
+		PrometheusPluginProtocolsHTTP,
+		PrometheusPluginProtocolsHTTPS,
+		PrometheusPluginProtocolsTCP,
+		PrometheusPluginProtocolsTLS,
+		PrometheusPluginProtocolsTLSPassthrough,
+		PrometheusPluginProtocolsUDP,
+		PrometheusPluginProtocolsWs,
+		PrometheusPluginProtocolsWss,
+	}
+}
 func (e *PrometheusPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

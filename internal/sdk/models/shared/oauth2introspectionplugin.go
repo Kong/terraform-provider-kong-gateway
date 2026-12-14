@@ -145,6 +145,14 @@ const (
 func (e Oauth2IntrospectionPluginConsumerBy) ToPointer() *Oauth2IntrospectionPluginConsumerBy {
 	return &e
 }
+
+// Oauth2IntrospectionPluginConsumerByValues returns every known Oauth2IntrospectionPluginConsumerBy value in schema order.
+func Oauth2IntrospectionPluginConsumerByValues() []Oauth2IntrospectionPluginConsumerBy {
+	return []Oauth2IntrospectionPluginConsumerBy{
+		Oauth2IntrospectionPluginConsumerByClientID,
+		Oauth2IntrospectionPluginConsumerByUsername,
+	}
+}
 func (e *Oauth2IntrospectionPluginConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -306,6 +314,16 @@ const (
 
 func (e Oauth2IntrospectionPluginProtocols) ToPointer() *Oauth2IntrospectionPluginProtocols {
 	return &e
+}
+
+// Oauth2IntrospectionPluginProtocolsValues returns every known Oauth2IntrospectionPluginProtocols value in schema order.
+func Oauth2IntrospectionPluginProtocolsValues() []Oauth2IntrospectionPluginProtocols {
+	return []Oauth2IntrospectionPluginProtocols{
+		Oauth2IntrospectionPluginProtocolsGrpc,
+		Oauth2IntrospectionPluginProtocolsGrpcs,
+		Oauth2IntrospectionPluginProtocolsHTTP,
+		Oauth2IntrospectionPluginProtocolsHTTPS,
+	}
 }
 func (e *Oauth2IntrospectionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

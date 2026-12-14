@@ -201,6 +201,15 @@ const (
 func (e TLSMetadataHeadersPluginProtocols) ToPointer() *TLSMetadataHeadersPluginProtocols {
 	return &e
 }
+
+// TLSMetadataHeadersPluginProtocolsValues returns every known TLSMetadataHeadersPluginProtocols value in schema order.
+func TLSMetadataHeadersPluginProtocolsValues() []TLSMetadataHeadersPluginProtocols {
+	return []TLSMetadataHeadersPluginProtocols{
+		TLSMetadataHeadersPluginProtocolsGrpcs,
+		TLSMetadataHeadersPluginProtocolsHTTPS,
+		TLSMetadataHeadersPluginProtocolsTLS,
+	}
+}
 func (e *TLSMetadataHeadersPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

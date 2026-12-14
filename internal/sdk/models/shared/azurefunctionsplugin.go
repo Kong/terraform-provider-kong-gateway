@@ -268,6 +268,22 @@ const (
 func (e AzureFunctionsPluginProtocols) ToPointer() *AzureFunctionsPluginProtocols {
 	return &e
 }
+
+// AzureFunctionsPluginProtocolsValues returns every known AzureFunctionsPluginProtocols value in schema order.
+func AzureFunctionsPluginProtocolsValues() []AzureFunctionsPluginProtocols {
+	return []AzureFunctionsPluginProtocols{
+		AzureFunctionsPluginProtocolsGrpc,
+		AzureFunctionsPluginProtocolsGrpcs,
+		AzureFunctionsPluginProtocolsHTTP,
+		AzureFunctionsPluginProtocolsHTTPS,
+		AzureFunctionsPluginProtocolsTCP,
+		AzureFunctionsPluginProtocolsTLS,
+		AzureFunctionsPluginProtocolsTLSPassthrough,
+		AzureFunctionsPluginProtocolsUDP,
+		AzureFunctionsPluginProtocolsWs,
+		AzureFunctionsPluginProtocolsWss,
+	}
+}
 func (e *AzureFunctionsPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

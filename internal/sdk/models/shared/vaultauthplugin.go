@@ -234,6 +234,16 @@ const (
 func (e VaultAuthPluginProtocols) ToPointer() *VaultAuthPluginProtocols {
 	return &e
 }
+
+// VaultAuthPluginProtocolsValues returns every known VaultAuthPluginProtocols value in schema order.
+func VaultAuthPluginProtocolsValues() []VaultAuthPluginProtocols {
+	return []VaultAuthPluginProtocols{
+		VaultAuthPluginProtocolsGrpc,
+		VaultAuthPluginProtocolsGrpcs,
+		VaultAuthPluginProtocolsHTTP,
+		VaultAuthPluginProtocolsHTTPS,
+	}
+}
 func (e *VaultAuthPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

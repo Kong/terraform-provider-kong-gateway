@@ -237,6 +237,22 @@ const (
 func (e IPRestrictionPluginProtocols) ToPointer() *IPRestrictionPluginProtocols {
 	return &e
 }
+
+// IPRestrictionPluginProtocolsValues returns every known IPRestrictionPluginProtocols value in schema order.
+func IPRestrictionPluginProtocolsValues() []IPRestrictionPluginProtocols {
+	return []IPRestrictionPluginProtocols{
+		IPRestrictionPluginProtocolsGrpc,
+		IPRestrictionPluginProtocolsGrpcs,
+		IPRestrictionPluginProtocolsHTTP,
+		IPRestrictionPluginProtocolsHTTPS,
+		IPRestrictionPluginProtocolsTCP,
+		IPRestrictionPluginProtocolsTLS,
+		IPRestrictionPluginProtocolsTLSPassthrough,
+		IPRestrictionPluginProtocolsUDP,
+		IPRestrictionPluginProtocolsWs,
+		IPRestrictionPluginProtocolsWss,
+	}
+}
 func (e *IPRestrictionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

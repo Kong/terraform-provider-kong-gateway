@@ -132,6 +132,13 @@ const (
 func (e ProxyScheme) ToPointer() *ProxyScheme {
 	return &e
 }
+
+// ProxySchemeValues returns every known ProxyScheme value in schema order.
+func ProxySchemeValues() []ProxyScheme {
+	return []ProxyScheme{
+		ProxySchemeHTTP,
+	}
+}
 func (e *ProxyScheme) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -157,6 +164,15 @@ const (
 
 func (e XHeaders) ToPointer() *XHeaders {
 	return &e
+}
+
+// XHeadersValues returns every known XHeaders value in schema order.
+func XHeadersValues() []XHeaders {
+	return []XHeaders{
+		XHeadersAppend,
+		XHeadersDelete,
+		XHeadersTransparent,
+	}
 }
 func (e *XHeaders) UnmarshalJSON(data []byte) error {
 	var v string
@@ -316,6 +332,16 @@ const (
 
 func (e ForwardProxyPluginProtocols) ToPointer() *ForwardProxyPluginProtocols {
 	return &e
+}
+
+// ForwardProxyPluginProtocolsValues returns every known ForwardProxyPluginProtocols value in schema order.
+func ForwardProxyPluginProtocolsValues() []ForwardProxyPluginProtocols {
+	return []ForwardProxyPluginProtocols{
+		ForwardProxyPluginProtocolsGrpc,
+		ForwardProxyPluginProtocolsGrpcs,
+		ForwardProxyPluginProtocolsHTTP,
+		ForwardProxyPluginProtocolsHTTPS,
+	}
 }
 func (e *ForwardProxyPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

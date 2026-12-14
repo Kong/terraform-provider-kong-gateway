@@ -158,6 +158,16 @@ const (
 func (e RequestCalloutPluginAuthProvider) ToPointer() *RequestCalloutPluginAuthProvider {
 	return &e
 }
+
+// RequestCalloutPluginAuthProviderValues returns every known RequestCalloutPluginAuthProvider value in schema order.
+func RequestCalloutPluginAuthProviderValues() []RequestCalloutPluginAuthProvider {
+	return []RequestCalloutPluginAuthProvider{
+		RequestCalloutPluginAuthProviderAws,
+		RequestCalloutPluginAuthProviderAzure,
+		RequestCalloutPluginAuthProviderGcp,
+		RequestCalloutPluginAuthProviderOauth,
+	}
+}
 func (e *RequestCalloutPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -190,6 +200,15 @@ const (
 func (e RequestCalloutPluginAuthMethod) ToPointer() *RequestCalloutPluginAuthMethod {
 	return &e
 }
+
+// RequestCalloutPluginAuthMethodValues returns every known RequestCalloutPluginAuthMethod value in schema order.
+func RequestCalloutPluginAuthMethodValues() []RequestCalloutPluginAuthMethod {
+	return []RequestCalloutPluginAuthMethod{
+		RequestCalloutPluginAuthMethodClientSecretBasic,
+		RequestCalloutPluginAuthMethodClientSecretJwt,
+		RequestCalloutPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *RequestCalloutPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -219,6 +238,14 @@ const (
 func (e RequestCalloutPluginClientSecretJwtAlg) ToPointer() *RequestCalloutPluginClientSecretJwtAlg {
 	return &e
 }
+
+// RequestCalloutPluginClientSecretJwtAlgValues returns every known RequestCalloutPluginClientSecretJwtAlg value in schema order.
+func RequestCalloutPluginClientSecretJwtAlgValues() []RequestCalloutPluginClientSecretJwtAlg {
+	return []RequestCalloutPluginClientSecretJwtAlg{
+		RequestCalloutPluginClientSecretJwtAlgHs256,
+		RequestCalloutPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *RequestCalloutPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -245,6 +272,14 @@ const (
 
 func (e RequestCalloutPluginGrantType) ToPointer() *RequestCalloutPluginGrantType {
 	return &e
+}
+
+// RequestCalloutPluginGrantTypeValues returns every known RequestCalloutPluginGrantType value in schema order.
+func RequestCalloutPluginGrantTypeValues() []RequestCalloutPluginGrantType {
+	return []RequestCalloutPluginGrantType{
+		RequestCalloutPluginGrantTypeClientCredentials,
+		RequestCalloutPluginGrantTypePassword,
+	}
 }
 func (e *RequestCalloutPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -620,6 +655,15 @@ const (
 func (e RequestCalloutPluginSentinelRole) ToPointer() *RequestCalloutPluginSentinelRole {
 	return &e
 }
+
+// RequestCalloutPluginSentinelRoleValues returns every known RequestCalloutPluginSentinelRole value in schema order.
+func RequestCalloutPluginSentinelRoleValues() []RequestCalloutPluginSentinelRole {
+	return []RequestCalloutPluginSentinelRole{
+		RequestCalloutPluginSentinelRoleAny,
+		RequestCalloutPluginSentinelRoleMaster,
+		RequestCalloutPluginSentinelRoleSlave,
+	}
+}
 func (e *RequestCalloutPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -862,6 +906,15 @@ const (
 func (e RequestCalloutPluginStrategy) ToPointer() *RequestCalloutPluginStrategy {
 	return &e
 }
+
+// RequestCalloutPluginStrategyValues returns every known RequestCalloutPluginStrategy value in schema order.
+func RequestCalloutPluginStrategyValues() []RequestCalloutPluginStrategy {
+	return []RequestCalloutPluginStrategy{
+		RequestCalloutPluginStrategyMemory,
+		RequestCalloutPluginStrategyOff,
+		RequestCalloutPluginStrategyRedis,
+	}
+}
 func (e *RequestCalloutPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1005,6 +1058,15 @@ const (
 
 func (e OnError) ToPointer() *OnError {
 	return &e
+}
+
+// OnErrorValues returns every known OnError value in schema order.
+func OnErrorValues() []OnError {
+	return []OnError{
+		OnErrorContinue,
+		OnErrorFail,
+		OnErrorRetry,
+	}
 }
 func (e *OnError) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1793,6 +1855,16 @@ const (
 
 func (e RequestCalloutPluginProtocols) ToPointer() *RequestCalloutPluginProtocols {
 	return &e
+}
+
+// RequestCalloutPluginProtocolsValues returns every known RequestCalloutPluginProtocols value in schema order.
+func RequestCalloutPluginProtocolsValues() []RequestCalloutPluginProtocols {
+	return []RequestCalloutPluginProtocols{
+		RequestCalloutPluginProtocolsGrpc,
+		RequestCalloutPluginProtocolsGrpcs,
+		RequestCalloutPluginProtocolsHTTP,
+		RequestCalloutPluginProtocolsHTTPS,
+	}
 }
 func (e *RequestCalloutPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -133,6 +133,14 @@ const (
 func (e MatchPolicy) ToPointer() *MatchPolicy {
 	return &e
 }
+
+// MatchPolicyValues returns every known MatchPolicy value in schema order.
+func MatchPolicyValues() []MatchPolicy {
+	return []MatchPolicy{
+		MatchPolicyIfPresent,
+		MatchPolicyRequired,
+	}
+}
 func (e *MatchPolicy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -161,6 +169,16 @@ const (
 
 func (e AcePluginAuthProvider) ToPointer() *AcePluginAuthProvider {
 	return &e
+}
+
+// AcePluginAuthProviderValues returns every known AcePluginAuthProvider value in schema order.
+func AcePluginAuthProviderValues() []AcePluginAuthProvider {
+	return []AcePluginAuthProvider{
+		AcePluginAuthProviderAws,
+		AcePluginAuthProviderAzure,
+		AcePluginAuthProviderGcp,
+		AcePluginAuthProviderOauth,
+	}
 }
 func (e *AcePluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
@@ -194,6 +212,15 @@ const (
 func (e AcePluginAuthMethod) ToPointer() *AcePluginAuthMethod {
 	return &e
 }
+
+// AcePluginAuthMethodValues returns every known AcePluginAuthMethod value in schema order.
+func AcePluginAuthMethodValues() []AcePluginAuthMethod {
+	return []AcePluginAuthMethod{
+		AcePluginAuthMethodClientSecretBasic,
+		AcePluginAuthMethodClientSecretJwt,
+		AcePluginAuthMethodClientSecretPost,
+	}
+}
 func (e *AcePluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -223,6 +250,14 @@ const (
 func (e AcePluginClientSecretJwtAlg) ToPointer() *AcePluginClientSecretJwtAlg {
 	return &e
 }
+
+// AcePluginClientSecretJwtAlgValues returns every known AcePluginClientSecretJwtAlg value in schema order.
+func AcePluginClientSecretJwtAlgValues() []AcePluginClientSecretJwtAlg {
+	return []AcePluginClientSecretJwtAlg{
+		AcePluginClientSecretJwtAlgHs256,
+		AcePluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AcePluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -249,6 +284,14 @@ const (
 
 func (e AcePluginGrantType) ToPointer() *AcePluginGrantType {
 	return &e
+}
+
+// AcePluginGrantTypeValues returns every known AcePluginGrantType value in schema order.
+func AcePluginGrantTypeValues() []AcePluginGrantType {
+	return []AcePluginGrantType{
+		AcePluginGrantTypeClientCredentials,
+		AcePluginGrantTypePassword,
+	}
 }
 func (e *AcePluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -624,6 +667,15 @@ const (
 func (e AcePluginSentinelRole) ToPointer() *AcePluginSentinelRole {
 	return &e
 }
+
+// AcePluginSentinelRoleValues returns every known AcePluginSentinelRole value in schema order.
+func AcePluginSentinelRoleValues() []AcePluginSentinelRole {
+	return []AcePluginSentinelRole{
+		AcePluginSentinelRoleAny,
+		AcePluginSentinelRoleMaster,
+		AcePluginSentinelRoleSlave,
+	}
+}
 func (e *AcePluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -936,6 +988,16 @@ const (
 
 func (e AcePluginProtocols) ToPointer() *AcePluginProtocols {
 	return &e
+}
+
+// AcePluginProtocolsValues returns every known AcePluginProtocols value in schema order.
+func AcePluginProtocolsValues() []AcePluginProtocols {
+	return []AcePluginProtocols{
+		AcePluginProtocolsGrpc,
+		AcePluginProtocolsGrpcs,
+		AcePluginProtocolsHTTP,
+		AcePluginProtocolsHTTPS,
+	}
 }
 func (e *AcePluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -205,6 +205,22 @@ const (
 func (e FileLogPluginProtocols) ToPointer() *FileLogPluginProtocols {
 	return &e
 }
+
+// FileLogPluginProtocolsValues returns every known FileLogPluginProtocols value in schema order.
+func FileLogPluginProtocolsValues() []FileLogPluginProtocols {
+	return []FileLogPluginProtocols{
+		FileLogPluginProtocolsGrpc,
+		FileLogPluginProtocolsGrpcs,
+		FileLogPluginProtocolsHTTP,
+		FileLogPluginProtocolsHTTPS,
+		FileLogPluginProtocolsTCP,
+		FileLogPluginProtocolsTLS,
+		FileLogPluginProtocolsTLSPassthrough,
+		FileLogPluginProtocolsUDP,
+		FileLogPluginProtocolsWs,
+		FileLogPluginProtocolsWss,
+	}
+}
 func (e *FileLogPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

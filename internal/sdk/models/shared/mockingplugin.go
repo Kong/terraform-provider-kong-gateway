@@ -261,6 +261,16 @@ const (
 func (e MockingPluginProtocols) ToPointer() *MockingPluginProtocols {
 	return &e
 }
+
+// MockingPluginProtocolsValues returns every known MockingPluginProtocols value in schema order.
+func MockingPluginProtocolsValues() []MockingPluginProtocols {
+	return []MockingPluginProtocols{
+		MockingPluginProtocolsGrpc,
+		MockingPluginProtocolsGrpcs,
+		MockingPluginProtocolsHTTP,
+		MockingPluginProtocolsHTTPS,
+	}
+}
 func (e *MockingPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

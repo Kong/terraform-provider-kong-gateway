@@ -133,6 +133,14 @@ const (
 func (e AutoOffsetReset) ToPointer() *AutoOffsetReset {
 	return &e
 }
+
+// AutoOffsetResetValues returns every known AutoOffsetReset value in schema order.
+func AutoOffsetResetValues() []AutoOffsetReset {
+	return []AutoOffsetReset{
+		AutoOffsetResetEarliest,
+		AutoOffsetResetLatest,
+	}
+}
 func (e *AutoOffsetReset) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -192,6 +200,14 @@ const (
 func (e CommitStrategy) ToPointer() *CommitStrategy {
 	return &e
 }
+
+// CommitStrategyValues returns every known CommitStrategy value in schema order.
+func CommitStrategyValues() []CommitStrategy {
+	return []CommitStrategy{
+		CommitStrategyAuto,
+		CommitStrategyOff,
+	}
+}
 func (e *CommitStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -219,6 +235,15 @@ const (
 
 func (e ConfluentConsumePluginConfigMode) ToPointer() *ConfluentConsumePluginConfigMode {
 	return &e
+}
+
+// ConfluentConsumePluginConfigModeValues returns every known ConfluentConsumePluginConfigMode value in schema order.
+func ConfluentConsumePluginConfigModeValues() []ConfluentConsumePluginConfigMode {
+	return []ConfluentConsumePluginConfigMode{
+		ConfluentConsumePluginConfigModeKongConsumer,
+		ConfluentConsumePluginConfigModeManual,
+		ConfluentConsumePluginConfigModeRandom,
+	}
 }
 func (e *ConfluentConsumePluginConfigMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -305,6 +330,14 @@ const (
 func (e MessageDeserializer) ToPointer() *MessageDeserializer {
 	return &e
 }
+
+// MessageDeserializerValues returns every known MessageDeserializer value in schema order.
+func MessageDeserializerValues() []MessageDeserializer {
+	return []MessageDeserializer{
+		MessageDeserializerJSON,
+		MessageDeserializerNoop,
+	}
+}
 func (e *MessageDeserializer) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -332,6 +365,15 @@ const (
 
 func (e ConfluentConsumePluginMode) ToPointer() *ConfluentConsumePluginMode {
 	return &e
+}
+
+// ConfluentConsumePluginModeValues returns every known ConfluentConsumePluginMode value in schema order.
+func ConfluentConsumePluginModeValues() []ConfluentConsumePluginMode {
+	return []ConfluentConsumePluginMode{
+		ConfluentConsumePluginModeHTTPGet,
+		ConfluentConsumePluginModeServerSentEvents,
+		ConfluentConsumePluginModeWebsocket,
+	}
 }
 func (e *ConfluentConsumePluginMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -462,6 +504,15 @@ const (
 func (e ConfluentConsumePluginConfigSchemaRegistryMode) ToPointer() *ConfluentConsumePluginConfigSchemaRegistryMode {
 	return &e
 }
+
+// ConfluentConsumePluginConfigSchemaRegistryModeValues returns every known ConfluentConsumePluginConfigSchemaRegistryMode value in schema order.
+func ConfluentConsumePluginConfigSchemaRegistryModeValues() []ConfluentConsumePluginConfigSchemaRegistryMode {
+	return []ConfluentConsumePluginConfigSchemaRegistryMode{
+		ConfluentConsumePluginConfigSchemaRegistryModeBasic,
+		ConfluentConsumePluginConfigSchemaRegistryModeNone,
+		ConfluentConsumePluginConfigSchemaRegistryModeOauth2,
+	}
+}
 func (e *ConfluentConsumePluginConfigSchemaRegistryMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -490,6 +541,14 @@ const (
 
 func (e ConfluentConsumePluginGrantType) ToPointer() *ConfluentConsumePluginGrantType {
 	return &e
+}
+
+// ConfluentConsumePluginGrantTypeValues returns every known ConfluentConsumePluginGrantType value in schema order.
+func ConfluentConsumePluginGrantTypeValues() []ConfluentConsumePluginGrantType {
+	return []ConfluentConsumePluginGrantType{
+		ConfluentConsumePluginGrantTypeClientCredentials,
+		ConfluentConsumePluginGrantTypePassword,
+	}
 }
 func (e *ConfluentConsumePluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -627,6 +686,16 @@ const (
 func (e ConfluentConsumePluginAuthMethod) ToPointer() *ConfluentConsumePluginAuthMethod {
 	return &e
 }
+
+// ConfluentConsumePluginAuthMethodValues returns every known ConfluentConsumePluginAuthMethod value in schema order.
+func ConfluentConsumePluginAuthMethodValues() []ConfluentConsumePluginAuthMethod {
+	return []ConfluentConsumePluginAuthMethod{
+		ConfluentConsumePluginAuthMethodClientSecretBasic,
+		ConfluentConsumePluginAuthMethodClientSecretJwt,
+		ConfluentConsumePluginAuthMethodClientSecretPost,
+		ConfluentConsumePluginAuthMethodNone,
+	}
+}
 func (e *ConfluentConsumePluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -657,6 +726,14 @@ const (
 
 func (e ConfluentConsumePluginClientSecretJwtAlg) ToPointer() *ConfluentConsumePluginClientSecretJwtAlg {
 	return &e
+}
+
+// ConfluentConsumePluginClientSecretJwtAlgValues returns every known ConfluentConsumePluginClientSecretJwtAlg value in schema order.
+func ConfluentConsumePluginClientSecretJwtAlgValues() []ConfluentConsumePluginClientSecretJwtAlg {
+	return []ConfluentConsumePluginClientSecretJwtAlg{
+		ConfluentConsumePluginClientSecretJwtAlgHs256,
+		ConfluentConsumePluginClientSecretJwtAlgHs512,
+	}
 }
 func (e *ConfluentConsumePluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
@@ -992,6 +1069,15 @@ const (
 func (e ConfluentConsumePluginConfigTopicsMode) ToPointer() *ConfluentConsumePluginConfigTopicsMode {
 	return &e
 }
+
+// ConfluentConsumePluginConfigTopicsModeValues returns every known ConfluentConsumePluginConfigTopicsMode value in schema order.
+func ConfluentConsumePluginConfigTopicsModeValues() []ConfluentConsumePluginConfigTopicsMode {
+	return []ConfluentConsumePluginConfigTopicsMode{
+		ConfluentConsumePluginConfigTopicsModeBasic,
+		ConfluentConsumePluginConfigTopicsModeNone,
+		ConfluentConsumePluginConfigTopicsModeOauth2,
+	}
+}
 func (e *ConfluentConsumePluginConfigTopicsMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1020,6 +1106,14 @@ const (
 
 func (e ConfluentConsumePluginConfigGrantType) ToPointer() *ConfluentConsumePluginConfigGrantType {
 	return &e
+}
+
+// ConfluentConsumePluginConfigGrantTypeValues returns every known ConfluentConsumePluginConfigGrantType value in schema order.
+func ConfluentConsumePluginConfigGrantTypeValues() []ConfluentConsumePluginConfigGrantType {
+	return []ConfluentConsumePluginConfigGrantType{
+		ConfluentConsumePluginConfigGrantTypeClientCredentials,
+		ConfluentConsumePluginConfigGrantTypePassword,
+	}
 }
 func (e *ConfluentConsumePluginConfigGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1157,6 +1251,16 @@ const (
 func (e ConfluentConsumePluginConfigAuthMethod) ToPointer() *ConfluentConsumePluginConfigAuthMethod {
 	return &e
 }
+
+// ConfluentConsumePluginConfigAuthMethodValues returns every known ConfluentConsumePluginConfigAuthMethod value in schema order.
+func ConfluentConsumePluginConfigAuthMethodValues() []ConfluentConsumePluginConfigAuthMethod {
+	return []ConfluentConsumePluginConfigAuthMethod{
+		ConfluentConsumePluginConfigAuthMethodClientSecretBasic,
+		ConfluentConsumePluginConfigAuthMethodClientSecretJwt,
+		ConfluentConsumePluginConfigAuthMethodClientSecretPost,
+		ConfluentConsumePluginConfigAuthMethodNone,
+	}
+}
 func (e *ConfluentConsumePluginConfigAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1187,6 +1291,14 @@ const (
 
 func (e ConfluentConsumePluginConfigClientSecretJwtAlg) ToPointer() *ConfluentConsumePluginConfigClientSecretJwtAlg {
 	return &e
+}
+
+// ConfluentConsumePluginConfigClientSecretJwtAlgValues returns every known ConfluentConsumePluginConfigClientSecretJwtAlg value in schema order.
+func ConfluentConsumePluginConfigClientSecretJwtAlgValues() []ConfluentConsumePluginConfigClientSecretJwtAlg {
+	return []ConfluentConsumePluginConfigClientSecretJwtAlg{
+		ConfluentConsumePluginConfigClientSecretJwtAlgHs256,
+		ConfluentConsumePluginConfigClientSecretJwtAlgHs512,
+	}
 }
 func (e *ConfluentConsumePluginConfigClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1742,6 +1854,18 @@ const (
 
 func (e ConfluentConsumePluginProtocols) ToPointer() *ConfluentConsumePluginProtocols {
 	return &e
+}
+
+// ConfluentConsumePluginProtocolsValues returns every known ConfluentConsumePluginProtocols value in schema order.
+func ConfluentConsumePluginProtocolsValues() []ConfluentConsumePluginProtocols {
+	return []ConfluentConsumePluginProtocols{
+		ConfluentConsumePluginProtocolsGrpc,
+		ConfluentConsumePluginProtocolsGrpcs,
+		ConfluentConsumePluginProtocolsHTTP,
+		ConfluentConsumePluginProtocolsHTTPS,
+		ConfluentConsumePluginProtocolsWs,
+		ConfluentConsumePluginProtocolsWss,
+	}
 }
 func (e *ConfluentConsumePluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

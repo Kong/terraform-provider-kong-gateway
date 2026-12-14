@@ -146,6 +146,15 @@ const (
 func (e Pkce) ToPointer() *Pkce {
 	return &e
 }
+
+// PkceValues returns every known Pkce value in schema order.
+func PkceValues() []Pkce {
+	return []Pkce{
+		PkceLax,
+		PkceNone,
+		PkceStrict,
+	}
+}
 func (e *Pkce) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -355,6 +364,18 @@ const (
 
 func (e Oauth2PluginProtocols) ToPointer() *Oauth2PluginProtocols {
 	return &e
+}
+
+// Oauth2PluginProtocolsValues returns every known Oauth2PluginProtocols value in schema order.
+func Oauth2PluginProtocolsValues() []Oauth2PluginProtocols {
+	return []Oauth2PluginProtocols{
+		Oauth2PluginProtocolsGrpc,
+		Oauth2PluginProtocolsGrpcs,
+		Oauth2PluginProtocolsHTTP,
+		Oauth2PluginProtocolsHTTPS,
+		Oauth2PluginProtocolsWs,
+		Oauth2PluginProtocolsWss,
+	}
 }
 func (e *Oauth2PluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

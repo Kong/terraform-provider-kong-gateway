@@ -139,6 +139,21 @@ const (
 func (e AuthMethods) ToPointer() *AuthMethods {
 	return &e
 }
+
+// AuthMethodsValues returns every known AuthMethods value in schema order.
+func AuthMethodsValues() []AuthMethods {
+	return []AuthMethods{
+		AuthMethodsAuthorizationCode,
+		AuthMethodsBearer,
+		AuthMethodsClientCredentials,
+		AuthMethodsIntrospection,
+		AuthMethodsKongOauth2,
+		AuthMethodsPassword,
+		AuthMethodsRefreshToken,
+		AuthMethodsSession,
+		AuthMethodsUserinfo,
+	}
+}
 func (e *AuthMethods) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -182,6 +197,16 @@ const (
 func (e AuthorizationCookieSameSite) ToPointer() *AuthorizationCookieSameSite {
 	return &e
 }
+
+// AuthorizationCookieSameSiteValues returns every known AuthorizationCookieSameSite value in schema order.
+func AuthorizationCookieSameSiteValues() []AuthorizationCookieSameSite {
+	return []AuthorizationCookieSameSite{
+		AuthorizationCookieSameSiteDefault,
+		AuthorizationCookieSameSiteLax,
+		AuthorizationCookieSameSiteNone,
+		AuthorizationCookieSameSiteStrict,
+	}
+}
 func (e *AuthorizationCookieSameSite) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -213,6 +238,16 @@ const (
 
 func (e BearerTokenParamType) ToPointer() *BearerTokenParamType {
 	return &e
+}
+
+// BearerTokenParamTypeValues returns every known BearerTokenParamType value in schema order.
+func BearerTokenParamTypeValues() []BearerTokenParamType {
+	return []BearerTokenParamType{
+		BearerTokenParamTypeBody,
+		BearerTokenParamTypeCookie,
+		BearerTokenParamTypeHeader,
+		BearerTokenParamTypeQuery,
+	}
 }
 func (e *BearerTokenParamType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -254,6 +289,25 @@ const (
 
 func (e OpenidConnectPluginClientAlg) ToPointer() *OpenidConnectPluginClientAlg {
 	return &e
+}
+
+// OpenidConnectPluginClientAlgValues returns every known OpenidConnectPluginClientAlg value in schema order.
+func OpenidConnectPluginClientAlgValues() []OpenidConnectPluginClientAlg {
+	return []OpenidConnectPluginClientAlg{
+		OpenidConnectPluginClientAlgEs256,
+		OpenidConnectPluginClientAlgEs384,
+		OpenidConnectPluginClientAlgEs512,
+		OpenidConnectPluginClientAlgEdDsa,
+		OpenidConnectPluginClientAlgHs256,
+		OpenidConnectPluginClientAlgHs384,
+		OpenidConnectPluginClientAlgHs512,
+		OpenidConnectPluginClientAlgPs256,
+		OpenidConnectPluginClientAlgPs384,
+		OpenidConnectPluginClientAlgPs512,
+		OpenidConnectPluginClientAlgRs256,
+		OpenidConnectPluginClientAlgRs384,
+		OpenidConnectPluginClientAlgRs512,
+	}
 }
 func (e *OpenidConnectPluginClientAlg) UnmarshalJSON(data []byte) error {
 	var v string
@@ -308,6 +362,19 @@ const (
 func (e OpenidConnectPluginClientAuth) ToPointer() *OpenidConnectPluginClientAuth {
 	return &e
 }
+
+// OpenidConnectPluginClientAuthValues returns every known OpenidConnectPluginClientAuth value in schema order.
+func OpenidConnectPluginClientAuthValues() []OpenidConnectPluginClientAuth {
+	return []OpenidConnectPluginClientAuth{
+		OpenidConnectPluginClientAuthClientSecretBasic,
+		OpenidConnectPluginClientAuthClientSecretJwt,
+		OpenidConnectPluginClientAuthClientSecretPost,
+		OpenidConnectPluginClientAuthNone,
+		OpenidConnectPluginClientAuthPrivateKeyJwt,
+		OpenidConnectPluginClientAuthSelfSignedTLSClientAuth,
+		OpenidConnectPluginClientAuthTLSClientAuth,
+	}
+}
 func (e *OpenidConnectPluginClientAuth) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -344,6 +411,15 @@ const (
 
 func (e ClientCredentialsParamType) ToPointer() *ClientCredentialsParamType {
 	return &e
+}
+
+// ClientCredentialsParamTypeValues returns every known ClientCredentialsParamType value in schema order.
+func ClientCredentialsParamTypeValues() []ClientCredentialsParamType {
+	return []ClientCredentialsParamType{
+		ClientCredentialsParamTypeBody,
+		ClientCredentialsParamTypeHeader,
+		ClientCredentialsParamTypeQuery,
+	}
 }
 func (e *ClientCredentialsParamType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -587,6 +663,14 @@ const (
 func (e ClusterCacheItems) ToPointer() *ClusterCacheItems {
 	return &e
 }
+
+// ClusterCacheItemsValues returns every known ClusterCacheItems value in schema order.
+func ClusterCacheItemsValues() []ClusterCacheItems {
+	return []ClusterCacheItems{
+		ClusterCacheItemsIntrospection,
+		ClusterCacheItemsTokens,
+	}
+}
 func (e *ClusterCacheItems) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -615,6 +699,16 @@ const (
 
 func (e OpenidConnectPluginAuthProvider) ToPointer() *OpenidConnectPluginAuthProvider {
 	return &e
+}
+
+// OpenidConnectPluginAuthProviderValues returns every known OpenidConnectPluginAuthProvider value in schema order.
+func OpenidConnectPluginAuthProviderValues() []OpenidConnectPluginAuthProvider {
+	return []OpenidConnectPluginAuthProvider{
+		OpenidConnectPluginAuthProviderAws,
+		OpenidConnectPluginAuthProviderAzure,
+		OpenidConnectPluginAuthProviderGcp,
+		OpenidConnectPluginAuthProviderOauth,
+	}
 }
 func (e *OpenidConnectPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
@@ -648,6 +742,15 @@ const (
 func (e OpenidConnectPluginAuthMethod) ToPointer() *OpenidConnectPluginAuthMethod {
 	return &e
 }
+
+// OpenidConnectPluginAuthMethodValues returns every known OpenidConnectPluginAuthMethod value in schema order.
+func OpenidConnectPluginAuthMethodValues() []OpenidConnectPluginAuthMethod {
+	return []OpenidConnectPluginAuthMethod{
+		OpenidConnectPluginAuthMethodClientSecretBasic,
+		OpenidConnectPluginAuthMethodClientSecretJwt,
+		OpenidConnectPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *OpenidConnectPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -677,6 +780,14 @@ const (
 func (e OpenidConnectPluginClientSecretJwtAlg) ToPointer() *OpenidConnectPluginClientSecretJwtAlg {
 	return &e
 }
+
+// OpenidConnectPluginClientSecretJwtAlgValues returns every known OpenidConnectPluginClientSecretJwtAlg value in schema order.
+func OpenidConnectPluginClientSecretJwtAlgValues() []OpenidConnectPluginClientSecretJwtAlg {
+	return []OpenidConnectPluginClientSecretJwtAlg{
+		OpenidConnectPluginClientSecretJwtAlgHs256,
+		OpenidConnectPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *OpenidConnectPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -703,6 +814,14 @@ const (
 
 func (e OpenidConnectPluginGrantType) ToPointer() *OpenidConnectPluginGrantType {
 	return &e
+}
+
+// OpenidConnectPluginGrantTypeValues returns every known OpenidConnectPluginGrantType value in schema order.
+func OpenidConnectPluginGrantTypeValues() []OpenidConnectPluginGrantType {
+	return []OpenidConnectPluginGrantType{
+		OpenidConnectPluginGrantTypeClientCredentials,
+		OpenidConnectPluginGrantTypePassword,
+	}
 }
 func (e *OpenidConnectPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1078,6 +1197,15 @@ const (
 func (e OpenidConnectPluginSentinelRole) ToPointer() *OpenidConnectPluginSentinelRole {
 	return &e
 }
+
+// OpenidConnectPluginSentinelRoleValues returns every known OpenidConnectPluginSentinelRole value in schema order.
+func OpenidConnectPluginSentinelRoleValues() []OpenidConnectPluginSentinelRole {
+	return []OpenidConnectPluginSentinelRole{
+		OpenidConnectPluginSentinelRoleAny,
+		OpenidConnectPluginSentinelRoleMaster,
+		OpenidConnectPluginSentinelRoleSlave,
+	}
+}
 func (e *OpenidConnectPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1319,6 +1447,14 @@ const (
 func (e ClusterCacheStrategy) ToPointer() *ClusterCacheStrategy {
 	return &e
 }
+
+// ClusterCacheStrategyValues returns every known ClusterCacheStrategy value in schema order.
+func ClusterCacheStrategyValues() []ClusterCacheStrategy {
+	return []ClusterCacheStrategy{
+		ClusterCacheStrategyOff,
+		ClusterCacheStrategyRedis,
+	}
+}
 func (e *ClusterCacheStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1345,6 +1481,15 @@ const (
 
 func (e OpenidConnectPluginConsumerBy) ToPointer() *OpenidConnectPluginConsumerBy {
 	return &e
+}
+
+// OpenidConnectPluginConsumerByValues returns every known OpenidConnectPluginConsumerBy value in schema order.
+func OpenidConnectPluginConsumerByValues() []OpenidConnectPluginConsumerBy {
+	return []OpenidConnectPluginConsumerBy{
+		OpenidConnectPluginConsumerByCustomID,
+		OpenidConnectPluginConsumerByID,
+		OpenidConnectPluginConsumerByUsername,
+	}
 }
 func (e *OpenidConnectPluginConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1380,6 +1525,21 @@ const (
 
 func (e DisableSession) ToPointer() *DisableSession {
 	return &e
+}
+
+// DisableSessionValues returns every known DisableSession value in schema order.
+func DisableSessionValues() []DisableSession {
+	return []DisableSession{
+		DisableSessionAuthorizationCode,
+		DisableSessionBearer,
+		DisableSessionClientCredentials,
+		DisableSessionIntrospection,
+		DisableSessionKongOauth2,
+		DisableSessionPassword,
+		DisableSessionRefreshToken,
+		DisableSessionSession,
+		DisableSessionUserinfo,
+	}
 }
 func (e *DisableSession) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1454,6 +1614,15 @@ const (
 func (e IDTokenParamType) ToPointer() *IDTokenParamType {
 	return &e
 }
+
+// IDTokenParamTypeValues returns every known IDTokenParamType value in schema order.
+func IDTokenParamTypeValues() []IDTokenParamType {
+	return []IDTokenParamType{
+		IDTokenParamTypeBody,
+		IDTokenParamTypeHeader,
+		IDTokenParamTypeQuery,
+	}
+}
 func (e *IDTokenParamType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1486,6 +1655,19 @@ const (
 
 func (e IgnoreSignature) ToPointer() *IgnoreSignature {
 	return &e
+}
+
+// IgnoreSignatureValues returns every known IgnoreSignature value in schema order.
+func IgnoreSignatureValues() []IgnoreSignature {
+	return []IgnoreSignature{
+		IgnoreSignatureAuthorizationCode,
+		IgnoreSignatureClientCredentials,
+		IgnoreSignatureIntrospection,
+		IgnoreSignaturePassword,
+		IgnoreSignatureRefreshToken,
+		IgnoreSignatureSession,
+		IgnoreSignatureUserinfo,
+	}
 }
 func (e *IgnoreSignature) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1525,6 +1707,15 @@ const (
 func (e IntrospectionAccept) ToPointer() *IntrospectionAccept {
 	return &e
 }
+
+// IntrospectionAcceptValues returns every known IntrospectionAccept value in schema order.
+func IntrospectionAcceptValues() []IntrospectionAccept {
+	return []IntrospectionAccept{
+		IntrospectionAcceptApplicationJSON,
+		IntrospectionAcceptApplicationJwt,
+		IntrospectionAcceptApplicationTokenIntrospectionPlusJwt,
+	}
+}
 func (e *IntrospectionAccept) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1558,6 +1749,19 @@ const (
 
 func (e IntrospectionEndpointAuthMethod) ToPointer() *IntrospectionEndpointAuthMethod {
 	return &e
+}
+
+// IntrospectionEndpointAuthMethodValues returns every known IntrospectionEndpointAuthMethod value in schema order.
+func IntrospectionEndpointAuthMethodValues() []IntrospectionEndpointAuthMethod {
+	return []IntrospectionEndpointAuthMethod{
+		IntrospectionEndpointAuthMethodClientSecretBasic,
+		IntrospectionEndpointAuthMethodClientSecretJwt,
+		IntrospectionEndpointAuthMethodClientSecretPost,
+		IntrospectionEndpointAuthMethodNone,
+		IntrospectionEndpointAuthMethodPrivateKeyJwt,
+		IntrospectionEndpointAuthMethodSelfSignedTLSClientAuth,
+		IntrospectionEndpointAuthMethodTLSClientAuth,
+	}
 }
 func (e *IntrospectionEndpointAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1597,6 +1801,15 @@ const (
 func (e LoginAction) ToPointer() *LoginAction {
 	return &e
 }
+
+// LoginActionValues returns every known LoginAction value in schema order.
+func LoginActionValues() []LoginAction {
+	return []LoginAction{
+		LoginActionRedirect,
+		LoginActionResponse,
+		LoginActionUpstream,
+	}
+}
 func (e *LoginAction) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1631,6 +1844,21 @@ const (
 
 func (e LoginMethods) ToPointer() *LoginMethods {
 	return &e
+}
+
+// LoginMethodsValues returns every known LoginMethods value in schema order.
+func LoginMethodsValues() []LoginMethods {
+	return []LoginMethods{
+		LoginMethodsAuthorizationCode,
+		LoginMethodsBearer,
+		LoginMethodsClientCredentials,
+		LoginMethodsIntrospection,
+		LoginMethodsKongOauth2,
+		LoginMethodsPassword,
+		LoginMethodsRefreshToken,
+		LoginMethodsSession,
+		LoginMethodsUserinfo,
+	}
 }
 func (e *LoginMethods) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1673,6 +1901,14 @@ const (
 func (e LoginRedirectMode) ToPointer() *LoginRedirectMode {
 	return &e
 }
+
+// LoginRedirectModeValues returns every known LoginRedirectMode value in schema order.
+func LoginRedirectModeValues() []LoginRedirectMode {
+	return []LoginRedirectMode{
+		LoginRedirectModeFragment,
+		LoginRedirectModeQuery,
+	}
+}
 func (e *LoginRedirectMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1701,6 +1937,17 @@ const (
 
 func (e LoginTokens) ToPointer() *LoginTokens {
 	return &e
+}
+
+// LoginTokensValues returns every known LoginTokens value in schema order.
+func LoginTokensValues() []LoginTokens {
+	return []LoginTokens{
+		LoginTokensAccessToken,
+		LoginTokensIDToken,
+		LoginTokensIntrospection,
+		LoginTokensRefreshToken,
+		LoginTokensTokens,
+	}
 }
 func (e *LoginTokens) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1735,6 +1982,15 @@ const (
 func (e LogoutMethods) ToPointer() *LogoutMethods {
 	return &e
 }
+
+// LogoutMethodsValues returns every known LogoutMethods value in schema order.
+func LogoutMethodsValues() []LogoutMethods {
+	return []LogoutMethods{
+		LogoutMethodsDelete,
+		LogoutMethodsGet,
+		LogoutMethodsPost,
+	}
+}
 func (e *LogoutMethods) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1763,6 +2019,15 @@ const (
 
 func (e PasswordParamType) ToPointer() *PasswordParamType {
 	return &e
+}
+
+// PasswordParamTypeValues returns every known PasswordParamType value in schema order.
+func PasswordParamTypeValues() []PasswordParamType {
+	return []PasswordParamType{
+		PasswordParamTypeBody,
+		PasswordParamTypeHeader,
+		PasswordParamTypeQuery,
+	}
 }
 func (e *PasswordParamType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1872,6 +2137,15 @@ const (
 func (e ProofOfPossessionDpop) ToPointer() *ProofOfPossessionDpop {
 	return &e
 }
+
+// ProofOfPossessionDpopValues returns every known ProofOfPossessionDpop value in schema order.
+func ProofOfPossessionDpopValues() []ProofOfPossessionDpop {
+	return []ProofOfPossessionDpop{
+		ProofOfPossessionDpopOff,
+		ProofOfPossessionDpopOptional,
+		ProofOfPossessionDpopStrict,
+	}
+}
 func (e *ProofOfPossessionDpop) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1902,6 +2176,15 @@ const (
 func (e ProofOfPossessionMtls) ToPointer() *ProofOfPossessionMtls {
 	return &e
 }
+
+// ProofOfPossessionMtlsValues returns every known ProofOfPossessionMtls value in schema order.
+func ProofOfPossessionMtlsValues() []ProofOfPossessionMtls {
+	return []ProofOfPossessionMtls{
+		ProofOfPossessionMtlsOff,
+		ProofOfPossessionMtlsOptional,
+		ProofOfPossessionMtlsStrict,
+	}
+}
 func (e *ProofOfPossessionMtls) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1931,6 +2214,14 @@ const (
 func (e OpenidConnectPluginCertificateHeaderFormat) ToPointer() *OpenidConnectPluginCertificateHeaderFormat {
 	return &e
 }
+
+// OpenidConnectPluginCertificateHeaderFormatValues returns every known OpenidConnectPluginCertificateHeaderFormat value in schema order.
+func OpenidConnectPluginCertificateHeaderFormatValues() []OpenidConnectPluginCertificateHeaderFormat {
+	return []OpenidConnectPluginCertificateHeaderFormat{
+		OpenidConnectPluginCertificateHeaderFormatBase64Encoded,
+		OpenidConnectPluginCertificateHeaderFormatURLEncoded,
+	}
+}
 func (e *OpenidConnectPluginCertificateHeaderFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1958,6 +2249,15 @@ const (
 
 func (e OpenidConnectPluginRevocationCheckMode) ToPointer() *OpenidConnectPluginRevocationCheckMode {
 	return &e
+}
+
+// OpenidConnectPluginRevocationCheckModeValues returns every known OpenidConnectPluginRevocationCheckMode value in schema order.
+func OpenidConnectPluginRevocationCheckModeValues() []OpenidConnectPluginRevocationCheckMode {
+	return []OpenidConnectPluginRevocationCheckMode{
+		OpenidConnectPluginRevocationCheckModeIgnoreCaError,
+		OpenidConnectPluginRevocationCheckModeSkip,
+		OpenidConnectPluginRevocationCheckModeStrict,
+	}
 }
 func (e *OpenidConnectPluginRevocationCheckMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2176,6 +2476,19 @@ const (
 func (e PushedAuthorizationRequestEndpointAuthMethod) ToPointer() *PushedAuthorizationRequestEndpointAuthMethod {
 	return &e
 }
+
+// PushedAuthorizationRequestEndpointAuthMethodValues returns every known PushedAuthorizationRequestEndpointAuthMethod value in schema order.
+func PushedAuthorizationRequestEndpointAuthMethodValues() []PushedAuthorizationRequestEndpointAuthMethod {
+	return []PushedAuthorizationRequestEndpointAuthMethod{
+		PushedAuthorizationRequestEndpointAuthMethodClientSecretBasic,
+		PushedAuthorizationRequestEndpointAuthMethodClientSecretJwt,
+		PushedAuthorizationRequestEndpointAuthMethodClientSecretPost,
+		PushedAuthorizationRequestEndpointAuthMethodNone,
+		PushedAuthorizationRequestEndpointAuthMethodPrivateKeyJwt,
+		PushedAuthorizationRequestEndpointAuthMethodSelfSignedTLSClientAuth,
+		PushedAuthorizationRequestEndpointAuthMethodTLSClientAuth,
+	}
+}
 func (e *PushedAuthorizationRequestEndpointAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2215,6 +2528,16 @@ const (
 func (e OpenidConnectPluginConfigAuthProvider) ToPointer() *OpenidConnectPluginConfigAuthProvider {
 	return &e
 }
+
+// OpenidConnectPluginConfigAuthProviderValues returns every known OpenidConnectPluginConfigAuthProvider value in schema order.
+func OpenidConnectPluginConfigAuthProviderValues() []OpenidConnectPluginConfigAuthProvider {
+	return []OpenidConnectPluginConfigAuthProvider{
+		OpenidConnectPluginConfigAuthProviderAws,
+		OpenidConnectPluginConfigAuthProviderAzure,
+		OpenidConnectPluginConfigAuthProviderGcp,
+		OpenidConnectPluginConfigAuthProviderOauth,
+	}
+}
 func (e *OpenidConnectPluginConfigAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2247,6 +2570,15 @@ const (
 func (e OpenidConnectPluginConfigAuthMethod) ToPointer() *OpenidConnectPluginConfigAuthMethod {
 	return &e
 }
+
+// OpenidConnectPluginConfigAuthMethodValues returns every known OpenidConnectPluginConfigAuthMethod value in schema order.
+func OpenidConnectPluginConfigAuthMethodValues() []OpenidConnectPluginConfigAuthMethod {
+	return []OpenidConnectPluginConfigAuthMethod{
+		OpenidConnectPluginConfigAuthMethodClientSecretBasic,
+		OpenidConnectPluginConfigAuthMethodClientSecretJwt,
+		OpenidConnectPluginConfigAuthMethodClientSecretPost,
+	}
+}
 func (e *OpenidConnectPluginConfigAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2276,6 +2608,14 @@ const (
 func (e OpenidConnectPluginConfigClientSecretJwtAlg) ToPointer() *OpenidConnectPluginConfigClientSecretJwtAlg {
 	return &e
 }
+
+// OpenidConnectPluginConfigClientSecretJwtAlgValues returns every known OpenidConnectPluginConfigClientSecretJwtAlg value in schema order.
+func OpenidConnectPluginConfigClientSecretJwtAlgValues() []OpenidConnectPluginConfigClientSecretJwtAlg {
+	return []OpenidConnectPluginConfigClientSecretJwtAlg{
+		OpenidConnectPluginConfigClientSecretJwtAlgHs256,
+		OpenidConnectPluginConfigClientSecretJwtAlgHs512,
+	}
+}
 func (e *OpenidConnectPluginConfigClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2302,6 +2642,14 @@ const (
 
 func (e OpenidConnectPluginConfigGrantType) ToPointer() *OpenidConnectPluginConfigGrantType {
 	return &e
+}
+
+// OpenidConnectPluginConfigGrantTypeValues returns every known OpenidConnectPluginConfigGrantType value in schema order.
+func OpenidConnectPluginConfigGrantTypeValues() []OpenidConnectPluginConfigGrantType {
+	return []OpenidConnectPluginConfigGrantType{
+		OpenidConnectPluginConfigGrantTypeClientCredentials,
+		OpenidConnectPluginConfigGrantTypePassword,
+	}
 }
 func (e *OpenidConnectPluginConfigGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2677,6 +3025,15 @@ const (
 func (e OpenidConnectPluginConfigSentinelRole) ToPointer() *OpenidConnectPluginConfigSentinelRole {
 	return &e
 }
+
+// OpenidConnectPluginConfigSentinelRoleValues returns every known OpenidConnectPluginConfigSentinelRole value in schema order.
+func OpenidConnectPluginConfigSentinelRoleValues() []OpenidConnectPluginConfigSentinelRole {
+	return []OpenidConnectPluginConfigSentinelRole{
+		OpenidConnectPluginConfigSentinelRoleAny,
+		OpenidConnectPluginConfigSentinelRoleMaster,
+		OpenidConnectPluginConfigSentinelRoleSlave,
+	}
+}
 func (e *OpenidConnectPluginConfigSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2936,6 +3293,15 @@ const (
 func (e RefreshTokenParamType) ToPointer() *RefreshTokenParamType {
 	return &e
 }
+
+// RefreshTokenParamTypeValues returns every known RefreshTokenParamType value in schema order.
+func RefreshTokenParamTypeValues() []RefreshTokenParamType {
+	return []RefreshTokenParamType{
+		RefreshTokenParamTypeBody,
+		RefreshTokenParamTypeHeader,
+		RefreshTokenParamTypeQuery,
+	}
+}
 func (e *RefreshTokenParamType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2969,6 +3335,19 @@ const (
 
 func (e ResponseMode) ToPointer() *ResponseMode {
 	return &e
+}
+
+// ResponseModeValues returns every known ResponseMode value in schema order.
+func ResponseModeValues() []ResponseMode {
+	return []ResponseMode{
+		ResponseModeFormPost,
+		ResponseModeFormPostJwt,
+		ResponseModeFragment,
+		ResponseModeFragmentJwt,
+		ResponseModeJwt,
+		ResponseModeQuery,
+		ResponseModeQueryJwt,
+	}
 }
 func (e *ResponseMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -3012,6 +3391,19 @@ const (
 func (e RevocationEndpointAuthMethod) ToPointer() *RevocationEndpointAuthMethod {
 	return &e
 }
+
+// RevocationEndpointAuthMethodValues returns every known RevocationEndpointAuthMethod value in schema order.
+func RevocationEndpointAuthMethodValues() []RevocationEndpointAuthMethod {
+	return []RevocationEndpointAuthMethod{
+		RevocationEndpointAuthMethodClientSecretBasic,
+		RevocationEndpointAuthMethodClientSecretJwt,
+		RevocationEndpointAuthMethodClientSecretPost,
+		RevocationEndpointAuthMethodNone,
+		RevocationEndpointAuthMethodPrivateKeyJwt,
+		RevocationEndpointAuthMethodSelfSignedTLSClientAuth,
+		RevocationEndpointAuthMethodTLSClientAuth,
+	}
+}
 func (e *RevocationEndpointAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3049,6 +3441,15 @@ const (
 func (e SessionBind) ToPointer() *SessionBind {
 	return &e
 }
+
+// SessionBindValues returns every known SessionBind value in schema order.
+func SessionBindValues() []SessionBind {
+	return []SessionBind{
+		SessionBindIP,
+		SessionBindScheme,
+		SessionBindUserAgent,
+	}
+}
 func (e *SessionBind) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3079,6 +3480,16 @@ const (
 
 func (e SessionCookieSameSite) ToPointer() *SessionCookieSameSite {
 	return &e
+}
+
+// SessionCookieSameSiteValues returns every known SessionCookieSameSite value in schema order.
+func SessionCookieSameSiteValues() []SessionCookieSameSite {
+	return []SessionCookieSameSite{
+		SessionCookieSameSiteDefault,
+		SessionCookieSameSiteLax,
+		SessionCookieSameSiteNone,
+		SessionCookieSameSiteStrict,
+	}
 }
 func (e *SessionCookieSameSite) UnmarshalJSON(data []byte) error {
 	var v string
@@ -3114,6 +3525,19 @@ const (
 
 func (e SessionRequestHeaders) ToPointer() *SessionRequestHeaders {
 	return &e
+}
+
+// SessionRequestHeadersValues returns every known SessionRequestHeaders value in schema order.
+func SessionRequestHeadersValues() []SessionRequestHeaders {
+	return []SessionRequestHeaders{
+		SessionRequestHeadersAbsoluteTimeout,
+		SessionRequestHeadersAudience,
+		SessionRequestHeadersID,
+		SessionRequestHeadersIdlingTimeout,
+		SessionRequestHeadersRollingTimeout,
+		SessionRequestHeadersSubject,
+		SessionRequestHeadersTimeout,
+	}
 }
 func (e *SessionRequestHeaders) UnmarshalJSON(data []byte) error {
 	var v string
@@ -3156,6 +3580,19 @@ const (
 func (e SessionResponseHeaders) ToPointer() *SessionResponseHeaders {
 	return &e
 }
+
+// SessionResponseHeadersValues returns every known SessionResponseHeaders value in schema order.
+func SessionResponseHeadersValues() []SessionResponseHeaders {
+	return []SessionResponseHeaders{
+		SessionResponseHeadersAbsoluteTimeout,
+		SessionResponseHeadersAudience,
+		SessionResponseHeadersID,
+		SessionResponseHeadersIdlingTimeout,
+		SessionResponseHeadersRollingTimeout,
+		SessionResponseHeadersSubject,
+		SessionResponseHeadersTimeout,
+	}
+}
 func (e *SessionResponseHeaders) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3195,6 +3632,16 @@ const (
 func (e SessionStorage) ToPointer() *SessionStorage {
 	return &e
 }
+
+// SessionStorageValues returns every known SessionStorage value in schema order.
+func SessionStorageValues() []SessionStorage {
+	return []SessionStorage{
+		SessionStorageCookie,
+		SessionStorageMemcache,
+		SessionStorageMemcached,
+		SessionStorageRedis,
+	}
+}
 func (e *SessionStorage) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3230,6 +3677,19 @@ const (
 
 func (e TokenEndpointAuthMethod) ToPointer() *TokenEndpointAuthMethod {
 	return &e
+}
+
+// TokenEndpointAuthMethodValues returns every known TokenEndpointAuthMethod value in schema order.
+func TokenEndpointAuthMethodValues() []TokenEndpointAuthMethod {
+	return []TokenEndpointAuthMethod{
+		TokenEndpointAuthMethodClientSecretBasic,
+		TokenEndpointAuthMethodClientSecretJwt,
+		TokenEndpointAuthMethodClientSecretPost,
+		TokenEndpointAuthMethodNone,
+		TokenEndpointAuthMethodPrivateKeyJwt,
+		TokenEndpointAuthMethodSelfSignedTLSClientAuth,
+		TokenEndpointAuthMethodTLSClientAuth,
+	}
 }
 func (e *TokenEndpointAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
@@ -3301,6 +3761,14 @@ const (
 func (e GrantType) ToPointer() *GrantType {
 	return &e
 }
+
+// GrantTypeValues returns every known GrantType value in schema order.
+func GrantTypeValues() []GrantType {
+	return []GrantType{
+		GrantTypeJwtBearer,
+		GrantTypeTokenExchange,
+	}
+}
 func (e *GrantType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3327,6 +3795,14 @@ const (
 
 func (e MapIdentitiesFrom) ToPointer() *MapIdentitiesFrom {
 	return &e
+}
+
+// MapIdentitiesFromValues returns every known MapIdentitiesFrom value in schema order.
+func MapIdentitiesFromValues() []MapIdentitiesFrom {
+	return []MapIdentitiesFrom{
+		MapIdentitiesFromExchangedTokens,
+		MapIdentitiesFromSubjectToken,
+	}
 }
 func (e *MapIdentitiesFrom) UnmarshalJSON(data []byte) error {
 	var v string
@@ -3355,6 +3831,14 @@ const (
 func (e OpenidConnectPluginProvider) ToPointer() *OpenidConnectPluginProvider {
 	return &e
 }
+
+// OpenidConnectPluginProviderValues returns every known OpenidConnectPluginProvider value in schema order.
+func OpenidConnectPluginProviderValues() []OpenidConnectPluginProvider {
+	return []OpenidConnectPluginProvider{
+		OpenidConnectPluginProviderMicrosoft,
+		OpenidConnectPluginProviderStandard,
+	}
+}
 func (e *OpenidConnectPluginProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3382,6 +3866,15 @@ const (
 
 func (e OpenidConnectPluginSource) ToPointer() *OpenidConnectPluginSource {
 	return &e
+}
+
+// OpenidConnectPluginSourceValues returns every known OpenidConnectPluginSource value in schema order.
+func OpenidConnectPluginSourceValues() []OpenidConnectPluginSource {
+	return []OpenidConnectPluginSource{
+		OpenidConnectPluginSourceConfig,
+		OpenidConnectPluginSourceHeader,
+		OpenidConnectPluginSourceNone,
+	}
 }
 func (e *OpenidConnectPluginSource) UnmarshalJSON(data []byte) error {
 	var v string
@@ -3748,6 +4241,16 @@ const (
 func (e TokenHeadersGrants) ToPointer() *TokenHeadersGrants {
 	return &e
 }
+
+// TokenHeadersGrantsValues returns every known TokenHeadersGrants value in schema order.
+func TokenHeadersGrantsValues() []TokenHeadersGrants {
+	return []TokenHeadersGrants{
+		TokenHeadersGrantsAuthorizationCode,
+		TokenHeadersGrantsClientCredentials,
+		TokenHeadersGrantsPassword,
+		TokenHeadersGrantsRefreshToken,
+	}
+}
 func (e *TokenHeadersGrants) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3810,6 +4313,14 @@ const (
 
 func (e UserinfoAccept) ToPointer() *UserinfoAccept {
 	return &e
+}
+
+// UserinfoAcceptValues returns every known UserinfoAccept value in schema order.
+func UserinfoAcceptValues() []UserinfoAccept {
+	return []UserinfoAccept{
+		UserinfoAcceptApplicationJSON,
+		UserinfoAcceptApplicationJwt,
+	}
 }
 func (e *UserinfoAccept) UnmarshalJSON(data []byte) error {
 	var v string
@@ -5969,6 +6480,18 @@ const (
 
 func (e OpenidConnectPluginProtocols) ToPointer() *OpenidConnectPluginProtocols {
 	return &e
+}
+
+// OpenidConnectPluginProtocolsValues returns every known OpenidConnectPluginProtocols value in schema order.
+func OpenidConnectPluginProtocolsValues() []OpenidConnectPluginProtocols {
+	return []OpenidConnectPluginProtocols{
+		OpenidConnectPluginProtocolsGrpc,
+		OpenidConnectPluginProtocolsGrpcs,
+		OpenidConnectPluginProtocolsHTTP,
+		OpenidConnectPluginProtocolsHTTPS,
+		OpenidConnectPluginProtocolsWs,
+		OpenidConnectPluginProtocolsWss,
+	}
 }
 func (e *OpenidConnectPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

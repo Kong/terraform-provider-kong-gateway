@@ -133,6 +133,14 @@ const (
 func (e CostStrategy) ToPointer() *CostStrategy {
 	return &e
 }
+
+// CostStrategyValues returns every known CostStrategy value in schema order.
+func CostStrategyValues() []CostStrategy {
+	return []CostStrategy{
+		CostStrategyDefault,
+		CostStrategyNodeQuantifier,
+	}
+}
 func (e *CostStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -160,6 +168,15 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginIdentifier) ToPointer() *GraphqlRateLimitingAdvancedPluginIdentifier {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginIdentifierValues returns every known GraphqlRateLimitingAdvancedPluginIdentifier value in schema order.
+func GraphqlRateLimitingAdvancedPluginIdentifierValues() []GraphqlRateLimitingAdvancedPluginIdentifier {
+	return []GraphqlRateLimitingAdvancedPluginIdentifier{
+		GraphqlRateLimitingAdvancedPluginIdentifierConsumer,
+		GraphqlRateLimitingAdvancedPluginIdentifierCredential,
+		GraphqlRateLimitingAdvancedPluginIdentifierIP,
+	}
 }
 func (e *GraphqlRateLimitingAdvancedPluginIdentifier) UnmarshalJSON(data []byte) error {
 	var v string
@@ -191,6 +208,16 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginAuthProvider) ToPointer() *GraphqlRateLimitingAdvancedPluginAuthProvider {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginAuthProviderValues returns every known GraphqlRateLimitingAdvancedPluginAuthProvider value in schema order.
+func GraphqlRateLimitingAdvancedPluginAuthProviderValues() []GraphqlRateLimitingAdvancedPluginAuthProvider {
+	return []GraphqlRateLimitingAdvancedPluginAuthProvider{
+		GraphqlRateLimitingAdvancedPluginAuthProviderAws,
+		GraphqlRateLimitingAdvancedPluginAuthProviderAzure,
+		GraphqlRateLimitingAdvancedPluginAuthProviderGcp,
+		GraphqlRateLimitingAdvancedPluginAuthProviderOauth,
+	}
 }
 func (e *GraphqlRateLimitingAdvancedPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
@@ -224,6 +251,15 @@ const (
 func (e GraphqlRateLimitingAdvancedPluginAuthMethod) ToPointer() *GraphqlRateLimitingAdvancedPluginAuthMethod {
 	return &e
 }
+
+// GraphqlRateLimitingAdvancedPluginAuthMethodValues returns every known GraphqlRateLimitingAdvancedPluginAuthMethod value in schema order.
+func GraphqlRateLimitingAdvancedPluginAuthMethodValues() []GraphqlRateLimitingAdvancedPluginAuthMethod {
+	return []GraphqlRateLimitingAdvancedPluginAuthMethod{
+		GraphqlRateLimitingAdvancedPluginAuthMethodClientSecretBasic,
+		GraphqlRateLimitingAdvancedPluginAuthMethodClientSecretJwt,
+		GraphqlRateLimitingAdvancedPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *GraphqlRateLimitingAdvancedPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -253,6 +289,14 @@ const (
 func (e GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg) ToPointer() *GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg {
 	return &e
 }
+
+// GraphqlRateLimitingAdvancedPluginClientSecretJwtAlgValues returns every known GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg value in schema order.
+func GraphqlRateLimitingAdvancedPluginClientSecretJwtAlgValues() []GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg {
+	return []GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg{
+		GraphqlRateLimitingAdvancedPluginClientSecretJwtAlgHs256,
+		GraphqlRateLimitingAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *GraphqlRateLimitingAdvancedPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -279,6 +323,14 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginGrantType) ToPointer() *GraphqlRateLimitingAdvancedPluginGrantType {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginGrantTypeValues returns every known GraphqlRateLimitingAdvancedPluginGrantType value in schema order.
+func GraphqlRateLimitingAdvancedPluginGrantTypeValues() []GraphqlRateLimitingAdvancedPluginGrantType {
+	return []GraphqlRateLimitingAdvancedPluginGrantType{
+		GraphqlRateLimitingAdvancedPluginGrantTypeClientCredentials,
+		GraphqlRateLimitingAdvancedPluginGrantTypePassword,
+	}
 }
 func (e *GraphqlRateLimitingAdvancedPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -654,6 +706,15 @@ const (
 func (e GraphqlRateLimitingAdvancedPluginSentinelRole) ToPointer() *GraphqlRateLimitingAdvancedPluginSentinelRole {
 	return &e
 }
+
+// GraphqlRateLimitingAdvancedPluginSentinelRoleValues returns every known GraphqlRateLimitingAdvancedPluginSentinelRole value in schema order.
+func GraphqlRateLimitingAdvancedPluginSentinelRoleValues() []GraphqlRateLimitingAdvancedPluginSentinelRole {
+	return []GraphqlRateLimitingAdvancedPluginSentinelRole{
+		GraphqlRateLimitingAdvancedPluginSentinelRoleAny,
+		GraphqlRateLimitingAdvancedPluginSentinelRoleMaster,
+		GraphqlRateLimitingAdvancedPluginSentinelRoleSlave,
+	}
+}
 func (e *GraphqlRateLimitingAdvancedPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -895,6 +956,14 @@ const (
 func (e GraphqlRateLimitingAdvancedPluginStrategy) ToPointer() *GraphqlRateLimitingAdvancedPluginStrategy {
 	return &e
 }
+
+// GraphqlRateLimitingAdvancedPluginStrategyValues returns every known GraphqlRateLimitingAdvancedPluginStrategy value in schema order.
+func GraphqlRateLimitingAdvancedPluginStrategyValues() []GraphqlRateLimitingAdvancedPluginStrategy {
+	return []GraphqlRateLimitingAdvancedPluginStrategy{
+		GraphqlRateLimitingAdvancedPluginStrategyCluster,
+		GraphqlRateLimitingAdvancedPluginStrategyRedis,
+	}
+}
 func (e *GraphqlRateLimitingAdvancedPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -921,6 +990,14 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginWindowType) ToPointer() *GraphqlRateLimitingAdvancedPluginWindowType {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginWindowTypeValues returns every known GraphqlRateLimitingAdvancedPluginWindowType value in schema order.
+func GraphqlRateLimitingAdvancedPluginWindowTypeValues() []GraphqlRateLimitingAdvancedPluginWindowType {
+	return []GraphqlRateLimitingAdvancedPluginWindowType{
+		GraphqlRateLimitingAdvancedPluginWindowTypeFixed,
+		GraphqlRateLimitingAdvancedPluginWindowTypeSliding,
+	}
 }
 func (e *GraphqlRateLimitingAdvancedPluginWindowType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1111,6 +1188,16 @@ const (
 
 func (e GraphqlRateLimitingAdvancedPluginProtocols) ToPointer() *GraphqlRateLimitingAdvancedPluginProtocols {
 	return &e
+}
+
+// GraphqlRateLimitingAdvancedPluginProtocolsValues returns every known GraphqlRateLimitingAdvancedPluginProtocols value in schema order.
+func GraphqlRateLimitingAdvancedPluginProtocolsValues() []GraphqlRateLimitingAdvancedPluginProtocols {
+	return []GraphqlRateLimitingAdvancedPluginProtocols{
+		GraphqlRateLimitingAdvancedPluginProtocolsGrpc,
+		GraphqlRateLimitingAdvancedPluginProtocolsGrpcs,
+		GraphqlRateLimitingAdvancedPluginProtocolsHTTP,
+		GraphqlRateLimitingAdvancedPluginProtocolsHTTPS,
+	}
 }
 func (e *GraphqlRateLimitingAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

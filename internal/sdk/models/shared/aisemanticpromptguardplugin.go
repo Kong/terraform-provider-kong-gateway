@@ -133,6 +133,14 @@ const (
 func (e AiSemanticPromptGuardPluginParamLocation) ToPointer() *AiSemanticPromptGuardPluginParamLocation {
 	return &e
 }
+
+// AiSemanticPromptGuardPluginParamLocationValues returns every known AiSemanticPromptGuardPluginParamLocation value in schema order.
+func AiSemanticPromptGuardPluginParamLocationValues() []AiSemanticPromptGuardPluginParamLocation {
+	return []AiSemanticPromptGuardPluginParamLocation{
+		AiSemanticPromptGuardPluginParamLocationBody,
+		AiSemanticPromptGuardPluginParamLocationQuery,
+	}
+}
 func (e *AiSemanticPromptGuardPluginParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -588,6 +596,19 @@ const (
 func (e AiSemanticPromptGuardPluginProvider) ToPointer() *AiSemanticPromptGuardPluginProvider {
 	return &e
 }
+
+// AiSemanticPromptGuardPluginProviderValues returns every known AiSemanticPromptGuardPluginProvider value in schema order.
+func AiSemanticPromptGuardPluginProviderValues() []AiSemanticPromptGuardPluginProvider {
+	return []AiSemanticPromptGuardPluginProvider{
+		AiSemanticPromptGuardPluginProviderAzure,
+		AiSemanticPromptGuardPluginProviderBedrock,
+		AiSemanticPromptGuardPluginProviderGemini,
+		AiSemanticPromptGuardPluginProviderHuggingface,
+		AiSemanticPromptGuardPluginProviderMistral,
+		AiSemanticPromptGuardPluginProviderOllama,
+		AiSemanticPromptGuardPluginProviderOpenai,
+	}
+}
 func (e *AiSemanticPromptGuardPluginProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -701,6 +722,19 @@ const (
 func (e AiSemanticPromptGuardPluginGenaiCategory) ToPointer() *AiSemanticPromptGuardPluginGenaiCategory {
 	return &e
 }
+
+// AiSemanticPromptGuardPluginGenaiCategoryValues returns every known AiSemanticPromptGuardPluginGenaiCategory value in schema order.
+func AiSemanticPromptGuardPluginGenaiCategoryValues() []AiSemanticPromptGuardPluginGenaiCategory {
+	return []AiSemanticPromptGuardPluginGenaiCategory{
+		AiSemanticPromptGuardPluginGenaiCategoryAudioSpeech,
+		AiSemanticPromptGuardPluginGenaiCategoryAudioTranscription,
+		AiSemanticPromptGuardPluginGenaiCategoryImageGeneration,
+		AiSemanticPromptGuardPluginGenaiCategoryRealtimeGeneration,
+		AiSemanticPromptGuardPluginGenaiCategoryTextEmbeddings,
+		AiSemanticPromptGuardPluginGenaiCategoryTextGeneration,
+		AiSemanticPromptGuardPluginGenaiCategoryVideoGeneration,
+	}
+}
 func (e *AiSemanticPromptGuardPluginGenaiCategory) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -741,6 +775,18 @@ const (
 
 func (e AiSemanticPromptGuardPluginLlmFormat) ToPointer() *AiSemanticPromptGuardPluginLlmFormat {
 	return &e
+}
+
+// AiSemanticPromptGuardPluginLlmFormatValues returns every known AiSemanticPromptGuardPluginLlmFormat value in schema order.
+func AiSemanticPromptGuardPluginLlmFormatValues() []AiSemanticPromptGuardPluginLlmFormat {
+	return []AiSemanticPromptGuardPluginLlmFormat{
+		AiSemanticPromptGuardPluginLlmFormatAnthropic,
+		AiSemanticPromptGuardPluginLlmFormatBedrock,
+		AiSemanticPromptGuardPluginLlmFormatCohere,
+		AiSemanticPromptGuardPluginLlmFormatGemini,
+		AiSemanticPromptGuardPluginLlmFormatHuggingface,
+		AiSemanticPromptGuardPluginLlmFormatOpenai,
+	}
 }
 func (e *AiSemanticPromptGuardPluginLlmFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -859,6 +905,14 @@ const (
 func (e AiSemanticPromptGuardPluginDistanceMetric) ToPointer() *AiSemanticPromptGuardPluginDistanceMetric {
 	return &e
 }
+
+// AiSemanticPromptGuardPluginDistanceMetricValues returns every known AiSemanticPromptGuardPluginDistanceMetric value in schema order.
+func AiSemanticPromptGuardPluginDistanceMetricValues() []AiSemanticPromptGuardPluginDistanceMetric {
+	return []AiSemanticPromptGuardPluginDistanceMetric{
+		AiSemanticPromptGuardPluginDistanceMetricCosine,
+		AiSemanticPromptGuardPluginDistanceMetricEuclidean,
+	}
+}
 func (e *AiSemanticPromptGuardPluginDistanceMetric) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -886,6 +940,15 @@ const (
 
 func (e AiSemanticPromptGuardPluginSslVersion) ToPointer() *AiSemanticPromptGuardPluginSslVersion {
 	return &e
+}
+
+// AiSemanticPromptGuardPluginSslVersionValues returns every known AiSemanticPromptGuardPluginSslVersion value in schema order.
+func AiSemanticPromptGuardPluginSslVersionValues() []AiSemanticPromptGuardPluginSslVersion {
+	return []AiSemanticPromptGuardPluginSslVersion{
+		AiSemanticPromptGuardPluginSslVersionAny,
+		AiSemanticPromptGuardPluginSslVersionTlsv12,
+		AiSemanticPromptGuardPluginSslVersionTlsv13,
+	}
 }
 func (e *AiSemanticPromptGuardPluginSslVersion) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1040,6 +1103,16 @@ const (
 func (e AiSemanticPromptGuardPluginAuthProvider) ToPointer() *AiSemanticPromptGuardPluginAuthProvider {
 	return &e
 }
+
+// AiSemanticPromptGuardPluginAuthProviderValues returns every known AiSemanticPromptGuardPluginAuthProvider value in schema order.
+func AiSemanticPromptGuardPluginAuthProviderValues() []AiSemanticPromptGuardPluginAuthProvider {
+	return []AiSemanticPromptGuardPluginAuthProvider{
+		AiSemanticPromptGuardPluginAuthProviderAws,
+		AiSemanticPromptGuardPluginAuthProviderAzure,
+		AiSemanticPromptGuardPluginAuthProviderGcp,
+		AiSemanticPromptGuardPluginAuthProviderOauth,
+	}
+}
 func (e *AiSemanticPromptGuardPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1072,6 +1145,15 @@ const (
 func (e AiSemanticPromptGuardPluginAuthMethod) ToPointer() *AiSemanticPromptGuardPluginAuthMethod {
 	return &e
 }
+
+// AiSemanticPromptGuardPluginAuthMethodValues returns every known AiSemanticPromptGuardPluginAuthMethod value in schema order.
+func AiSemanticPromptGuardPluginAuthMethodValues() []AiSemanticPromptGuardPluginAuthMethod {
+	return []AiSemanticPromptGuardPluginAuthMethod{
+		AiSemanticPromptGuardPluginAuthMethodClientSecretBasic,
+		AiSemanticPromptGuardPluginAuthMethodClientSecretJwt,
+		AiSemanticPromptGuardPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *AiSemanticPromptGuardPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1101,6 +1183,14 @@ const (
 func (e AiSemanticPromptGuardPluginClientSecretJwtAlg) ToPointer() *AiSemanticPromptGuardPluginClientSecretJwtAlg {
 	return &e
 }
+
+// AiSemanticPromptGuardPluginClientSecretJwtAlgValues returns every known AiSemanticPromptGuardPluginClientSecretJwtAlg value in schema order.
+func AiSemanticPromptGuardPluginClientSecretJwtAlgValues() []AiSemanticPromptGuardPluginClientSecretJwtAlg {
+	return []AiSemanticPromptGuardPluginClientSecretJwtAlg{
+		AiSemanticPromptGuardPluginClientSecretJwtAlgHs256,
+		AiSemanticPromptGuardPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AiSemanticPromptGuardPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1127,6 +1217,14 @@ const (
 
 func (e AiSemanticPromptGuardPluginGrantType) ToPointer() *AiSemanticPromptGuardPluginGrantType {
 	return &e
+}
+
+// AiSemanticPromptGuardPluginGrantTypeValues returns every known AiSemanticPromptGuardPluginGrantType value in schema order.
+func AiSemanticPromptGuardPluginGrantTypeValues() []AiSemanticPromptGuardPluginGrantType {
+	return []AiSemanticPromptGuardPluginGrantType{
+		AiSemanticPromptGuardPluginGrantTypeClientCredentials,
+		AiSemanticPromptGuardPluginGrantTypePassword,
+	}
 }
 func (e *AiSemanticPromptGuardPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1502,6 +1600,15 @@ const (
 func (e AiSemanticPromptGuardPluginSentinelRole) ToPointer() *AiSemanticPromptGuardPluginSentinelRole {
 	return &e
 }
+
+// AiSemanticPromptGuardPluginSentinelRoleValues returns every known AiSemanticPromptGuardPluginSentinelRole value in schema order.
+func AiSemanticPromptGuardPluginSentinelRoleValues() []AiSemanticPromptGuardPluginSentinelRole {
+	return []AiSemanticPromptGuardPluginSentinelRole{
+		AiSemanticPromptGuardPluginSentinelRoleAny,
+		AiSemanticPromptGuardPluginSentinelRoleMaster,
+		AiSemanticPromptGuardPluginSentinelRoleSlave,
+	}
+}
 func (e *AiSemanticPromptGuardPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1743,6 +1850,14 @@ const (
 func (e AiSemanticPromptGuardPluginStrategy) ToPointer() *AiSemanticPromptGuardPluginStrategy {
 	return &e
 }
+
+// AiSemanticPromptGuardPluginStrategyValues returns every known AiSemanticPromptGuardPluginStrategy value in schema order.
+func AiSemanticPromptGuardPluginStrategyValues() []AiSemanticPromptGuardPluginStrategy {
+	return []AiSemanticPromptGuardPluginStrategy{
+		AiSemanticPromptGuardPluginStrategyPgvector,
+		AiSemanticPromptGuardPluginStrategyRedis,
+	}
+}
 func (e *AiSemanticPromptGuardPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1955,6 +2070,16 @@ const (
 
 func (e AiSemanticPromptGuardPluginProtocols) ToPointer() *AiSemanticPromptGuardPluginProtocols {
 	return &e
+}
+
+// AiSemanticPromptGuardPluginProtocolsValues returns every known AiSemanticPromptGuardPluginProtocols value in schema order.
+func AiSemanticPromptGuardPluginProtocolsValues() []AiSemanticPromptGuardPluginProtocols {
+	return []AiSemanticPromptGuardPluginProtocols{
+		AiSemanticPromptGuardPluginProtocolsGrpc,
+		AiSemanticPromptGuardPluginProtocolsGrpcs,
+		AiSemanticPromptGuardPluginProtocolsHTTP,
+		AiSemanticPromptGuardPluginProtocolsHTTPS,
+	}
 }
 func (e *AiSemanticPromptGuardPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

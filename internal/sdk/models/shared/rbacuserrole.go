@@ -19,6 +19,14 @@ const (
 func (e RoleSource) ToPointer() *RoleSource {
 	return &e
 }
+
+// RoleSourceValues returns every known RoleSource value in schema order.
+func RoleSourceValues() []RoleSource {
+	return []RoleSource{
+		RoleSourceIdp,
+		RoleSourceLocal,
+	}
+}
 func (e *RoleSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

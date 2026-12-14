@@ -133,6 +133,14 @@ const (
 func (e JSONThreatProtectionPluginEnforcementMode) ToPointer() *JSONThreatProtectionPluginEnforcementMode {
 	return &e
 }
+
+// JSONThreatProtectionPluginEnforcementModeValues returns every known JSONThreatProtectionPluginEnforcementMode value in schema order.
+func JSONThreatProtectionPluginEnforcementModeValues() []JSONThreatProtectionPluginEnforcementMode {
+	return []JSONThreatProtectionPluginEnforcementMode{
+		JSONThreatProtectionPluginEnforcementModeBlock,
+		JSONThreatProtectionPluginEnforcementModeLogOnly,
+	}
+}
 func (e *JSONThreatProtectionPluginEnforcementMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -273,6 +281,16 @@ const (
 
 func (e JSONThreatProtectionPluginProtocols) ToPointer() *JSONThreatProtectionPluginProtocols {
 	return &e
+}
+
+// JSONThreatProtectionPluginProtocolsValues returns every known JSONThreatProtectionPluginProtocols value in schema order.
+func JSONThreatProtectionPluginProtocolsValues() []JSONThreatProtectionPluginProtocols {
+	return []JSONThreatProtectionPluginProtocols{
+		JSONThreatProtectionPluginProtocolsGrpc,
+		JSONThreatProtectionPluginProtocolsGrpcs,
+		JSONThreatProtectionPluginProtocolsHTTP,
+		JSONThreatProtectionPluginProtocolsHTTPS,
+	}
 }
 func (e *JSONThreatProtectionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

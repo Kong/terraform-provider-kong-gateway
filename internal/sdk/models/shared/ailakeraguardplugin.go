@@ -134,6 +134,15 @@ const (
 func (e AiLakeraGuardPluginGuardingMode) ToPointer() *AiLakeraGuardPluginGuardingMode {
 	return &e
 }
+
+// AiLakeraGuardPluginGuardingModeValues returns every known AiLakeraGuardPluginGuardingMode value in schema order.
+func AiLakeraGuardPluginGuardingModeValues() []AiLakeraGuardPluginGuardingMode {
+	return []AiLakeraGuardPluginGuardingMode{
+		AiLakeraGuardPluginGuardingModeBoth,
+		AiLakeraGuardPluginGuardingModeInput,
+		AiLakeraGuardPluginGuardingModeOutput,
+	}
+}
 func (e *AiLakeraGuardPluginGuardingMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -163,6 +172,15 @@ const (
 
 func (e AiLakeraGuardPluginTextSource) ToPointer() *AiLakeraGuardPluginTextSource {
 	return &e
+}
+
+// AiLakeraGuardPluginTextSourceValues returns every known AiLakeraGuardPluginTextSource value in schema order.
+func AiLakeraGuardPluginTextSourceValues() []AiLakeraGuardPluginTextSource {
+	return []AiLakeraGuardPluginTextSource{
+		AiLakeraGuardPluginTextSourceConcatenateAllContent,
+		AiLakeraGuardPluginTextSourceConcatenateUserContent,
+		AiLakeraGuardPluginTextSourceLastMessage,
+	}
 }
 func (e *AiLakeraGuardPluginTextSource) UnmarshalJSON(data []byte) error {
 	var v string
@@ -370,6 +388,16 @@ const (
 
 func (e AiLakeraGuardPluginProtocols) ToPointer() *AiLakeraGuardPluginProtocols {
 	return &e
+}
+
+// AiLakeraGuardPluginProtocolsValues returns every known AiLakeraGuardPluginProtocols value in schema order.
+func AiLakeraGuardPluginProtocolsValues() []AiLakeraGuardPluginProtocols {
+	return []AiLakeraGuardPluginProtocols{
+		AiLakeraGuardPluginProtocolsGrpc,
+		AiLakeraGuardPluginProtocolsGrpcs,
+		AiLakeraGuardPluginProtocolsHTTP,
+		AiLakeraGuardPluginProtocolsHTTPS,
+	}
 }
 func (e *AiLakeraGuardPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

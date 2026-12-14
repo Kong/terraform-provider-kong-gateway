@@ -250,6 +250,22 @@ const (
 func (e TCPLogPluginProtocols) ToPointer() *TCPLogPluginProtocols {
 	return &e
 }
+
+// TCPLogPluginProtocolsValues returns every known TCPLogPluginProtocols value in schema order.
+func TCPLogPluginProtocolsValues() []TCPLogPluginProtocols {
+	return []TCPLogPluginProtocols{
+		TCPLogPluginProtocolsGrpc,
+		TCPLogPluginProtocolsGrpcs,
+		TCPLogPluginProtocolsHTTP,
+		TCPLogPluginProtocolsHTTPS,
+		TCPLogPluginProtocolsTCP,
+		TCPLogPluginProtocolsTLS,
+		TCPLogPluginProtocolsTLSPassthrough,
+		TCPLogPluginProtocolsUDP,
+		TCPLogPluginProtocolsWs,
+		TCPLogPluginProtocolsWss,
+	}
+}
 func (e *TCPLogPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

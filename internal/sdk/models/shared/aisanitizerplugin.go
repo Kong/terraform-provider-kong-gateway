@@ -150,6 +150,32 @@ const (
 func (e Anonymize) ToPointer() *Anonymize {
 	return &e
 }
+
+// AnonymizeValues returns every known Anonymize value in schema order.
+func AnonymizeValues() []Anonymize {
+	return []Anonymize{
+		AnonymizeAll,
+		AnonymizeAllAndCredentials,
+		AnonymizeBank,
+		AnonymizeCredentials,
+		AnonymizeCreditcard,
+		AnonymizeCrypto,
+		AnonymizeCustom,
+		AnonymizeDate,
+		AnonymizeDomain,
+		AnonymizeDriverlicense,
+		AnonymizeEmail,
+		AnonymizeGeneral,
+		AnonymizeIP,
+		AnonymizeMedical,
+		AnonymizeNationalid,
+		AnonymizeNrp,
+		AnonymizePassport,
+		AnonymizePhone,
+		AnonymizeSsn,
+		AnonymizeURL,
+	}
+}
 func (e *Anonymize) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -251,6 +277,14 @@ const (
 func (e RedactType) ToPointer() *RedactType {
 	return &e
 }
+
+// RedactTypeValues returns every known RedactType value in schema order.
+func RedactTypeValues() []RedactType {
+	return []RedactType{
+		RedactTypePlaceholder,
+		RedactTypeSynthetic,
+	}
+}
 func (e *RedactType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -278,6 +312,15 @@ const (
 
 func (e SanitizationMode) ToPointer() *SanitizationMode {
 	return &e
+}
+
+// SanitizationModeValues returns every known SanitizationMode value in schema order.
+func SanitizationModeValues() []SanitizationMode {
+	return []SanitizationMode{
+		SanitizationModeBoth,
+		SanitizationModeInput,
+		SanitizationModeOutput,
+	}
 }
 func (e *SanitizationMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -494,6 +537,16 @@ const (
 
 func (e AiSanitizerPluginProtocols) ToPointer() *AiSanitizerPluginProtocols {
 	return &e
+}
+
+// AiSanitizerPluginProtocolsValues returns every known AiSanitizerPluginProtocols value in schema order.
+func AiSanitizerPluginProtocolsValues() []AiSanitizerPluginProtocols {
+	return []AiSanitizerPluginProtocols{
+		AiSanitizerPluginProtocolsGrpc,
+		AiSanitizerPluginProtocolsGrpcs,
+		AiSanitizerPluginProtocolsHTTP,
+		AiSanitizerPluginProtocolsHTTPS,
+	}
 }
 func (e *AiSanitizerPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

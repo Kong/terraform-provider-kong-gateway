@@ -135,6 +135,16 @@ const (
 func (e BasicAuthPluginAuthProvider) ToPointer() *BasicAuthPluginAuthProvider {
 	return &e
 }
+
+// BasicAuthPluginAuthProviderValues returns every known BasicAuthPluginAuthProvider value in schema order.
+func BasicAuthPluginAuthProviderValues() []BasicAuthPluginAuthProvider {
+	return []BasicAuthPluginAuthProvider{
+		BasicAuthPluginAuthProviderAws,
+		BasicAuthPluginAuthProviderAzure,
+		BasicAuthPluginAuthProviderGcp,
+		BasicAuthPluginAuthProviderOauth,
+	}
+}
 func (e *BasicAuthPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -167,6 +177,15 @@ const (
 func (e BasicAuthPluginAuthMethod) ToPointer() *BasicAuthPluginAuthMethod {
 	return &e
 }
+
+// BasicAuthPluginAuthMethodValues returns every known BasicAuthPluginAuthMethod value in schema order.
+func BasicAuthPluginAuthMethodValues() []BasicAuthPluginAuthMethod {
+	return []BasicAuthPluginAuthMethod{
+		BasicAuthPluginAuthMethodClientSecretBasic,
+		BasicAuthPluginAuthMethodClientSecretJwt,
+		BasicAuthPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *BasicAuthPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -196,6 +215,14 @@ const (
 func (e BasicAuthPluginClientSecretJwtAlg) ToPointer() *BasicAuthPluginClientSecretJwtAlg {
 	return &e
 }
+
+// BasicAuthPluginClientSecretJwtAlgValues returns every known BasicAuthPluginClientSecretJwtAlg value in schema order.
+func BasicAuthPluginClientSecretJwtAlgValues() []BasicAuthPluginClientSecretJwtAlg {
+	return []BasicAuthPluginClientSecretJwtAlg{
+		BasicAuthPluginClientSecretJwtAlgHs256,
+		BasicAuthPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *BasicAuthPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -222,6 +249,14 @@ const (
 
 func (e BasicAuthPluginGrantType) ToPointer() *BasicAuthPluginGrantType {
 	return &e
+}
+
+// BasicAuthPluginGrantTypeValues returns every known BasicAuthPluginGrantType value in schema order.
+func BasicAuthPluginGrantTypeValues() []BasicAuthPluginGrantType {
+	return []BasicAuthPluginGrantType{
+		BasicAuthPluginGrantTypeClientCredentials,
+		BasicAuthPluginGrantTypePassword,
+	}
 }
 func (e *BasicAuthPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -639,6 +674,16 @@ const (
 func (e BasicAuthPluginStrategy) ToPointer() *BasicAuthPluginStrategy {
 	return &e
 }
+
+// BasicAuthPluginStrategyValues returns every known BasicAuthPluginStrategy value in schema order.
+func BasicAuthPluginStrategyValues() []BasicAuthPluginStrategy {
+	return []BasicAuthPluginStrategy{
+		BasicAuthPluginStrategyCluster,
+		BasicAuthPluginStrategyMemory,
+		BasicAuthPluginStrategyOff,
+		BasicAuthPluginStrategyRedis,
+	}
+}
 func (e *BasicAuthPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -802,6 +847,18 @@ const (
 
 func (e BasicAuthPluginProtocols) ToPointer() *BasicAuthPluginProtocols {
 	return &e
+}
+
+// BasicAuthPluginProtocolsValues returns every known BasicAuthPluginProtocols value in schema order.
+func BasicAuthPluginProtocolsValues() []BasicAuthPluginProtocols {
+	return []BasicAuthPluginProtocols{
+		BasicAuthPluginProtocolsGrpc,
+		BasicAuthPluginProtocolsGrpcs,
+		BasicAuthPluginProtocolsHTTP,
+		BasicAuthPluginProtocolsHTTPS,
+		BasicAuthPluginProtocolsWs,
+		BasicAuthPluginProtocolsWss,
+	}
 }
 func (e *BasicAuthPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

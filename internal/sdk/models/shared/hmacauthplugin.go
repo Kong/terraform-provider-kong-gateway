@@ -135,6 +135,17 @@ const (
 func (e Algorithms) ToPointer() *Algorithms {
 	return &e
 }
+
+// AlgorithmsValues returns every known Algorithms value in schema order.
+func AlgorithmsValues() []Algorithms {
+	return []Algorithms{
+		AlgorithmsHmacSha1,
+		AlgorithmsHmacSha224,
+		AlgorithmsHmacSha256,
+		AlgorithmsHmacSha384,
+		AlgorithmsHmacSha512,
+	}
+}
 func (e *Algorithms) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -247,6 +258,18 @@ const (
 
 func (e HmacAuthPluginProtocols) ToPointer() *HmacAuthPluginProtocols {
 	return &e
+}
+
+// HmacAuthPluginProtocolsValues returns every known HmacAuthPluginProtocols value in schema order.
+func HmacAuthPluginProtocolsValues() []HmacAuthPluginProtocols {
+	return []HmacAuthPluginProtocols{
+		HmacAuthPluginProtocolsGrpc,
+		HmacAuthPluginProtocolsGrpcs,
+		HmacAuthPluginProtocolsHTTP,
+		HmacAuthPluginProtocolsHTTPS,
+		HmacAuthPluginProtocolsWs,
+		HmacAuthPluginProtocolsWss,
+	}
 }
 func (e *HmacAuthPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -133,6 +133,14 @@ const (
 func (e AiSemanticResponseGuardPluginParamLocation) ToPointer() *AiSemanticResponseGuardPluginParamLocation {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginParamLocationValues returns every known AiSemanticResponseGuardPluginParamLocation value in schema order.
+func AiSemanticResponseGuardPluginParamLocationValues() []AiSemanticResponseGuardPluginParamLocation {
+	return []AiSemanticResponseGuardPluginParamLocation{
+		AiSemanticResponseGuardPluginParamLocationBody,
+		AiSemanticResponseGuardPluginParamLocationQuery,
+	}
+}
 func (e *AiSemanticResponseGuardPluginParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -588,6 +596,19 @@ const (
 func (e AiSemanticResponseGuardPluginProvider) ToPointer() *AiSemanticResponseGuardPluginProvider {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginProviderValues returns every known AiSemanticResponseGuardPluginProvider value in schema order.
+func AiSemanticResponseGuardPluginProviderValues() []AiSemanticResponseGuardPluginProvider {
+	return []AiSemanticResponseGuardPluginProvider{
+		AiSemanticResponseGuardPluginProviderAzure,
+		AiSemanticResponseGuardPluginProviderBedrock,
+		AiSemanticResponseGuardPluginProviderGemini,
+		AiSemanticResponseGuardPluginProviderHuggingface,
+		AiSemanticResponseGuardPluginProviderMistral,
+		AiSemanticResponseGuardPluginProviderOllama,
+		AiSemanticResponseGuardPluginProviderOpenai,
+	}
+}
 func (e *AiSemanticResponseGuardPluginProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -701,6 +722,19 @@ const (
 func (e AiSemanticResponseGuardPluginGenaiCategory) ToPointer() *AiSemanticResponseGuardPluginGenaiCategory {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginGenaiCategoryValues returns every known AiSemanticResponseGuardPluginGenaiCategory value in schema order.
+func AiSemanticResponseGuardPluginGenaiCategoryValues() []AiSemanticResponseGuardPluginGenaiCategory {
+	return []AiSemanticResponseGuardPluginGenaiCategory{
+		AiSemanticResponseGuardPluginGenaiCategoryAudioSpeech,
+		AiSemanticResponseGuardPluginGenaiCategoryAudioTranscription,
+		AiSemanticResponseGuardPluginGenaiCategoryImageGeneration,
+		AiSemanticResponseGuardPluginGenaiCategoryRealtimeGeneration,
+		AiSemanticResponseGuardPluginGenaiCategoryTextEmbeddings,
+		AiSemanticResponseGuardPluginGenaiCategoryTextGeneration,
+		AiSemanticResponseGuardPluginGenaiCategoryVideoGeneration,
+	}
+}
 func (e *AiSemanticResponseGuardPluginGenaiCategory) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -741,6 +775,18 @@ const (
 
 func (e AiSemanticResponseGuardPluginLlmFormat) ToPointer() *AiSemanticResponseGuardPluginLlmFormat {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginLlmFormatValues returns every known AiSemanticResponseGuardPluginLlmFormat value in schema order.
+func AiSemanticResponseGuardPluginLlmFormatValues() []AiSemanticResponseGuardPluginLlmFormat {
+	return []AiSemanticResponseGuardPluginLlmFormat{
+		AiSemanticResponseGuardPluginLlmFormatAnthropic,
+		AiSemanticResponseGuardPluginLlmFormatBedrock,
+		AiSemanticResponseGuardPluginLlmFormatCohere,
+		AiSemanticResponseGuardPluginLlmFormatGemini,
+		AiSemanticResponseGuardPluginLlmFormatHuggingface,
+		AiSemanticResponseGuardPluginLlmFormatOpenai,
+	}
 }
 func (e *AiSemanticResponseGuardPluginLlmFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -841,6 +887,14 @@ const (
 func (e AiSemanticResponseGuardPluginDistanceMetric) ToPointer() *AiSemanticResponseGuardPluginDistanceMetric {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginDistanceMetricValues returns every known AiSemanticResponseGuardPluginDistanceMetric value in schema order.
+func AiSemanticResponseGuardPluginDistanceMetricValues() []AiSemanticResponseGuardPluginDistanceMetric {
+	return []AiSemanticResponseGuardPluginDistanceMetric{
+		AiSemanticResponseGuardPluginDistanceMetricCosine,
+		AiSemanticResponseGuardPluginDistanceMetricEuclidean,
+	}
+}
 func (e *AiSemanticResponseGuardPluginDistanceMetric) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -868,6 +922,15 @@ const (
 
 func (e AiSemanticResponseGuardPluginSslVersion) ToPointer() *AiSemanticResponseGuardPluginSslVersion {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginSslVersionValues returns every known AiSemanticResponseGuardPluginSslVersion value in schema order.
+func AiSemanticResponseGuardPluginSslVersionValues() []AiSemanticResponseGuardPluginSslVersion {
+	return []AiSemanticResponseGuardPluginSslVersion{
+		AiSemanticResponseGuardPluginSslVersionAny,
+		AiSemanticResponseGuardPluginSslVersionTlsv12,
+		AiSemanticResponseGuardPluginSslVersionTlsv13,
+	}
 }
 func (e *AiSemanticResponseGuardPluginSslVersion) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1022,6 +1085,16 @@ const (
 func (e AiSemanticResponseGuardPluginAuthProvider) ToPointer() *AiSemanticResponseGuardPluginAuthProvider {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginAuthProviderValues returns every known AiSemanticResponseGuardPluginAuthProvider value in schema order.
+func AiSemanticResponseGuardPluginAuthProviderValues() []AiSemanticResponseGuardPluginAuthProvider {
+	return []AiSemanticResponseGuardPluginAuthProvider{
+		AiSemanticResponseGuardPluginAuthProviderAws,
+		AiSemanticResponseGuardPluginAuthProviderAzure,
+		AiSemanticResponseGuardPluginAuthProviderGcp,
+		AiSemanticResponseGuardPluginAuthProviderOauth,
+	}
+}
 func (e *AiSemanticResponseGuardPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1054,6 +1127,15 @@ const (
 func (e AiSemanticResponseGuardPluginAuthMethod) ToPointer() *AiSemanticResponseGuardPluginAuthMethod {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginAuthMethodValues returns every known AiSemanticResponseGuardPluginAuthMethod value in schema order.
+func AiSemanticResponseGuardPluginAuthMethodValues() []AiSemanticResponseGuardPluginAuthMethod {
+	return []AiSemanticResponseGuardPluginAuthMethod{
+		AiSemanticResponseGuardPluginAuthMethodClientSecretBasic,
+		AiSemanticResponseGuardPluginAuthMethodClientSecretJwt,
+		AiSemanticResponseGuardPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *AiSemanticResponseGuardPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1083,6 +1165,14 @@ const (
 func (e AiSemanticResponseGuardPluginClientSecretJwtAlg) ToPointer() *AiSemanticResponseGuardPluginClientSecretJwtAlg {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginClientSecretJwtAlgValues returns every known AiSemanticResponseGuardPluginClientSecretJwtAlg value in schema order.
+func AiSemanticResponseGuardPluginClientSecretJwtAlgValues() []AiSemanticResponseGuardPluginClientSecretJwtAlg {
+	return []AiSemanticResponseGuardPluginClientSecretJwtAlg{
+		AiSemanticResponseGuardPluginClientSecretJwtAlgHs256,
+		AiSemanticResponseGuardPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AiSemanticResponseGuardPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1109,6 +1199,14 @@ const (
 
 func (e AiSemanticResponseGuardPluginGrantType) ToPointer() *AiSemanticResponseGuardPluginGrantType {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginGrantTypeValues returns every known AiSemanticResponseGuardPluginGrantType value in schema order.
+func AiSemanticResponseGuardPluginGrantTypeValues() []AiSemanticResponseGuardPluginGrantType {
+	return []AiSemanticResponseGuardPluginGrantType{
+		AiSemanticResponseGuardPluginGrantTypeClientCredentials,
+		AiSemanticResponseGuardPluginGrantTypePassword,
+	}
 }
 func (e *AiSemanticResponseGuardPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1484,6 +1582,15 @@ const (
 func (e AiSemanticResponseGuardPluginSentinelRole) ToPointer() *AiSemanticResponseGuardPluginSentinelRole {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginSentinelRoleValues returns every known AiSemanticResponseGuardPluginSentinelRole value in schema order.
+func AiSemanticResponseGuardPluginSentinelRoleValues() []AiSemanticResponseGuardPluginSentinelRole {
+	return []AiSemanticResponseGuardPluginSentinelRole{
+		AiSemanticResponseGuardPluginSentinelRoleAny,
+		AiSemanticResponseGuardPluginSentinelRoleMaster,
+		AiSemanticResponseGuardPluginSentinelRoleSlave,
+	}
+}
 func (e *AiSemanticResponseGuardPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1725,6 +1832,14 @@ const (
 func (e AiSemanticResponseGuardPluginStrategy) ToPointer() *AiSemanticResponseGuardPluginStrategy {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginStrategyValues returns every known AiSemanticResponseGuardPluginStrategy value in schema order.
+func AiSemanticResponseGuardPluginStrategyValues() []AiSemanticResponseGuardPluginStrategy {
+	return []AiSemanticResponseGuardPluginStrategy{
+		AiSemanticResponseGuardPluginStrategyPgvector,
+		AiSemanticResponseGuardPluginStrategyRedis,
+	}
+}
 func (e *AiSemanticResponseGuardPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1928,6 +2043,16 @@ const (
 
 func (e AiSemanticResponseGuardPluginProtocols) ToPointer() *AiSemanticResponseGuardPluginProtocols {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginProtocolsValues returns every known AiSemanticResponseGuardPluginProtocols value in schema order.
+func AiSemanticResponseGuardPluginProtocolsValues() []AiSemanticResponseGuardPluginProtocols {
+	return []AiSemanticResponseGuardPluginProtocols{
+		AiSemanticResponseGuardPluginProtocolsGrpc,
+		AiSemanticResponseGuardPluginProtocolsGrpcs,
+		AiSemanticResponseGuardPluginProtocolsHTTP,
+		AiSemanticResponseGuardPluginProtocolsHTTPS,
+	}
 }
 func (e *AiSemanticResponseGuardPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

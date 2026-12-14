@@ -235,6 +235,22 @@ const (
 func (e PreFunctionPluginProtocols) ToPointer() *PreFunctionPluginProtocols {
 	return &e
 }
+
+// PreFunctionPluginProtocolsValues returns every known PreFunctionPluginProtocols value in schema order.
+func PreFunctionPluginProtocolsValues() []PreFunctionPluginProtocols {
+	return []PreFunctionPluginProtocols{
+		PreFunctionPluginProtocolsGrpc,
+		PreFunctionPluginProtocolsGrpcs,
+		PreFunctionPluginProtocolsHTTP,
+		PreFunctionPluginProtocolsHTTPS,
+		PreFunctionPluginProtocolsTCP,
+		PreFunctionPluginProtocolsTLS,
+		PreFunctionPluginProtocolsTLSPassthrough,
+		PreFunctionPluginProtocolsUDP,
+		PreFunctionPluginProtocolsWs,
+		PreFunctionPluginProtocolsWss,
+	}
+}
 func (e *PreFunctionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

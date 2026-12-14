@@ -39,6 +39,35 @@ const (
 func (e Algorithm) ToPointer() *Algorithm {
 	return &e
 }
+
+// AlgorithmValues returns every known Algorithm value in schema order.
+func AlgorithmValues() []Algorithm {
+	return []Algorithm{
+		AlgorithmEs256,
+		AlgorithmEs256K,
+		AlgorithmEs384,
+		AlgorithmEs512,
+		AlgorithmEsb256,
+		AlgorithmEsb320,
+		AlgorithmEsb384,
+		AlgorithmEsb512,
+		AlgorithmEsp256,
+		AlgorithmEsp384,
+		AlgorithmEsp512,
+		AlgorithmEd25519,
+		AlgorithmEd448,
+		AlgorithmEdDsa,
+		AlgorithmHs256,
+		AlgorithmHs384,
+		AlgorithmHs512,
+		AlgorithmPs256,
+		AlgorithmPs384,
+		AlgorithmPs512,
+		AlgorithmRs256,
+		AlgorithmRs384,
+		AlgorithmRs512,
+	}
+}
 func (e *Algorithm) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

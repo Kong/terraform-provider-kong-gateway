@@ -157,6 +157,16 @@ const (
 func (e DegraphqlPluginProtocols) ToPointer() *DegraphqlPluginProtocols {
 	return &e
 }
+
+// DegraphqlPluginProtocolsValues returns every known DegraphqlPluginProtocols value in schema order.
+func DegraphqlPluginProtocolsValues() []DegraphqlPluginProtocols {
+	return []DegraphqlPluginProtocols{
+		DegraphqlPluginProtocolsGrpc,
+		DegraphqlPluginProtocolsGrpcs,
+		DegraphqlPluginProtocolsHTTP,
+		DegraphqlPluginProtocolsHTTPS,
+	}
+}
 func (e *DegraphqlPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

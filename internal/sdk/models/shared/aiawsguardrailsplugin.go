@@ -134,6 +134,15 @@ const (
 func (e GuardingMode) ToPointer() *GuardingMode {
 	return &e
 }
+
+// GuardingModeValues returns every known GuardingMode value in schema order.
+func GuardingModeValues() []GuardingMode {
+	return []GuardingMode{
+		GuardingModeBoth,
+		GuardingModeInput,
+		GuardingModeOutput,
+	}
+}
 func (e *GuardingMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -163,6 +172,15 @@ const (
 
 func (e TextSource) ToPointer() *TextSource {
 	return &e
+}
+
+// TextSourceValues returns every known TextSource value in schema order.
+func TextSourceValues() []TextSource {
+	return []TextSource{
+		TextSourceConcatenateAllContent,
+		TextSourceConcatenateUserContent,
+		TextSourceLastMessage,
+	}
 }
 func (e *TextSource) UnmarshalJSON(data []byte) error {
 	var v string
@@ -397,6 +415,16 @@ const (
 
 func (e AiAwsGuardrailsPluginProtocols) ToPointer() *AiAwsGuardrailsPluginProtocols {
 	return &e
+}
+
+// AiAwsGuardrailsPluginProtocolsValues returns every known AiAwsGuardrailsPluginProtocols value in schema order.
+func AiAwsGuardrailsPluginProtocolsValues() []AiAwsGuardrailsPluginProtocols {
+	return []AiAwsGuardrailsPluginProtocols{
+		AiAwsGuardrailsPluginProtocolsGrpc,
+		AiAwsGuardrailsPluginProtocolsGrpcs,
+		AiAwsGuardrailsPluginProtocolsHTTP,
+		AiAwsGuardrailsPluginProtocolsHTTPS,
+	}
 }
 func (e *AiAwsGuardrailsPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

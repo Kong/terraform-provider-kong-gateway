@@ -133,6 +133,14 @@ const (
 func (e ACLAttributeType) ToPointer() *ACLAttributeType {
 	return &e
 }
+
+// ACLAttributeTypeValues returns every known ACLAttributeType value in schema order.
+func ACLAttributeTypeValues() []ACLAttributeType {
+	return []ACLAttributeType{
+		ACLAttributeTypeConsumer,
+		ACLAttributeTypeOauthAccessToken,
+	}
+}
 func (e *ACLAttributeType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -160,6 +168,15 @@ const (
 
 func (e ConsumerIdentifier) ToPointer() *ConsumerIdentifier {
 	return &e
+}
+
+// ConsumerIdentifierValues returns every known ConsumerIdentifier value in schema order.
+func ConsumerIdentifierValues() []ConsumerIdentifier {
+	return []ConsumerIdentifier{
+		ConsumerIdentifierConsumerID,
+		ConsumerIdentifierCustomID,
+		ConsumerIdentifierUsername,
+	}
 }
 func (e *ConsumerIdentifier) UnmarshalJSON(data []byte) error {
 	var v string
@@ -275,6 +292,16 @@ const (
 func (e Mode) ToPointer() *Mode {
 	return &e
 }
+
+// ModeValues returns every known Mode value in schema order.
+func ModeValues() []Mode {
+	return []Mode{
+		ModeConversionListener,
+		ModeConversionOnly,
+		ModeListener,
+		ModePassthroughListener,
+	}
+}
 func (e *Mode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -332,6 +359,16 @@ const (
 func (e AiMcpProxyPluginAuthProvider) ToPointer() *AiMcpProxyPluginAuthProvider {
 	return &e
 }
+
+// AiMcpProxyPluginAuthProviderValues returns every known AiMcpProxyPluginAuthProvider value in schema order.
+func AiMcpProxyPluginAuthProviderValues() []AiMcpProxyPluginAuthProvider {
+	return []AiMcpProxyPluginAuthProvider{
+		AiMcpProxyPluginAuthProviderAws,
+		AiMcpProxyPluginAuthProviderAzure,
+		AiMcpProxyPluginAuthProviderGcp,
+		AiMcpProxyPluginAuthProviderOauth,
+	}
+}
 func (e *AiMcpProxyPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -364,6 +401,15 @@ const (
 func (e AiMcpProxyPluginAuthMethod) ToPointer() *AiMcpProxyPluginAuthMethod {
 	return &e
 }
+
+// AiMcpProxyPluginAuthMethodValues returns every known AiMcpProxyPluginAuthMethod value in schema order.
+func AiMcpProxyPluginAuthMethodValues() []AiMcpProxyPluginAuthMethod {
+	return []AiMcpProxyPluginAuthMethod{
+		AiMcpProxyPluginAuthMethodClientSecretBasic,
+		AiMcpProxyPluginAuthMethodClientSecretJwt,
+		AiMcpProxyPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *AiMcpProxyPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -393,6 +439,14 @@ const (
 func (e AiMcpProxyPluginClientSecretJwtAlg) ToPointer() *AiMcpProxyPluginClientSecretJwtAlg {
 	return &e
 }
+
+// AiMcpProxyPluginClientSecretJwtAlgValues returns every known AiMcpProxyPluginClientSecretJwtAlg value in schema order.
+func AiMcpProxyPluginClientSecretJwtAlgValues() []AiMcpProxyPluginClientSecretJwtAlg {
+	return []AiMcpProxyPluginClientSecretJwtAlg{
+		AiMcpProxyPluginClientSecretJwtAlgHs256,
+		AiMcpProxyPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AiMcpProxyPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -419,6 +473,14 @@ const (
 
 func (e AiMcpProxyPluginGrantType) ToPointer() *AiMcpProxyPluginGrantType {
 	return &e
+}
+
+// AiMcpProxyPluginGrantTypeValues returns every known AiMcpProxyPluginGrantType value in schema order.
+func AiMcpProxyPluginGrantTypeValues() []AiMcpProxyPluginGrantType {
+	return []AiMcpProxyPluginGrantType{
+		AiMcpProxyPluginGrantTypeClientCredentials,
+		AiMcpProxyPluginGrantTypePassword,
+	}
 }
 func (e *AiMcpProxyPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -794,6 +856,15 @@ const (
 func (e AiMcpProxyPluginSentinelRole) ToPointer() *AiMcpProxyPluginSentinelRole {
 	return &e
 }
+
+// AiMcpProxyPluginSentinelRoleValues returns every known AiMcpProxyPluginSentinelRole value in schema order.
+func AiMcpProxyPluginSentinelRoleValues() []AiMcpProxyPluginSentinelRole {
+	return []AiMcpProxyPluginSentinelRole{
+		AiMcpProxyPluginSentinelRoleAny,
+		AiMcpProxyPluginSentinelRoleMaster,
+		AiMcpProxyPluginSentinelRoleSlave,
+	}
+}
 func (e *AiMcpProxyPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1035,6 +1106,14 @@ const (
 func (e AiMcpProxyPluginStrategy) ToPointer() *AiMcpProxyPluginStrategy {
 	return &e
 }
+
+// AiMcpProxyPluginStrategyValues returns every known AiMcpProxyPluginStrategy value in schema order.
+func AiMcpProxyPluginStrategyValues() []AiMcpProxyPluginStrategy {
+	return []AiMcpProxyPluginStrategy{
+		AiMcpProxyPluginStrategyClient,
+		AiMcpProxyPluginStrategyRedis,
+	}
+}
 func (e *AiMcpProxyPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1266,6 +1345,17 @@ const (
 func (e AiMcpProxyPluginMethod) ToPointer() *AiMcpProxyPluginMethod {
 	return &e
 }
+
+// AiMcpProxyPluginMethodValues returns every known AiMcpProxyPluginMethod value in schema order.
+func AiMcpProxyPluginMethodValues() []AiMcpProxyPluginMethod {
+	return []AiMcpProxyPluginMethod{
+		AiMcpProxyPluginMethodDelete,
+		AiMcpProxyPluginMethodGet,
+		AiMcpProxyPluginMethodPatch,
+		AiMcpProxyPluginMethodPost,
+		AiMcpProxyPluginMethodPut,
+	}
+}
 func (e *AiMcpProxyPluginMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1298,6 +1388,14 @@ const (
 
 func (e Scheme) ToPointer() *Scheme {
 	return &e
+}
+
+// SchemeValues returns every known Scheme value in schema order.
+func SchemeValues() []Scheme {
+	return []Scheme{
+		SchemeHTTP,
+		SchemeHTTPS,
+	}
 }
 func (e *Scheme) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1557,6 +1655,16 @@ const (
 
 func (e AiMcpProxyPluginProtocols) ToPointer() *AiMcpProxyPluginProtocols {
 	return &e
+}
+
+// AiMcpProxyPluginProtocolsValues returns every known AiMcpProxyPluginProtocols value in schema order.
+func AiMcpProxyPluginProtocolsValues() []AiMcpProxyPluginProtocols {
+	return []AiMcpProxyPluginProtocols{
+		AiMcpProxyPluginProtocolsGrpc,
+		AiMcpProxyPluginProtocolsGrpcs,
+		AiMcpProxyPluginProtocolsHTTP,
+		AiMcpProxyPluginProtocolsHTTPS,
+	}
 }
 func (e *AiMcpProxyPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

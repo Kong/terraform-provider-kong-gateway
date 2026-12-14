@@ -134,6 +134,15 @@ const (
 func (e AiCustomGuardrailPluginGuardingMode) ToPointer() *AiCustomGuardrailPluginGuardingMode {
 	return &e
 }
+
+// AiCustomGuardrailPluginGuardingModeValues returns every known AiCustomGuardrailPluginGuardingMode value in schema order.
+func AiCustomGuardrailPluginGuardingModeValues() []AiCustomGuardrailPluginGuardingMode {
+	return []AiCustomGuardrailPluginGuardingMode{
+		AiCustomGuardrailPluginGuardingModeBoth,
+		AiCustomGuardrailPluginGuardingModeInput,
+		AiCustomGuardrailPluginGuardingModeOutput,
+	}
+}
 func (e *AiCustomGuardrailPluginGuardingMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -204,6 +213,15 @@ const (
 
 func (e Location) ToPointer() *Location {
 	return &e
+}
+
+// LocationValues returns every known Location value in schema order.
+func LocationValues() []Location {
+	return []Location{
+		LocationBody,
+		LocationHeader,
+		LocationQuery,
+	}
 }
 func (e *Location) UnmarshalJSON(data []byte) error {
 	var v string
@@ -369,6 +387,15 @@ const (
 
 func (e AiCustomGuardrailPluginTextSource) ToPointer() *AiCustomGuardrailPluginTextSource {
 	return &e
+}
+
+// AiCustomGuardrailPluginTextSourceValues returns every known AiCustomGuardrailPluginTextSource value in schema order.
+func AiCustomGuardrailPluginTextSourceValues() []AiCustomGuardrailPluginTextSource {
+	return []AiCustomGuardrailPluginTextSource{
+		AiCustomGuardrailPluginTextSourceConcatenateAllContent,
+		AiCustomGuardrailPluginTextSourceConcatenateUserContent,
+		AiCustomGuardrailPluginTextSourceLastMessage,
+	}
 }
 func (e *AiCustomGuardrailPluginTextSource) UnmarshalJSON(data []byte) error {
 	var v string
@@ -575,6 +602,16 @@ const (
 
 func (e AiCustomGuardrailPluginProtocols) ToPointer() *AiCustomGuardrailPluginProtocols {
 	return &e
+}
+
+// AiCustomGuardrailPluginProtocolsValues returns every known AiCustomGuardrailPluginProtocols value in schema order.
+func AiCustomGuardrailPluginProtocolsValues() []AiCustomGuardrailPluginProtocols {
+	return []AiCustomGuardrailPluginProtocols{
+		AiCustomGuardrailPluginProtocolsGrpc,
+		AiCustomGuardrailPluginProtocolsGrpcs,
+		AiCustomGuardrailPluginProtocolsHTTP,
+		AiCustomGuardrailPluginProtocolsHTTPS,
+	}
 }
 func (e *AiCustomGuardrailPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

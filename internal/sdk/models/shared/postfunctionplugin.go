@@ -235,6 +235,22 @@ const (
 func (e PostFunctionPluginProtocols) ToPointer() *PostFunctionPluginProtocols {
 	return &e
 }
+
+// PostFunctionPluginProtocolsValues returns every known PostFunctionPluginProtocols value in schema order.
+func PostFunctionPluginProtocolsValues() []PostFunctionPluginProtocols {
+	return []PostFunctionPluginProtocols{
+		PostFunctionPluginProtocolsGrpc,
+		PostFunctionPluginProtocolsGrpcs,
+		PostFunctionPluginProtocolsHTTP,
+		PostFunctionPluginProtocolsHTTPS,
+		PostFunctionPluginProtocolsTCP,
+		PostFunctionPluginProtocolsTLS,
+		PostFunctionPluginProtocolsTLSPassthrough,
+		PostFunctionPluginProtocolsUDP,
+		PostFunctionPluginProtocolsWs,
+		PostFunctionPluginProtocolsWss,
+	}
+}
 func (e *PostFunctionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

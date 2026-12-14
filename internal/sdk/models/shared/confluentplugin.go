@@ -167,6 +167,16 @@ const (
 func (e CompressionType) ToPointer() *CompressionType {
 	return &e
 }
+
+// CompressionTypeValues returns every known CompressionType value in schema order.
+func CompressionTypeValues() []CompressionType {
+	return []CompressionType{
+		CompressionTypeGzip,
+		CompressionTypeLz4,
+		CompressionTypeNone,
+		CompressionTypeSnappy,
+	}
+}
 func (e *CompressionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -221,6 +231,15 @@ const (
 
 func (e RepeatedHeadersBehavior) ToPointer() *RepeatedHeadersBehavior {
 	return &e
+}
+
+// RepeatedHeadersBehaviorValues returns every known RepeatedHeadersBehavior value in schema order.
+func RepeatedHeadersBehaviorValues() []RepeatedHeadersBehavior {
+	return []RepeatedHeadersBehavior{
+		RepeatedHeadersBehaviorConcatenateByComma,
+		RepeatedHeadersBehaviorRetainDuplicates,
+		RepeatedHeadersBehaviorTakeFirst,
+	}
 }
 func (e *RepeatedHeadersBehavior) UnmarshalJSON(data []byte) error {
 	var v string
@@ -390,6 +409,15 @@ const (
 func (e ProducerRequestAcks) ToPointer() *ProducerRequestAcks {
 	return &e
 }
+
+// ProducerRequestAcksValues returns every known ProducerRequestAcks value in schema order.
+func ProducerRequestAcksValues() []ProducerRequestAcks {
+	return []ProducerRequestAcks{
+		ProducerRequestAcksMinus1,
+		ProducerRequestAcksZero,
+		ProducerRequestAcksOne,
+	}
+}
 func (e *ProducerRequestAcks) UnmarshalJSON(data []byte) error {
 	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -450,6 +478,15 @@ const (
 func (e ConfluentPluginMode) ToPointer() *ConfluentPluginMode {
 	return &e
 }
+
+// ConfluentPluginModeValues returns every known ConfluentPluginMode value in schema order.
+func ConfluentPluginModeValues() []ConfluentPluginMode {
+	return []ConfluentPluginMode{
+		ConfluentPluginModeBasic,
+		ConfluentPluginModeNone,
+		ConfluentPluginModeOauth2,
+	}
+}
 func (e *ConfluentPluginMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -478,6 +515,14 @@ const (
 
 func (e ConfluentPluginGrantType) ToPointer() *ConfluentPluginGrantType {
 	return &e
+}
+
+// ConfluentPluginGrantTypeValues returns every known ConfluentPluginGrantType value in schema order.
+func ConfluentPluginGrantTypeValues() []ConfluentPluginGrantType {
+	return []ConfluentPluginGrantType{
+		ConfluentPluginGrantTypeClientCredentials,
+		ConfluentPluginGrantTypePassword,
+	}
 }
 func (e *ConfluentPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -615,6 +660,16 @@ const (
 func (e ConfluentPluginAuthMethod) ToPointer() *ConfluentPluginAuthMethod {
 	return &e
 }
+
+// ConfluentPluginAuthMethodValues returns every known ConfluentPluginAuthMethod value in schema order.
+func ConfluentPluginAuthMethodValues() []ConfluentPluginAuthMethod {
+	return []ConfluentPluginAuthMethod{
+		ConfluentPluginAuthMethodClientSecretBasic,
+		ConfluentPluginAuthMethodClientSecretJwt,
+		ConfluentPluginAuthMethodClientSecretPost,
+		ConfluentPluginAuthMethodNone,
+	}
+}
 func (e *ConfluentPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -645,6 +700,14 @@ const (
 
 func (e ConfluentPluginClientSecretJwtAlg) ToPointer() *ConfluentPluginClientSecretJwtAlg {
 	return &e
+}
+
+// ConfluentPluginClientSecretJwtAlgValues returns every known ConfluentPluginClientSecretJwtAlg value in schema order.
+func ConfluentPluginClientSecretJwtAlgValues() []ConfluentPluginClientSecretJwtAlg {
+	return []ConfluentPluginClientSecretJwtAlg{
+		ConfluentPluginClientSecretJwtAlgHs256,
+		ConfluentPluginClientSecretJwtAlgHs512,
+	}
 }
 func (e *ConfluentPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
@@ -854,6 +917,14 @@ const (
 func (e PayloadEncoding) ToPointer() *PayloadEncoding {
 	return &e
 }
+
+// PayloadEncodingValues returns every known PayloadEncoding value in schema order.
+func PayloadEncodingValues() []PayloadEncoding {
+	return []PayloadEncoding{
+		PayloadEncodingAvroJSON,
+		PayloadEncodingSimpleJSON,
+	}
+}
 func (e *PayloadEncoding) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -921,6 +992,14 @@ const (
 
 func (e ConfluentPluginPayloadEncoding) ToPointer() *ConfluentPluginPayloadEncoding {
 	return &e
+}
+
+// ConfluentPluginPayloadEncodingValues returns every known ConfluentPluginPayloadEncoding value in schema order.
+func ConfluentPluginPayloadEncodingValues() []ConfluentPluginPayloadEncoding {
+	return []ConfluentPluginPayloadEncoding{
+		ConfluentPluginPayloadEncodingAvroJSON,
+		ConfluentPluginPayloadEncodingSimpleJSON,
+	}
 }
 func (e *ConfluentPluginPayloadEncoding) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1486,6 +1565,16 @@ const (
 
 func (e ConfluentPluginProtocols) ToPointer() *ConfluentPluginProtocols {
 	return &e
+}
+
+// ConfluentPluginProtocolsValues returns every known ConfluentPluginProtocols value in schema order.
+func ConfluentPluginProtocolsValues() []ConfluentPluginProtocols {
+	return []ConfluentPluginProtocols{
+		ConfluentPluginProtocolsGrpc,
+		ConfluentPluginProtocolsGrpcs,
+		ConfluentPluginProtocolsHTTP,
+		ConfluentPluginProtocolsHTTPS,
+	}
 }
 func (e *ConfluentPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

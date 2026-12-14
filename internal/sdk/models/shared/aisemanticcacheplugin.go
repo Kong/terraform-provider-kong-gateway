@@ -133,6 +133,14 @@ const (
 func (e AiSemanticCachePluginParamLocation) ToPointer() *AiSemanticCachePluginParamLocation {
 	return &e
 }
+
+// AiSemanticCachePluginParamLocationValues returns every known AiSemanticCachePluginParamLocation value in schema order.
+func AiSemanticCachePluginParamLocationValues() []AiSemanticCachePluginParamLocation {
+	return []AiSemanticCachePluginParamLocation{
+		AiSemanticCachePluginParamLocationBody,
+		AiSemanticCachePluginParamLocationQuery,
+	}
+}
 func (e *AiSemanticCachePluginParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -588,6 +596,19 @@ const (
 func (e AiSemanticCachePluginProvider) ToPointer() *AiSemanticCachePluginProvider {
 	return &e
 }
+
+// AiSemanticCachePluginProviderValues returns every known AiSemanticCachePluginProvider value in schema order.
+func AiSemanticCachePluginProviderValues() []AiSemanticCachePluginProvider {
+	return []AiSemanticCachePluginProvider{
+		AiSemanticCachePluginProviderAzure,
+		AiSemanticCachePluginProviderBedrock,
+		AiSemanticCachePluginProviderGemini,
+		AiSemanticCachePluginProviderHuggingface,
+		AiSemanticCachePluginProviderMistral,
+		AiSemanticCachePluginProviderOllama,
+		AiSemanticCachePluginProviderOpenai,
+	}
+}
 func (e *AiSemanticCachePluginProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -700,6 +721,18 @@ const (
 func (e AiSemanticCachePluginLlmFormat) ToPointer() *AiSemanticCachePluginLlmFormat {
 	return &e
 }
+
+// AiSemanticCachePluginLlmFormatValues returns every known AiSemanticCachePluginLlmFormat value in schema order.
+func AiSemanticCachePluginLlmFormatValues() []AiSemanticCachePluginLlmFormat {
+	return []AiSemanticCachePluginLlmFormat{
+		AiSemanticCachePluginLlmFormatAnthropic,
+		AiSemanticCachePluginLlmFormatBedrock,
+		AiSemanticCachePluginLlmFormatCohere,
+		AiSemanticCachePluginLlmFormatGemini,
+		AiSemanticCachePluginLlmFormatHuggingface,
+		AiSemanticCachePluginLlmFormatOpenai,
+	}
+}
 func (e *AiSemanticCachePluginLlmFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -735,6 +768,14 @@ const (
 func (e AiSemanticCachePluginDistanceMetric) ToPointer() *AiSemanticCachePluginDistanceMetric {
 	return &e
 }
+
+// AiSemanticCachePluginDistanceMetricValues returns every known AiSemanticCachePluginDistanceMetric value in schema order.
+func AiSemanticCachePluginDistanceMetricValues() []AiSemanticCachePluginDistanceMetric {
+	return []AiSemanticCachePluginDistanceMetric{
+		AiSemanticCachePluginDistanceMetricCosine,
+		AiSemanticCachePluginDistanceMetricEuclidean,
+	}
+}
 func (e *AiSemanticCachePluginDistanceMetric) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -762,6 +803,15 @@ const (
 
 func (e AiSemanticCachePluginSslVersion) ToPointer() *AiSemanticCachePluginSslVersion {
 	return &e
+}
+
+// AiSemanticCachePluginSslVersionValues returns every known AiSemanticCachePluginSslVersion value in schema order.
+func AiSemanticCachePluginSslVersionValues() []AiSemanticCachePluginSslVersion {
+	return []AiSemanticCachePluginSslVersion{
+		AiSemanticCachePluginSslVersionAny,
+		AiSemanticCachePluginSslVersionTlsv12,
+		AiSemanticCachePluginSslVersionTlsv13,
+	}
 }
 func (e *AiSemanticCachePluginSslVersion) UnmarshalJSON(data []byte) error {
 	var v string
@@ -916,6 +966,16 @@ const (
 func (e AiSemanticCachePluginAuthProvider) ToPointer() *AiSemanticCachePluginAuthProvider {
 	return &e
 }
+
+// AiSemanticCachePluginAuthProviderValues returns every known AiSemanticCachePluginAuthProvider value in schema order.
+func AiSemanticCachePluginAuthProviderValues() []AiSemanticCachePluginAuthProvider {
+	return []AiSemanticCachePluginAuthProvider{
+		AiSemanticCachePluginAuthProviderAws,
+		AiSemanticCachePluginAuthProviderAzure,
+		AiSemanticCachePluginAuthProviderGcp,
+		AiSemanticCachePluginAuthProviderOauth,
+	}
+}
 func (e *AiSemanticCachePluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -948,6 +1008,15 @@ const (
 func (e AiSemanticCachePluginAuthMethod) ToPointer() *AiSemanticCachePluginAuthMethod {
 	return &e
 }
+
+// AiSemanticCachePluginAuthMethodValues returns every known AiSemanticCachePluginAuthMethod value in schema order.
+func AiSemanticCachePluginAuthMethodValues() []AiSemanticCachePluginAuthMethod {
+	return []AiSemanticCachePluginAuthMethod{
+		AiSemanticCachePluginAuthMethodClientSecretBasic,
+		AiSemanticCachePluginAuthMethodClientSecretJwt,
+		AiSemanticCachePluginAuthMethodClientSecretPost,
+	}
+}
 func (e *AiSemanticCachePluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -977,6 +1046,14 @@ const (
 func (e AiSemanticCachePluginClientSecretJwtAlg) ToPointer() *AiSemanticCachePluginClientSecretJwtAlg {
 	return &e
 }
+
+// AiSemanticCachePluginClientSecretJwtAlgValues returns every known AiSemanticCachePluginClientSecretJwtAlg value in schema order.
+func AiSemanticCachePluginClientSecretJwtAlgValues() []AiSemanticCachePluginClientSecretJwtAlg {
+	return []AiSemanticCachePluginClientSecretJwtAlg{
+		AiSemanticCachePluginClientSecretJwtAlgHs256,
+		AiSemanticCachePluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AiSemanticCachePluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1003,6 +1080,14 @@ const (
 
 func (e AiSemanticCachePluginGrantType) ToPointer() *AiSemanticCachePluginGrantType {
 	return &e
+}
+
+// AiSemanticCachePluginGrantTypeValues returns every known AiSemanticCachePluginGrantType value in schema order.
+func AiSemanticCachePluginGrantTypeValues() []AiSemanticCachePluginGrantType {
+	return []AiSemanticCachePluginGrantType{
+		AiSemanticCachePluginGrantTypeClientCredentials,
+		AiSemanticCachePluginGrantTypePassword,
+	}
 }
 func (e *AiSemanticCachePluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1378,6 +1463,15 @@ const (
 func (e AiSemanticCachePluginSentinelRole) ToPointer() *AiSemanticCachePluginSentinelRole {
 	return &e
 }
+
+// AiSemanticCachePluginSentinelRoleValues returns every known AiSemanticCachePluginSentinelRole value in schema order.
+func AiSemanticCachePluginSentinelRoleValues() []AiSemanticCachePluginSentinelRole {
+	return []AiSemanticCachePluginSentinelRole{
+		AiSemanticCachePluginSentinelRoleAny,
+		AiSemanticCachePluginSentinelRoleMaster,
+		AiSemanticCachePluginSentinelRoleSlave,
+	}
+}
 func (e *AiSemanticCachePluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1618,6 +1712,14 @@ const (
 
 func (e AiSemanticCachePluginStrategy) ToPointer() *AiSemanticCachePluginStrategy {
 	return &e
+}
+
+// AiSemanticCachePluginStrategyValues returns every known AiSemanticCachePluginStrategy value in schema order.
+func AiSemanticCachePluginStrategyValues() []AiSemanticCachePluginStrategy {
+	return []AiSemanticCachePluginStrategy{
+		AiSemanticCachePluginStrategyPgvector,
+		AiSemanticCachePluginStrategyRedis,
+	}
 }
 func (e *AiSemanticCachePluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1869,6 +1971,16 @@ const (
 
 func (e AiSemanticCachePluginProtocols) ToPointer() *AiSemanticCachePluginProtocols {
 	return &e
+}
+
+// AiSemanticCachePluginProtocolsValues returns every known AiSemanticCachePluginProtocols value in schema order.
+func AiSemanticCachePluginProtocolsValues() []AiSemanticCachePluginProtocols {
+	return []AiSemanticCachePluginProtocols{
+		AiSemanticCachePluginProtocolsGrpc,
+		AiSemanticCachePluginProtocolsGrpcs,
+		AiSemanticCachePluginProtocolsHTTP,
+		AiSemanticCachePluginProtocolsHTTPS,
+	}
 }
 func (e *AiSemanticCachePluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

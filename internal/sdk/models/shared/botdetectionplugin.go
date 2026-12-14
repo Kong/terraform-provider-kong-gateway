@@ -166,6 +166,16 @@ const (
 func (e BotDetectionPluginProtocols) ToPointer() *BotDetectionPluginProtocols {
 	return &e
 }
+
+// BotDetectionPluginProtocolsValues returns every known BotDetectionPluginProtocols value in schema order.
+func BotDetectionPluginProtocolsValues() []BotDetectionPluginProtocols {
+	return []BotDetectionPluginProtocols{
+		BotDetectionPluginProtocolsGrpc,
+		BotDetectionPluginProtocolsGrpcs,
+		BotDetectionPluginProtocolsHTTP,
+		BotDetectionPluginProtocolsHTTPS,
+	}
+}
 func (e *BotDetectionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

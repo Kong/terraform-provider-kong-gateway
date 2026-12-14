@@ -187,6 +187,22 @@ const (
 func (e Protocols) ToPointer() *Protocols {
 	return &e
 }
+
+// ProtocolsValues returns every known Protocols value in schema order.
+func ProtocolsValues() []Protocols {
+	return []Protocols{
+		ProtocolsGrpc,
+		ProtocolsGrpcs,
+		ProtocolsHTTP,
+		ProtocolsHTTPS,
+		ProtocolsTCP,
+		ProtocolsTLS,
+		ProtocolsTLSPassthrough,
+		ProtocolsUDP,
+		ProtocolsWs,
+		ProtocolsWss,
+	}
+}
 func (e *Protocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -144,6 +144,18 @@ const (
 func (e Hash) ToPointer() *Hash {
 	return &e
 }
+
+// HashValues returns every known Hash value in schema order.
+func HashValues() []Hash {
+	return []Hash{
+		HashAllow,
+		HashConsumer,
+		HashDeny,
+		HashHeader,
+		HashIP,
+		HashNone,
+	}
+}
 func (e *Hash) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -308,6 +320,16 @@ const (
 
 func (e CanaryPluginProtocols) ToPointer() *CanaryPluginProtocols {
 	return &e
+}
+
+// CanaryPluginProtocolsValues returns every known CanaryPluginProtocols value in schema order.
+func CanaryPluginProtocolsValues() []CanaryPluginProtocols {
+	return []CanaryPluginProtocols{
+		CanaryPluginProtocolsGrpc,
+		CanaryPluginProtocolsGrpcs,
+		CanaryPluginProtocolsHTTP,
+		CanaryPluginProtocolsHTTPS,
+	}
 }
 func (e *CanaryPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

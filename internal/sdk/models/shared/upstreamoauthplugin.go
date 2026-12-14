@@ -226,6 +226,16 @@ const (
 func (e UpstreamOauthPluginAuthProvider) ToPointer() *UpstreamOauthPluginAuthProvider {
 	return &e
 }
+
+// UpstreamOauthPluginAuthProviderValues returns every known UpstreamOauthPluginAuthProvider value in schema order.
+func UpstreamOauthPluginAuthProviderValues() []UpstreamOauthPluginAuthProvider {
+	return []UpstreamOauthPluginAuthProvider{
+		UpstreamOauthPluginAuthProviderAws,
+		UpstreamOauthPluginAuthProviderAzure,
+		UpstreamOauthPluginAuthProviderGcp,
+		UpstreamOauthPluginAuthProviderOauth,
+	}
+}
 func (e *UpstreamOauthPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -258,6 +268,15 @@ const (
 func (e UpstreamOauthPluginAuthMethod) ToPointer() *UpstreamOauthPluginAuthMethod {
 	return &e
 }
+
+// UpstreamOauthPluginAuthMethodValues returns every known UpstreamOauthPluginAuthMethod value in schema order.
+func UpstreamOauthPluginAuthMethodValues() []UpstreamOauthPluginAuthMethod {
+	return []UpstreamOauthPluginAuthMethod{
+		UpstreamOauthPluginAuthMethodClientSecretBasic,
+		UpstreamOauthPluginAuthMethodClientSecretJwt,
+		UpstreamOauthPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *UpstreamOauthPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -287,6 +306,14 @@ const (
 func (e UpstreamOauthPluginClientSecretJwtAlg) ToPointer() *UpstreamOauthPluginClientSecretJwtAlg {
 	return &e
 }
+
+// UpstreamOauthPluginClientSecretJwtAlgValues returns every known UpstreamOauthPluginClientSecretJwtAlg value in schema order.
+func UpstreamOauthPluginClientSecretJwtAlgValues() []UpstreamOauthPluginClientSecretJwtAlg {
+	return []UpstreamOauthPluginClientSecretJwtAlg{
+		UpstreamOauthPluginClientSecretJwtAlgHs256,
+		UpstreamOauthPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *UpstreamOauthPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -313,6 +340,14 @@ const (
 
 func (e UpstreamOauthPluginConfigGrantType) ToPointer() *UpstreamOauthPluginConfigGrantType {
 	return &e
+}
+
+// UpstreamOauthPluginConfigGrantTypeValues returns every known UpstreamOauthPluginConfigGrantType value in schema order.
+func UpstreamOauthPluginConfigGrantTypeValues() []UpstreamOauthPluginConfigGrantType {
+	return []UpstreamOauthPluginConfigGrantType{
+		UpstreamOauthPluginConfigGrantTypeClientCredentials,
+		UpstreamOauthPluginConfigGrantTypePassword,
+	}
 }
 func (e *UpstreamOauthPluginConfigGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -688,6 +723,15 @@ const (
 func (e UpstreamOauthPluginSentinelRole) ToPointer() *UpstreamOauthPluginSentinelRole {
 	return &e
 }
+
+// UpstreamOauthPluginSentinelRoleValues returns every known UpstreamOauthPluginSentinelRole value in schema order.
+func UpstreamOauthPluginSentinelRoleValues() []UpstreamOauthPluginSentinelRole {
+	return []UpstreamOauthPluginSentinelRole{
+		UpstreamOauthPluginSentinelRoleAny,
+		UpstreamOauthPluginSentinelRoleMaster,
+		UpstreamOauthPluginSentinelRoleSlave,
+	}
+}
 func (e *UpstreamOauthPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -929,6 +973,14 @@ const (
 func (e UpstreamOauthPluginStrategy) ToPointer() *UpstreamOauthPluginStrategy {
 	return &e
 }
+
+// UpstreamOauthPluginStrategyValues returns every known UpstreamOauthPluginStrategy value in schema order.
+func UpstreamOauthPluginStrategyValues() []UpstreamOauthPluginStrategy {
+	return []UpstreamOauthPluginStrategy{
+		UpstreamOauthPluginStrategyMemory,
+		UpstreamOauthPluginStrategyRedis,
+	}
+}
 func (e *UpstreamOauthPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1016,6 +1068,17 @@ const (
 func (e AuthMethod) ToPointer() *AuthMethod {
 	return &e
 }
+
+// AuthMethodValues returns every known AuthMethod value in schema order.
+func AuthMethodValues() []AuthMethod {
+	return []AuthMethod{
+		AuthMethodClientSecretBasic,
+		AuthMethodClientSecretJwt,
+		AuthMethodClientSecretPost,
+		AuthMethodNone,
+		AuthMethodPrivateKeyJwt,
+	}
+}
 func (e *AuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1048,6 +1111,14 @@ const (
 
 func (e ClientSecretJwtAlg) ToPointer() *ClientSecretJwtAlg {
 	return &e
+}
+
+// ClientSecretJwtAlgValues returns every known ClientSecretJwtAlg value in schema order.
+func ClientSecretJwtAlgValues() []ClientSecretJwtAlg {
+	return []ClientSecretJwtAlg{
+		ClientSecretJwtAlgHs256,
+		ClientSecretJwtAlgHs512,
+	}
 }
 func (e *ClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1093,6 +1164,32 @@ const (
 
 func (e PrivateKeyJwtAlg) ToPointer() *PrivateKeyJwtAlg {
 	return &e
+}
+
+// PrivateKeyJwtAlgValues returns every known PrivateKeyJwtAlg value in schema order.
+func PrivateKeyJwtAlgValues() []PrivateKeyJwtAlg {
+	return []PrivateKeyJwtAlg{
+		PrivateKeyJwtAlgEs256,
+		PrivateKeyJwtAlgEs256K,
+		PrivateKeyJwtAlgEs384,
+		PrivateKeyJwtAlgEs512,
+		PrivateKeyJwtAlgEsb256,
+		PrivateKeyJwtAlgEsb320,
+		PrivateKeyJwtAlgEsb384,
+		PrivateKeyJwtAlgEsb512,
+		PrivateKeyJwtAlgEsp256,
+		PrivateKeyJwtAlgEsp384,
+		PrivateKeyJwtAlgEsp512,
+		PrivateKeyJwtAlgEd25519,
+		PrivateKeyJwtAlgEd448,
+		PrivateKeyJwtAlgEdDsa,
+		PrivateKeyJwtAlgPs256,
+		PrivateKeyJwtAlgPs384,
+		PrivateKeyJwtAlgPs512,
+		PrivateKeyJwtAlgRs256,
+		PrivateKeyJwtAlgRs384,
+		PrivateKeyJwtAlgRs512,
+	}
 }
 func (e *PrivateKeyJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1330,6 +1427,14 @@ const (
 func (e UpstreamOauthPluginGrantType) ToPointer() *UpstreamOauthPluginGrantType {
 	return &e
 }
+
+// UpstreamOauthPluginGrantTypeValues returns every known UpstreamOauthPluginGrantType value in schema order.
+func UpstreamOauthPluginGrantTypeValues() []UpstreamOauthPluginGrantType {
+	return []UpstreamOauthPluginGrantType{
+		UpstreamOauthPluginGrantTypeClientCredentials,
+		UpstreamOauthPluginGrantTypePassword,
+	}
+}
 func (e *UpstreamOauthPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1553,6 +1658,16 @@ const (
 
 func (e UpstreamOauthPluginProtocols) ToPointer() *UpstreamOauthPluginProtocols {
 	return &e
+}
+
+// UpstreamOauthPluginProtocolsValues returns every known UpstreamOauthPluginProtocols value in schema order.
+func UpstreamOauthPluginProtocolsValues() []UpstreamOauthPluginProtocols {
+	return []UpstreamOauthPluginProtocols{
+		UpstreamOauthPluginProtocolsGrpc,
+		UpstreamOauthPluginProtocolsGrpcs,
+		UpstreamOauthPluginProtocolsHTTP,
+		UpstreamOauthPluginProtocolsHTTPS,
+	}
 }
 func (e *UpstreamOauthPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

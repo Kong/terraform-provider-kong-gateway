@@ -132,6 +132,14 @@ const (
 func (e LdapAuthAdvancedPluginConsumerBy) ToPointer() *LdapAuthAdvancedPluginConsumerBy {
 	return &e
 }
+
+// LdapAuthAdvancedPluginConsumerByValues returns every known LdapAuthAdvancedPluginConsumerBy value in schema order.
+func LdapAuthAdvancedPluginConsumerByValues() []LdapAuthAdvancedPluginConsumerBy {
+	return []LdapAuthAdvancedPluginConsumerBy{
+		LdapAuthAdvancedPluginConsumerByCustomID,
+		LdapAuthAdvancedPluginConsumerByUsername,
+	}
+}
 func (e *LdapAuthAdvancedPluginConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -382,6 +390,18 @@ const (
 
 func (e LdapAuthAdvancedPluginProtocols) ToPointer() *LdapAuthAdvancedPluginProtocols {
 	return &e
+}
+
+// LdapAuthAdvancedPluginProtocolsValues returns every known LdapAuthAdvancedPluginProtocols value in schema order.
+func LdapAuthAdvancedPluginProtocolsValues() []LdapAuthAdvancedPluginProtocols {
+	return []LdapAuthAdvancedPluginProtocols{
+		LdapAuthAdvancedPluginProtocolsGrpc,
+		LdapAuthAdvancedPluginProtocolsGrpcs,
+		LdapAuthAdvancedPluginProtocolsHTTP,
+		LdapAuthAdvancedPluginProtocolsHTTPS,
+		LdapAuthAdvancedPluginProtocolsWs,
+		LdapAuthAdvancedPluginProtocolsWss,
+	}
 }
 func (e *LdapAuthAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

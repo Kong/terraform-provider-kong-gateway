@@ -133,6 +133,14 @@ const (
 func (e OpaProtocol) ToPointer() *OpaProtocol {
 	return &e
 }
+
+// OpaProtocolValues returns every known OpaProtocol value in schema order.
+func OpaProtocolValues() []OpaProtocol {
+	return []OpaProtocol{
+		OpaProtocolHTTP,
+		OpaProtocolHTTPS,
+	}
+}
 func (e *OpaProtocol) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -275,6 +283,18 @@ const (
 
 func (e OpaPluginProtocols) ToPointer() *OpaPluginProtocols {
 	return &e
+}
+
+// OpaPluginProtocolsValues returns every known OpaPluginProtocols value in schema order.
+func OpaPluginProtocolsValues() []OpaPluginProtocols {
+	return []OpaPluginProtocols{
+		OpaPluginProtocolsGrpc,
+		OpaPluginProtocolsGrpcs,
+		OpaPluginProtocolsHTTP,
+		OpaPluginProtocolsHTTPS,
+		OpaPluginProtocolsWs,
+		OpaPluginProtocolsWss,
+	}
 }
 func (e *OpaPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

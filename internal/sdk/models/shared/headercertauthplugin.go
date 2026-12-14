@@ -133,6 +133,14 @@ const (
 func (e AuthenticatedGroupBy) ToPointer() *AuthenticatedGroupBy {
 	return &e
 }
+
+// AuthenticatedGroupByValues returns every known AuthenticatedGroupBy value in schema order.
+func AuthenticatedGroupByValues() []AuthenticatedGroupBy {
+	return []AuthenticatedGroupBy{
+		AuthenticatedGroupByCn,
+		AuthenticatedGroupByDn,
+	}
+}
 func (e *AuthenticatedGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -160,6 +168,14 @@ const (
 func (e CertificateHeaderFormat) ToPointer() *CertificateHeaderFormat {
 	return &e
 }
+
+// CertificateHeaderFormatValues returns every known CertificateHeaderFormat value in schema order.
+func CertificateHeaderFormatValues() []CertificateHeaderFormat {
+	return []CertificateHeaderFormat{
+		CertificateHeaderFormatBase64Encoded,
+		CertificateHeaderFormatURLEncoded,
+	}
+}
 func (e *CertificateHeaderFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -185,6 +201,14 @@ const (
 
 func (e HeaderCertAuthPluginConsumerBy) ToPointer() *HeaderCertAuthPluginConsumerBy {
 	return &e
+}
+
+// HeaderCertAuthPluginConsumerByValues returns every known HeaderCertAuthPluginConsumerBy value in schema order.
+func HeaderCertAuthPluginConsumerByValues() []HeaderCertAuthPluginConsumerBy {
+	return []HeaderCertAuthPluginConsumerBy{
+		HeaderCertAuthPluginConsumerByCustomID,
+		HeaderCertAuthPluginConsumerByUsername,
+	}
 }
 func (e *HeaderCertAuthPluginConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -213,6 +237,15 @@ const (
 
 func (e RevocationCheckMode) ToPointer() *RevocationCheckMode {
 	return &e
+}
+
+// RevocationCheckModeValues returns every known RevocationCheckMode value in schema order.
+func RevocationCheckModeValues() []RevocationCheckMode {
+	return []RevocationCheckMode{
+		RevocationCheckModeIgnoreCaError,
+		RevocationCheckModeSkip,
+		RevocationCheckModeStrict,
+	}
 }
 func (e *RevocationCheckMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -428,6 +461,16 @@ const (
 
 func (e HeaderCertAuthPluginProtocols) ToPointer() *HeaderCertAuthPluginProtocols {
 	return &e
+}
+
+// HeaderCertAuthPluginProtocolsValues returns every known HeaderCertAuthPluginProtocols value in schema order.
+func HeaderCertAuthPluginProtocolsValues() []HeaderCertAuthPluginProtocols {
+	return []HeaderCertAuthPluginProtocols{
+		HeaderCertAuthPluginProtocolsGrpc,
+		HeaderCertAuthPluginProtocolsGrpcs,
+		HeaderCertAuthPluginProtocolsHTTP,
+		HeaderCertAuthPluginProtocolsHTTPS,
+	}
 }
 func (e *HeaderCertAuthPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -174,6 +174,23 @@ const (
 func (e HeaderType) ToPointer() *HeaderType {
 	return &e
 }
+
+// HeaderTypeValues returns every known HeaderType value in schema order.
+func HeaderTypeValues() []HeaderType {
+	return []HeaderType{
+		HeaderTypeAws,
+		HeaderTypeB3,
+		HeaderTypeB3Single,
+		HeaderTypeDatadog,
+		HeaderTypeGcp,
+		HeaderTypeIgnore,
+		HeaderTypeInstana,
+		HeaderTypeJaeger,
+		HeaderTypeOt,
+		HeaderTypePreserve,
+		HeaderTypeW3c,
+	}
+}
 func (e *HeaderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -322,6 +339,21 @@ const (
 func (e DefaultFormat) ToPointer() *DefaultFormat {
 	return &e
 }
+
+// DefaultFormatValues returns every known DefaultFormat value in schema order.
+func DefaultFormatValues() []DefaultFormat {
+	return []DefaultFormat{
+		DefaultFormatAws,
+		DefaultFormatB3,
+		DefaultFormatB3Single,
+		DefaultFormatDatadog,
+		DefaultFormatGcp,
+		DefaultFormatInstana,
+		DefaultFormatJaeger,
+		DefaultFormatOt,
+		DefaultFormatW3c,
+	}
+}
 func (e *DefaultFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -368,6 +400,20 @@ const (
 func (e Extract) ToPointer() *Extract {
 	return &e
 }
+
+// ExtractValues returns every known Extract value in schema order.
+func ExtractValues() []Extract {
+	return []Extract{
+		ExtractAws,
+		ExtractB3,
+		ExtractDatadog,
+		ExtractGcp,
+		ExtractInstana,
+		ExtractJaeger,
+		ExtractOt,
+		ExtractW3c,
+	}
+}
 func (e *Extract) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -413,6 +459,22 @@ const (
 
 func (e Inject) ToPointer() *Inject {
 	return &e
+}
+
+// InjectValues returns every known Inject value in schema order.
+func InjectValues() []Inject {
+	return []Inject{
+		InjectAws,
+		InjectB3,
+		InjectB3Single,
+		InjectDatadog,
+		InjectGcp,
+		InjectInstana,
+		InjectJaeger,
+		InjectOt,
+		InjectPreserve,
+		InjectW3c,
+	}
 }
 func (e *Inject) UnmarshalJSON(data []byte) error {
 	var v string
@@ -506,6 +568,14 @@ const (
 
 func (e OpentelemetryPluginConcurrencyLimit) ToPointer() *OpentelemetryPluginConcurrencyLimit {
 	return &e
+}
+
+// OpentelemetryPluginConcurrencyLimitValues returns every known OpentelemetryPluginConcurrencyLimit value in schema order.
+func OpentelemetryPluginConcurrencyLimitValues() []OpentelemetryPluginConcurrencyLimit {
+	return []OpentelemetryPluginConcurrencyLimit{
+		OpentelemetryPluginConcurrencyLimitMinus1,
+		OpentelemetryPluginConcurrencyLimitOne,
+	}
 }
 func (e *OpentelemetryPluginConcurrencyLimit) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -637,6 +707,14 @@ const (
 
 func (e SamplingStrategy) ToPointer() *SamplingStrategy {
 	return &e
+}
+
+// SamplingStrategyValues returns every known SamplingStrategy value in schema order.
+func SamplingStrategyValues() []SamplingStrategy {
+	return []SamplingStrategy{
+		SamplingStrategyParentDropProbabilityFallback,
+		SamplingStrategyParentProbabilityFallback,
+	}
 }
 func (e *SamplingStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -858,6 +936,22 @@ const (
 
 func (e OpentelemetryPluginProtocols) ToPointer() *OpentelemetryPluginProtocols {
 	return &e
+}
+
+// OpentelemetryPluginProtocolsValues returns every known OpentelemetryPluginProtocols value in schema order.
+func OpentelemetryPluginProtocolsValues() []OpentelemetryPluginProtocols {
+	return []OpentelemetryPluginProtocols{
+		OpentelemetryPluginProtocolsGrpc,
+		OpentelemetryPluginProtocolsGrpcs,
+		OpentelemetryPluginProtocolsHTTP,
+		OpentelemetryPluginProtocolsHTTPS,
+		OpentelemetryPluginProtocolsTCP,
+		OpentelemetryPluginProtocolsTLS,
+		OpentelemetryPluginProtocolsTLSPassthrough,
+		OpentelemetryPluginProtocolsUDP,
+		OpentelemetryPluginProtocolsWs,
+		OpentelemetryPluginProtocolsWss,
+	}
 }
 func (e *OpentelemetryPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

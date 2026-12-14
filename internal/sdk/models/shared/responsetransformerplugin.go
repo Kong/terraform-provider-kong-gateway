@@ -133,6 +133,15 @@ const (
 func (e ResponseTransformerPluginJSONTypes) ToPointer() *ResponseTransformerPluginJSONTypes {
 	return &e
 }
+
+// ResponseTransformerPluginJSONTypesValues returns every known ResponseTransformerPluginJSONTypes value in schema order.
+func ResponseTransformerPluginJSONTypesValues() []ResponseTransformerPluginJSONTypes {
+	return []ResponseTransformerPluginJSONTypes{
+		ResponseTransformerPluginJSONTypesBoolean,
+		ResponseTransformerPluginJSONTypesNumber,
+		ResponseTransformerPluginJSONTypesString,
+	}
+}
 func (e *ResponseTransformerPluginJSONTypes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -201,6 +210,15 @@ const (
 
 func (e ResponseTransformerPluginConfigJSONTypes) ToPointer() *ResponseTransformerPluginConfigJSONTypes {
 	return &e
+}
+
+// ResponseTransformerPluginConfigJSONTypesValues returns every known ResponseTransformerPluginConfigJSONTypes value in schema order.
+func ResponseTransformerPluginConfigJSONTypesValues() []ResponseTransformerPluginConfigJSONTypes {
+	return []ResponseTransformerPluginConfigJSONTypes{
+		ResponseTransformerPluginConfigJSONTypesBoolean,
+		ResponseTransformerPluginConfigJSONTypesNumber,
+		ResponseTransformerPluginConfigJSONTypesString,
+	}
 }
 func (e *ResponseTransformerPluginConfigJSONTypes) UnmarshalJSON(data []byte) error {
 	var v string
@@ -330,6 +348,15 @@ const (
 
 func (e ResponseTransformerPluginConfigReplaceJSONTypes) ToPointer() *ResponseTransformerPluginConfigReplaceJSONTypes {
 	return &e
+}
+
+// ResponseTransformerPluginConfigReplaceJSONTypesValues returns every known ResponseTransformerPluginConfigReplaceJSONTypes value in schema order.
+func ResponseTransformerPluginConfigReplaceJSONTypesValues() []ResponseTransformerPluginConfigReplaceJSONTypes {
+	return []ResponseTransformerPluginConfigReplaceJSONTypes{
+		ResponseTransformerPluginConfigReplaceJSONTypesBoolean,
+		ResponseTransformerPluginConfigReplaceJSONTypesNumber,
+		ResponseTransformerPluginConfigReplaceJSONTypesString,
+	}
 }
 func (e *ResponseTransformerPluginConfigReplaceJSONTypes) UnmarshalJSON(data []byte) error {
 	var v string
@@ -500,6 +527,16 @@ const (
 
 func (e ResponseTransformerPluginProtocols) ToPointer() *ResponseTransformerPluginProtocols {
 	return &e
+}
+
+// ResponseTransformerPluginProtocolsValues returns every known ResponseTransformerPluginProtocols value in schema order.
+func ResponseTransformerPluginProtocolsValues() []ResponseTransformerPluginProtocols {
+	return []ResponseTransformerPluginProtocols{
+		ResponseTransformerPluginProtocolsGrpc,
+		ResponseTransformerPluginProtocolsGrpcs,
+		ResponseTransformerPluginProtocolsHTTP,
+		ResponseTransformerPluginProtocolsHTTPS,
+	}
 }
 func (e *ResponseTransformerPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

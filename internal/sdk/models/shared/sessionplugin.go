@@ -133,6 +133,15 @@ const (
 func (e Bind) ToPointer() *Bind {
 	return &e
 }
+
+// BindValues returns every known Bind value in schema order.
+func BindValues() []Bind {
+	return []Bind{
+		BindIP,
+		BindScheme,
+		BindUserAgent,
+	}
+}
 func (e *Bind) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -164,6 +173,16 @@ const (
 func (e CookieSameSite) ToPointer() *CookieSameSite {
 	return &e
 }
+
+// CookieSameSiteValues returns every known CookieSameSite value in schema order.
+func CookieSameSiteValues() []CookieSameSite {
+	return []CookieSameSite{
+		CookieSameSiteDefault,
+		CookieSameSiteLax,
+		CookieSameSiteNone,
+		CookieSameSiteStrict,
+	}
+}
 func (e *CookieSameSite) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -194,6 +213,15 @@ const (
 
 func (e SessionPluginLogoutMethods) ToPointer() *SessionPluginLogoutMethods {
 	return &e
+}
+
+// SessionPluginLogoutMethodsValues returns every known SessionPluginLogoutMethods value in schema order.
+func SessionPluginLogoutMethodsValues() []SessionPluginLogoutMethods {
+	return []SessionPluginLogoutMethods{
+		SessionPluginLogoutMethodsDelete,
+		SessionPluginLogoutMethodsGet,
+		SessionPluginLogoutMethodsPost,
+	}
 }
 func (e *SessionPluginLogoutMethods) UnmarshalJSON(data []byte) error {
 	var v string
@@ -227,6 +255,19 @@ const (
 
 func (e RequestHeaders) ToPointer() *RequestHeaders {
 	return &e
+}
+
+// RequestHeadersValues returns every known RequestHeaders value in schema order.
+func RequestHeadersValues() []RequestHeaders {
+	return []RequestHeaders{
+		RequestHeadersAbsoluteTimeout,
+		RequestHeadersAudience,
+		RequestHeadersID,
+		RequestHeadersIdlingTimeout,
+		RequestHeadersRollingTimeout,
+		RequestHeadersSubject,
+		RequestHeadersTimeout,
+	}
 }
 func (e *RequestHeaders) UnmarshalJSON(data []byte) error {
 	var v string
@@ -269,6 +310,19 @@ const (
 func (e SessionPluginResponseHeaders) ToPointer() *SessionPluginResponseHeaders {
 	return &e
 }
+
+// SessionPluginResponseHeadersValues returns every known SessionPluginResponseHeaders value in schema order.
+func SessionPluginResponseHeadersValues() []SessionPluginResponseHeaders {
+	return []SessionPluginResponseHeaders{
+		SessionPluginResponseHeadersAbsoluteTimeout,
+		SessionPluginResponseHeadersAudience,
+		SessionPluginResponseHeadersID,
+		SessionPluginResponseHeadersIdlingTimeout,
+		SessionPluginResponseHeadersRollingTimeout,
+		SessionPluginResponseHeadersSubject,
+		SessionPluginResponseHeadersTimeout,
+	}
+}
 func (e *SessionPluginResponseHeaders) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -305,6 +359,14 @@ const (
 
 func (e SessionPluginStorage) ToPointer() *SessionPluginStorage {
 	return &e
+}
+
+// SessionPluginStorageValues returns every known SessionPluginStorage value in schema order.
+func SessionPluginStorageValues() []SessionPluginStorage {
+	return []SessionPluginStorage{
+		SessionPluginStorageCookie,
+		SessionPluginStorageKong,
+	}
 }
 func (e *SessionPluginStorage) UnmarshalJSON(data []byte) error {
 	var v string
@@ -587,6 +649,22 @@ const (
 
 func (e SessionPluginProtocols) ToPointer() *SessionPluginProtocols {
 	return &e
+}
+
+// SessionPluginProtocolsValues returns every known SessionPluginProtocols value in schema order.
+func SessionPluginProtocolsValues() []SessionPluginProtocols {
+	return []SessionPluginProtocols{
+		SessionPluginProtocolsGrpc,
+		SessionPluginProtocolsGrpcs,
+		SessionPluginProtocolsHTTP,
+		SessionPluginProtocolsHTTPS,
+		SessionPluginProtocolsTCP,
+		SessionPluginProtocolsTLS,
+		SessionPluginProtocolsTLSPassthrough,
+		SessionPluginProtocolsUDP,
+		SessionPluginProtocolsWs,
+		SessionPluginProtocolsWss,
+	}
 }
 func (e *SessionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

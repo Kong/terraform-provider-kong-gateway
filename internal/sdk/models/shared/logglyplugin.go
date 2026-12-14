@@ -138,6 +138,20 @@ const (
 func (e ClientErrorsSeverity) ToPointer() *ClientErrorsSeverity {
 	return &e
 }
+
+// ClientErrorsSeverityValues returns every known ClientErrorsSeverity value in schema order.
+func ClientErrorsSeverityValues() []ClientErrorsSeverity {
+	return []ClientErrorsSeverity{
+		ClientErrorsSeverityAlert,
+		ClientErrorsSeverityCrit,
+		ClientErrorsSeverityDebug,
+		ClientErrorsSeverityEmerg,
+		ClientErrorsSeverityErr,
+		ClientErrorsSeverityInfo,
+		ClientErrorsSeverityNotice,
+		ClientErrorsSeverityWarning,
+	}
+}
 func (e *ClientErrorsSeverity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -181,6 +195,20 @@ const (
 
 func (e LogLevel) ToPointer() *LogLevel {
 	return &e
+}
+
+// LogLevelValues returns every known LogLevel value in schema order.
+func LogLevelValues() []LogLevel {
+	return []LogLevel{
+		LogLevelAlert,
+		LogLevelCrit,
+		LogLevelDebug,
+		LogLevelEmerg,
+		LogLevelErr,
+		LogLevelInfo,
+		LogLevelNotice,
+		LogLevelWarning,
+	}
 }
 func (e *LogLevel) UnmarshalJSON(data []byte) error {
 	var v string
@@ -226,6 +254,20 @@ const (
 func (e ServerErrorsSeverity) ToPointer() *ServerErrorsSeverity {
 	return &e
 }
+
+// ServerErrorsSeverityValues returns every known ServerErrorsSeverity value in schema order.
+func ServerErrorsSeverityValues() []ServerErrorsSeverity {
+	return []ServerErrorsSeverity{
+		ServerErrorsSeverityAlert,
+		ServerErrorsSeverityCrit,
+		ServerErrorsSeverityDebug,
+		ServerErrorsSeverityEmerg,
+		ServerErrorsSeverityErr,
+		ServerErrorsSeverityInfo,
+		ServerErrorsSeverityNotice,
+		ServerErrorsSeverityWarning,
+	}
+}
 func (e *ServerErrorsSeverity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -269,6 +311,20 @@ const (
 
 func (e SuccessfulSeverity) ToPointer() *SuccessfulSeverity {
 	return &e
+}
+
+// SuccessfulSeverityValues returns every known SuccessfulSeverity value in schema order.
+func SuccessfulSeverityValues() []SuccessfulSeverity {
+	return []SuccessfulSeverity{
+		SuccessfulSeverityAlert,
+		SuccessfulSeverityCrit,
+		SuccessfulSeverityDebug,
+		SuccessfulSeverityEmerg,
+		SuccessfulSeverityErr,
+		SuccessfulSeverityInfo,
+		SuccessfulSeverityNotice,
+		SuccessfulSeverityWarning,
+	}
 }
 func (e *SuccessfulSeverity) UnmarshalJSON(data []byte) error {
 	var v string
@@ -436,6 +492,22 @@ const (
 
 func (e LogglyPluginProtocols) ToPointer() *LogglyPluginProtocols {
 	return &e
+}
+
+// LogglyPluginProtocolsValues returns every known LogglyPluginProtocols value in schema order.
+func LogglyPluginProtocolsValues() []LogglyPluginProtocols {
+	return []LogglyPluginProtocols{
+		LogglyPluginProtocolsGrpc,
+		LogglyPluginProtocolsGrpcs,
+		LogglyPluginProtocolsHTTP,
+		LogglyPluginProtocolsHTTPS,
+		LogglyPluginProtocolsTCP,
+		LogglyPluginProtocolsTLS,
+		LogglyPluginProtocolsTLSPassthrough,
+		LogglyPluginProtocolsUDP,
+		LogglyPluginProtocolsWs,
+		LogglyPluginProtocolsWss,
+	}
 }
 func (e *LogglyPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

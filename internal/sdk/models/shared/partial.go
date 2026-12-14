@@ -20,6 +20,14 @@ const (
 func (e PartialModelParamLocation) ToPointer() *PartialModelParamLocation {
 	return &e
 }
+
+// PartialModelParamLocationValues returns every known PartialModelParamLocation value in schema order.
+func PartialModelParamLocationValues() []PartialModelParamLocation {
+	return []PartialModelParamLocation{
+		PartialModelParamLocationBody,
+		PartialModelParamLocationQuery,
+	}
+}
 func (e *PartialModelParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -365,6 +373,17 @@ const (
 func (e PartialModelEmbeddingInputType) ToPointer() *PartialModelEmbeddingInputType {
 	return &e
 }
+
+// PartialModelEmbeddingInputTypeValues returns every known PartialModelEmbeddingInputType value in schema order.
+func PartialModelEmbeddingInputTypeValues() []PartialModelEmbeddingInputType {
+	return []PartialModelEmbeddingInputType{
+		PartialModelEmbeddingInputTypeClassification,
+		PartialModelEmbeddingInputTypeClustering,
+		PartialModelEmbeddingInputTypeImage,
+		PartialModelEmbeddingInputTypeSearchDocument,
+		PartialModelEmbeddingInputTypeSearchQuery,
+	}
+}
 func (e *PartialModelEmbeddingInputType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -599,6 +618,15 @@ const (
 func (e PartialModelLlama2Format) ToPointer() *PartialModelLlama2Format {
 	return &e
 }
+
+// PartialModelLlama2FormatValues returns every known PartialModelLlama2Format value in schema order.
+func PartialModelLlama2FormatValues() []PartialModelLlama2Format {
+	return []PartialModelLlama2Format{
+		PartialModelLlama2FormatOllama,
+		PartialModelLlama2FormatOpenai,
+		PartialModelLlama2FormatRaw,
+	}
+}
 func (e *PartialModelLlama2Format) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -627,6 +655,14 @@ const (
 
 func (e PartialModelMistralFormat) ToPointer() *PartialModelMistralFormat {
 	return &e
+}
+
+// PartialModelMistralFormatValues returns every known PartialModelMistralFormat value in schema order.
+func PartialModelMistralFormatValues() []PartialModelMistralFormat {
+	return []PartialModelMistralFormat{
+		PartialModelMistralFormatOllama,
+		PartialModelMistralFormatOpenai,
+	}
 }
 func (e *PartialModelMistralFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -943,6 +979,28 @@ const (
 func (e PartialModelProvider) ToPointer() *PartialModelProvider {
 	return &e
 }
+
+// PartialModelProviderValues returns every known PartialModelProvider value in schema order.
+func PartialModelProviderValues() []PartialModelProvider {
+	return []PartialModelProvider{
+		PartialModelProviderAnthropic,
+		PartialModelProviderAzure,
+		PartialModelProviderBedrock,
+		PartialModelProviderCerebras,
+		PartialModelProviderCohere,
+		PartialModelProviderDashscope,
+		PartialModelProviderDatabricks,
+		PartialModelProviderDeepseek,
+		PartialModelProviderGemini,
+		PartialModelProviderHuggingface,
+		PartialModelProviderLlama2,
+		PartialModelProviderMistral,
+		PartialModelProviderOllama,
+		PartialModelProviderOpenai,
+		PartialModelProviderVllm,
+		PartialModelProviderXai,
+	}
+}
 func (e *PartialModelProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1060,6 +1118,27 @@ const (
 
 func (e PartialModelRouteType) ToPointer() *PartialModelRouteType {
 	return &e
+}
+
+// PartialModelRouteTypeValues returns every known PartialModelRouteType value in schema order.
+func PartialModelRouteTypeValues() []PartialModelRouteType {
+	return []PartialModelRouteType{
+		PartialModelRouteTypeAudioV1AudioSpeech,
+		PartialModelRouteTypeAudioV1AudioTranscriptions,
+		PartialModelRouteTypeAudioV1AudioTranslations,
+		PartialModelRouteTypeImageV1ImagesEdits,
+		PartialModelRouteTypeImageV1ImagesGenerations,
+		PartialModelRouteTypeLlmV1Assistants,
+		PartialModelRouteTypeLlmV1Batches,
+		PartialModelRouteTypeLlmV1Chat,
+		PartialModelRouteTypeLlmV1Completions,
+		PartialModelRouteTypeLlmV1Embeddings,
+		PartialModelRouteTypeLlmV1Files,
+		PartialModelRouteTypeLlmV1Responses,
+		PartialModelRouteTypePreserve,
+		PartialModelRouteTypeRealtimeV1Realtime,
+		PartialModelRouteTypeVideoV1VideosGenerations,
+	}
 }
 func (e *PartialModelRouteType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1260,6 +1339,14 @@ const (
 
 func (e PartialEmbeddingsParamLocation) ToPointer() *PartialEmbeddingsParamLocation {
 	return &e
+}
+
+// PartialEmbeddingsParamLocationValues returns every known PartialEmbeddingsParamLocation value in schema order.
+func PartialEmbeddingsParamLocationValues() []PartialEmbeddingsParamLocation {
+	return []PartialEmbeddingsParamLocation{
+		PartialEmbeddingsParamLocationBody,
+		PartialEmbeddingsParamLocationQuery,
+	}
 }
 func (e *PartialEmbeddingsParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1716,6 +1803,19 @@ const (
 func (e PartialEmbeddingsProvider) ToPointer() *PartialEmbeddingsProvider {
 	return &e
 }
+
+// PartialEmbeddingsProviderValues returns every known PartialEmbeddingsProvider value in schema order.
+func PartialEmbeddingsProviderValues() []PartialEmbeddingsProvider {
+	return []PartialEmbeddingsProvider{
+		PartialEmbeddingsProviderAzure,
+		PartialEmbeddingsProviderBedrock,
+		PartialEmbeddingsProviderGemini,
+		PartialEmbeddingsProviderHuggingface,
+		PartialEmbeddingsProviderMistral,
+		PartialEmbeddingsProviderOllama,
+		PartialEmbeddingsProviderOpenai,
+	}
+}
 func (e *PartialEmbeddingsProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1897,6 +1997,14 @@ const (
 func (e PartialVectordbDistanceMetric) ToPointer() *PartialVectordbDistanceMetric {
 	return &e
 }
+
+// PartialVectordbDistanceMetricValues returns every known PartialVectordbDistanceMetric value in schema order.
+func PartialVectordbDistanceMetricValues() []PartialVectordbDistanceMetric {
+	return []PartialVectordbDistanceMetric{
+		PartialVectordbDistanceMetricCosine,
+		PartialVectordbDistanceMetricEuclidean,
+	}
+}
 func (e *PartialVectordbDistanceMetric) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1924,6 +2032,15 @@ const (
 
 func (e PartialVectordbSslVersion) ToPointer() *PartialVectordbSslVersion {
 	return &e
+}
+
+// PartialVectordbSslVersionValues returns every known PartialVectordbSslVersion value in schema order.
+func PartialVectordbSslVersionValues() []PartialVectordbSslVersion {
+	return []PartialVectordbSslVersion{
+		PartialVectordbSslVersionAny,
+		PartialVectordbSslVersionTlsv12,
+		PartialVectordbSslVersionTlsv13,
+	}
 }
 func (e *PartialVectordbSslVersion) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2078,6 +2195,16 @@ const (
 func (e PartialVectordbAuthProvider) ToPointer() *PartialVectordbAuthProvider {
 	return &e
 }
+
+// PartialVectordbAuthProviderValues returns every known PartialVectordbAuthProvider value in schema order.
+func PartialVectordbAuthProviderValues() []PartialVectordbAuthProvider {
+	return []PartialVectordbAuthProvider{
+		PartialVectordbAuthProviderAws,
+		PartialVectordbAuthProviderAzure,
+		PartialVectordbAuthProviderGcp,
+		PartialVectordbAuthProviderOauth,
+	}
+}
 func (e *PartialVectordbAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2110,6 +2237,15 @@ const (
 func (e PartialVectordbAuthMethod) ToPointer() *PartialVectordbAuthMethod {
 	return &e
 }
+
+// PartialVectordbAuthMethodValues returns every known PartialVectordbAuthMethod value in schema order.
+func PartialVectordbAuthMethodValues() []PartialVectordbAuthMethod {
+	return []PartialVectordbAuthMethod{
+		PartialVectordbAuthMethodClientSecretBasic,
+		PartialVectordbAuthMethodClientSecretJwt,
+		PartialVectordbAuthMethodClientSecretPost,
+	}
+}
 func (e *PartialVectordbAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2139,6 +2275,14 @@ const (
 func (e PartialVectordbClientSecretJwtAlg) ToPointer() *PartialVectordbClientSecretJwtAlg {
 	return &e
 }
+
+// PartialVectordbClientSecretJwtAlgValues returns every known PartialVectordbClientSecretJwtAlg value in schema order.
+func PartialVectordbClientSecretJwtAlgValues() []PartialVectordbClientSecretJwtAlg {
+	return []PartialVectordbClientSecretJwtAlg{
+		PartialVectordbClientSecretJwtAlgHs256,
+		PartialVectordbClientSecretJwtAlgHs512,
+	}
+}
 func (e *PartialVectordbClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2165,6 +2309,14 @@ const (
 
 func (e PartialVectordbGrantType) ToPointer() *PartialVectordbGrantType {
 	return &e
+}
+
+// PartialVectordbGrantTypeValues returns every known PartialVectordbGrantType value in schema order.
+func PartialVectordbGrantTypeValues() []PartialVectordbGrantType {
+	return []PartialVectordbGrantType{
+		PartialVectordbGrantTypeClientCredentials,
+		PartialVectordbGrantTypePassword,
+	}
 }
 func (e *PartialVectordbGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2540,6 +2692,15 @@ const (
 func (e PartialVectordbSentinelRole) ToPointer() *PartialVectordbSentinelRole {
 	return &e
 }
+
+// PartialVectordbSentinelRoleValues returns every known PartialVectordbSentinelRole value in schema order.
+func PartialVectordbSentinelRoleValues() []PartialVectordbSentinelRole {
+	return []PartialVectordbSentinelRole{
+		PartialVectordbSentinelRoleAny,
+		PartialVectordbSentinelRoleMaster,
+		PartialVectordbSentinelRoleSlave,
+	}
+}
 func (e *PartialVectordbSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2781,6 +2942,14 @@ const (
 func (e PartialVectordbStrategy) ToPointer() *PartialVectordbStrategy {
 	return &e
 }
+
+// PartialVectordbStrategyValues returns every known PartialVectordbStrategy value in schema order.
+func PartialVectordbStrategyValues() []PartialVectordbStrategy {
+	return []PartialVectordbStrategy{
+		PartialVectordbStrategyPgvector,
+		PartialVectordbStrategyRedis,
+	}
+}
 func (e *PartialVectordbStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2949,6 +3118,16 @@ const (
 func (e PartialRedisEeAuthProvider) ToPointer() *PartialRedisEeAuthProvider {
 	return &e
 }
+
+// PartialRedisEeAuthProviderValues returns every known PartialRedisEeAuthProvider value in schema order.
+func PartialRedisEeAuthProviderValues() []PartialRedisEeAuthProvider {
+	return []PartialRedisEeAuthProvider{
+		PartialRedisEeAuthProviderAws,
+		PartialRedisEeAuthProviderAzure,
+		PartialRedisEeAuthProviderGcp,
+		PartialRedisEeAuthProviderOauth,
+	}
+}
 func (e *PartialRedisEeAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2981,6 +3160,15 @@ const (
 func (e PartialRedisEeAuthMethod) ToPointer() *PartialRedisEeAuthMethod {
 	return &e
 }
+
+// PartialRedisEeAuthMethodValues returns every known PartialRedisEeAuthMethod value in schema order.
+func PartialRedisEeAuthMethodValues() []PartialRedisEeAuthMethod {
+	return []PartialRedisEeAuthMethod{
+		PartialRedisEeAuthMethodClientSecretBasic,
+		PartialRedisEeAuthMethodClientSecretJwt,
+		PartialRedisEeAuthMethodClientSecretPost,
+	}
+}
 func (e *PartialRedisEeAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3010,6 +3198,14 @@ const (
 func (e PartialRedisEeClientSecretJwtAlg) ToPointer() *PartialRedisEeClientSecretJwtAlg {
 	return &e
 }
+
+// PartialRedisEeClientSecretJwtAlgValues returns every known PartialRedisEeClientSecretJwtAlg value in schema order.
+func PartialRedisEeClientSecretJwtAlgValues() []PartialRedisEeClientSecretJwtAlg {
+	return []PartialRedisEeClientSecretJwtAlg{
+		PartialRedisEeClientSecretJwtAlgHs256,
+		PartialRedisEeClientSecretJwtAlgHs512,
+	}
+}
 func (e *PartialRedisEeClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3036,6 +3232,14 @@ const (
 
 func (e PartialRedisEeGrantType) ToPointer() *PartialRedisEeGrantType {
 	return &e
+}
+
+// PartialRedisEeGrantTypeValues returns every known PartialRedisEeGrantType value in schema order.
+func PartialRedisEeGrantTypeValues() []PartialRedisEeGrantType {
+	return []PartialRedisEeGrantType{
+		PartialRedisEeGrantTypeClientCredentials,
+		PartialRedisEeGrantTypePassword,
+	}
 }
 func (e *PartialRedisEeGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -3411,6 +3615,15 @@ const (
 func (e PartialRedisEeSentinelRole) ToPointer() *PartialRedisEeSentinelRole {
 	return &e
 }
+
+// PartialRedisEeSentinelRoleValues returns every known PartialRedisEeSentinelRole value in schema order.
+func PartialRedisEeSentinelRoleValues() []PartialRedisEeSentinelRole {
+	return []PartialRedisEeSentinelRole{
+		PartialRedisEeSentinelRoleAny,
+		PartialRedisEeSentinelRoleMaster,
+		PartialRedisEeSentinelRoleSlave,
+	}
+}
 func (e *PartialRedisEeSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3727,6 +3940,16 @@ const (
 func (e PartialRedisCeAuthProvider) ToPointer() *PartialRedisCeAuthProvider {
 	return &e
 }
+
+// PartialRedisCeAuthProviderValues returns every known PartialRedisCeAuthProvider value in schema order.
+func PartialRedisCeAuthProviderValues() []PartialRedisCeAuthProvider {
+	return []PartialRedisCeAuthProvider{
+		PartialRedisCeAuthProviderAws,
+		PartialRedisCeAuthProviderAzure,
+		PartialRedisCeAuthProviderGcp,
+		PartialRedisCeAuthProviderOauth,
+	}
+}
 func (e *PartialRedisCeAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3759,6 +3982,15 @@ const (
 func (e PartialRedisCeAuthMethod) ToPointer() *PartialRedisCeAuthMethod {
 	return &e
 }
+
+// PartialRedisCeAuthMethodValues returns every known PartialRedisCeAuthMethod value in schema order.
+func PartialRedisCeAuthMethodValues() []PartialRedisCeAuthMethod {
+	return []PartialRedisCeAuthMethod{
+		PartialRedisCeAuthMethodClientSecretBasic,
+		PartialRedisCeAuthMethodClientSecretJwt,
+		PartialRedisCeAuthMethodClientSecretPost,
+	}
+}
 func (e *PartialRedisCeAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3788,6 +4020,14 @@ const (
 func (e PartialRedisCeClientSecretJwtAlg) ToPointer() *PartialRedisCeClientSecretJwtAlg {
 	return &e
 }
+
+// PartialRedisCeClientSecretJwtAlgValues returns every known PartialRedisCeClientSecretJwtAlg value in schema order.
+func PartialRedisCeClientSecretJwtAlgValues() []PartialRedisCeClientSecretJwtAlg {
+	return []PartialRedisCeClientSecretJwtAlg{
+		PartialRedisCeClientSecretJwtAlgHs256,
+		PartialRedisCeClientSecretJwtAlgHs512,
+	}
+}
 func (e *PartialRedisCeClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3814,6 +4054,14 @@ const (
 
 func (e PartialRedisCeGrantType) ToPointer() *PartialRedisCeGrantType {
 	return &e
+}
+
+// PartialRedisCeGrantTypeValues returns every known PartialRedisCeGrantType value in schema order.
+func PartialRedisCeGrantTypeValues() []PartialRedisCeGrantType {
+	return []PartialRedisCeGrantType{
+		PartialRedisCeGrantTypeClientCredentials,
+		PartialRedisCeGrantTypePassword,
+	}
 }
 func (e *PartialRedisCeGrantType) UnmarshalJSON(data []byte) error {
 	var v string

@@ -138,6 +138,20 @@ const (
 func (e SyslogPluginClientErrorsSeverity) ToPointer() *SyslogPluginClientErrorsSeverity {
 	return &e
 }
+
+// SyslogPluginClientErrorsSeverityValues returns every known SyslogPluginClientErrorsSeverity value in schema order.
+func SyslogPluginClientErrorsSeverityValues() []SyslogPluginClientErrorsSeverity {
+	return []SyslogPluginClientErrorsSeverity{
+		SyslogPluginClientErrorsSeverityAlert,
+		SyslogPluginClientErrorsSeverityCrit,
+		SyslogPluginClientErrorsSeverityDebug,
+		SyslogPluginClientErrorsSeverityEmerg,
+		SyslogPluginClientErrorsSeverityErr,
+		SyslogPluginClientErrorsSeverityInfo,
+		SyslogPluginClientErrorsSeverityNotice,
+		SyslogPluginClientErrorsSeverityWarning,
+	}
+}
 func (e *SyslogPluginClientErrorsSeverity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -194,6 +208,32 @@ const (
 
 func (e Facility) ToPointer() *Facility {
 	return &e
+}
+
+// FacilityValues returns every known Facility value in schema order.
+func FacilityValues() []Facility {
+	return []Facility{
+		FacilityAuth,
+		FacilityAuthpriv,
+		FacilityCron,
+		FacilityDaemon,
+		FacilityFtp,
+		FacilityKern,
+		FacilityLocal0,
+		FacilityLocal1,
+		FacilityLocal2,
+		FacilityLocal3,
+		FacilityLocal4,
+		FacilityLocal5,
+		FacilityLocal6,
+		FacilityLocal7,
+		FacilityLpr,
+		FacilityMail,
+		FacilityNews,
+		FacilitySyslog,
+		FacilityUser,
+		FacilityUucp,
+	}
 }
 func (e *Facility) UnmarshalJSON(data []byte) error {
 	var v string
@@ -263,6 +303,20 @@ const (
 func (e SyslogPluginLogLevel) ToPointer() *SyslogPluginLogLevel {
 	return &e
 }
+
+// SyslogPluginLogLevelValues returns every known SyslogPluginLogLevel value in schema order.
+func SyslogPluginLogLevelValues() []SyslogPluginLogLevel {
+	return []SyslogPluginLogLevel{
+		SyslogPluginLogLevelAlert,
+		SyslogPluginLogLevelCrit,
+		SyslogPluginLogLevelDebug,
+		SyslogPluginLogLevelEmerg,
+		SyslogPluginLogLevelErr,
+		SyslogPluginLogLevelInfo,
+		SyslogPluginLogLevelNotice,
+		SyslogPluginLogLevelWarning,
+	}
+}
 func (e *SyslogPluginLogLevel) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -307,6 +361,20 @@ const (
 func (e SyslogPluginServerErrorsSeverity) ToPointer() *SyslogPluginServerErrorsSeverity {
 	return &e
 }
+
+// SyslogPluginServerErrorsSeverityValues returns every known SyslogPluginServerErrorsSeverity value in schema order.
+func SyslogPluginServerErrorsSeverityValues() []SyslogPluginServerErrorsSeverity {
+	return []SyslogPluginServerErrorsSeverity{
+		SyslogPluginServerErrorsSeverityAlert,
+		SyslogPluginServerErrorsSeverityCrit,
+		SyslogPluginServerErrorsSeverityDebug,
+		SyslogPluginServerErrorsSeverityEmerg,
+		SyslogPluginServerErrorsSeverityErr,
+		SyslogPluginServerErrorsSeverityInfo,
+		SyslogPluginServerErrorsSeverityNotice,
+		SyslogPluginServerErrorsSeverityWarning,
+	}
+}
 func (e *SyslogPluginServerErrorsSeverity) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -350,6 +418,20 @@ const (
 
 func (e SyslogPluginSuccessfulSeverity) ToPointer() *SyslogPluginSuccessfulSeverity {
 	return &e
+}
+
+// SyslogPluginSuccessfulSeverityValues returns every known SyslogPluginSuccessfulSeverity value in schema order.
+func SyslogPluginSuccessfulSeverityValues() []SyslogPluginSuccessfulSeverity {
+	return []SyslogPluginSuccessfulSeverity{
+		SyslogPluginSuccessfulSeverityAlert,
+		SyslogPluginSuccessfulSeverityCrit,
+		SyslogPluginSuccessfulSeverityDebug,
+		SyslogPluginSuccessfulSeverityEmerg,
+		SyslogPluginSuccessfulSeverityErr,
+		SyslogPluginSuccessfulSeverityInfo,
+		SyslogPluginSuccessfulSeverityNotice,
+		SyslogPluginSuccessfulSeverityWarning,
+	}
 }
 func (e *SyslogPluginSuccessfulSeverity) UnmarshalJSON(data []byte) error {
 	var v string
@@ -484,6 +566,22 @@ const (
 
 func (e SyslogPluginProtocols) ToPointer() *SyslogPluginProtocols {
 	return &e
+}
+
+// SyslogPluginProtocolsValues returns every known SyslogPluginProtocols value in schema order.
+func SyslogPluginProtocolsValues() []SyslogPluginProtocols {
+	return []SyslogPluginProtocols{
+		SyslogPluginProtocolsGrpc,
+		SyslogPluginProtocolsGrpcs,
+		SyslogPluginProtocolsHTTP,
+		SyslogPluginProtocolsHTTPS,
+		SyslogPluginProtocolsTCP,
+		SyslogPluginProtocolsTLS,
+		SyslogPluginProtocolsTLSPassthrough,
+		SyslogPluginProtocolsUDP,
+		SyslogPluginProtocolsWs,
+		SyslogPluginProtocolsWss,
+	}
 }
 func (e *SyslogPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

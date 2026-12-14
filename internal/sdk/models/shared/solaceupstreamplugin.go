@@ -133,6 +133,14 @@ const (
 func (e SolaceUpstreamPluginDeliveryMode) ToPointer() *SolaceUpstreamPluginDeliveryMode {
 	return &e
 }
+
+// SolaceUpstreamPluginDeliveryModeValues returns every known SolaceUpstreamPluginDeliveryMode value in schema order.
+func SolaceUpstreamPluginDeliveryModeValues() []SolaceUpstreamPluginDeliveryMode {
+	return []SolaceUpstreamPluginDeliveryMode{
+		SolaceUpstreamPluginDeliveryModeDirect,
+		SolaceUpstreamPluginDeliveryModePersistent,
+	}
+}
 func (e *SolaceUpstreamPluginDeliveryMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -159,6 +167,14 @@ const (
 
 func (e SolaceUpstreamPluginType) ToPointer() *SolaceUpstreamPluginType {
 	return &e
+}
+
+// SolaceUpstreamPluginTypeValues returns every known SolaceUpstreamPluginType value in schema order.
+func SolaceUpstreamPluginTypeValues() []SolaceUpstreamPluginType {
+	return []SolaceUpstreamPluginType{
+		SolaceUpstreamPluginTypeQueue,
+		SolaceUpstreamPluginTypeTopic,
+	}
 }
 func (e *SolaceUpstreamPluginType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -551,6 +567,16 @@ const (
 func (e SolaceUpstreamPluginScheme) ToPointer() *SolaceUpstreamPluginScheme {
 	return &e
 }
+
+// SolaceUpstreamPluginSchemeValues returns every known SolaceUpstreamPluginScheme value in schema order.
+func SolaceUpstreamPluginSchemeValues() []SolaceUpstreamPluginScheme {
+	return []SolaceUpstreamPluginScheme{
+		SolaceUpstreamPluginSchemeBasic,
+		SolaceUpstreamPluginSchemeClientCredentials,
+		SolaceUpstreamPluginSchemeNone,
+		SolaceUpstreamPluginSchemeOauth2,
+	}
+}
 func (e *SolaceUpstreamPluginScheme) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -824,6 +850,16 @@ const (
 
 func (e SolaceUpstreamPluginProtocols) ToPointer() *SolaceUpstreamPluginProtocols {
 	return &e
+}
+
+// SolaceUpstreamPluginProtocolsValues returns every known SolaceUpstreamPluginProtocols value in schema order.
+func SolaceUpstreamPluginProtocolsValues() []SolaceUpstreamPluginProtocols {
+	return []SolaceUpstreamPluginProtocols{
+		SolaceUpstreamPluginProtocolsGrpc,
+		SolaceUpstreamPluginProtocolsGrpcs,
+		SolaceUpstreamPluginProtocolsHTTP,
+		SolaceUpstreamPluginProtocolsHTTPS,
+	}
 }
 func (e *SolaceUpstreamPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

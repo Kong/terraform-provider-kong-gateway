@@ -133,6 +133,14 @@ const (
 func (e RequestValidatorPluginEnforcementMode) ToPointer() *RequestValidatorPluginEnforcementMode {
 	return &e
 }
+
+// RequestValidatorPluginEnforcementModeValues returns every known RequestValidatorPluginEnforcementMode value in schema order.
+func RequestValidatorPluginEnforcementModeValues() []RequestValidatorPluginEnforcementMode {
+	return []RequestValidatorPluginEnforcementMode{
+		RequestValidatorPluginEnforcementModeBlock,
+		RequestValidatorPluginEnforcementModeLogOnly,
+	}
+}
 func (e *RequestValidatorPluginEnforcementMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -160,6 +168,15 @@ const (
 
 func (e In) ToPointer() *In {
 	return &e
+}
+
+// InValues returns every known In value in schema order.
+func InValues() []In {
+	return []In{
+		InHeader,
+		InPath,
+		InQuery,
+	}
 }
 func (e *In) UnmarshalJSON(data []byte) error {
 	var v string
@@ -194,6 +211,19 @@ const (
 
 func (e Style) ToPointer() *Style {
 	return &e
+}
+
+// StyleValues returns every known Style value in schema order.
+func StyleValues() []Style {
+	return []Style{
+		StyleDeepObject,
+		StyleForm,
+		StyleLabel,
+		StyleMatrix,
+		StylePipeDelimited,
+		StyleSimple,
+		StyleSpaceDelimited,
+	}
 }
 func (e *Style) UnmarshalJSON(data []byte) error {
 	var v string
@@ -303,6 +333,18 @@ const (
 
 func (e Version) ToPointer() *Version {
 	return &e
+}
+
+// VersionValues returns every known Version value in schema order.
+func VersionValues() []Version {
+	return []Version{
+		VersionDraft201909,
+		VersionDraft202012,
+		VersionDraft4,
+		VersionDraft6,
+		VersionDraft7,
+		VersionKong,
+	}
 }
 func (e *Version) UnmarshalJSON(data []byte) error {
 	var v string
@@ -448,6 +490,16 @@ const (
 
 func (e RequestValidatorPluginProtocols) ToPointer() *RequestValidatorPluginProtocols {
 	return &e
+}
+
+// RequestValidatorPluginProtocolsValues returns every known RequestValidatorPluginProtocols value in schema order.
+func RequestValidatorPluginProtocolsValues() []RequestValidatorPluginProtocols {
+	return []RequestValidatorPluginProtocols{
+		RequestValidatorPluginProtocolsGrpc,
+		RequestValidatorPluginProtocolsGrpcs,
+		RequestValidatorPluginProtocolsHTTP,
+		RequestValidatorPluginProtocolsHTTPS,
+	}
 }
 func (e *RequestValidatorPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

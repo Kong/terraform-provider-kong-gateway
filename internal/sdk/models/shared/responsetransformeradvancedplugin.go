@@ -133,6 +133,15 @@ const (
 func (e ResponseTransformerAdvancedPluginJSONTypes) ToPointer() *ResponseTransformerAdvancedPluginJSONTypes {
 	return &e
 }
+
+// ResponseTransformerAdvancedPluginJSONTypesValues returns every known ResponseTransformerAdvancedPluginJSONTypes value in schema order.
+func ResponseTransformerAdvancedPluginJSONTypesValues() []ResponseTransformerAdvancedPluginJSONTypes {
+	return []ResponseTransformerAdvancedPluginJSONTypes{
+		ResponseTransformerAdvancedPluginJSONTypesBoolean,
+		ResponseTransformerAdvancedPluginJSONTypesNumber,
+		ResponseTransformerAdvancedPluginJSONTypesString,
+	}
+}
 func (e *ResponseTransformerAdvancedPluginJSONTypes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -229,6 +238,15 @@ const (
 
 func (e ResponseTransformerAdvancedPluginConfigJSONTypes) ToPointer() *ResponseTransformerAdvancedPluginConfigJSONTypes {
 	return &e
+}
+
+// ResponseTransformerAdvancedPluginConfigJSONTypesValues returns every known ResponseTransformerAdvancedPluginConfigJSONTypes value in schema order.
+func ResponseTransformerAdvancedPluginConfigJSONTypesValues() []ResponseTransformerAdvancedPluginConfigJSONTypes {
+	return []ResponseTransformerAdvancedPluginConfigJSONTypes{
+		ResponseTransformerAdvancedPluginConfigJSONTypesBoolean,
+		ResponseTransformerAdvancedPluginConfigJSONTypesNumber,
+		ResponseTransformerAdvancedPluginConfigJSONTypesString,
+	}
 }
 func (e *ResponseTransformerAdvancedPluginConfigJSONTypes) UnmarshalJSON(data []byte) error {
 	var v string
@@ -372,6 +390,15 @@ const (
 
 func (e ResponseTransformerAdvancedPluginConfigReplaceJSONTypes) ToPointer() *ResponseTransformerAdvancedPluginConfigReplaceJSONTypes {
 	return &e
+}
+
+// ResponseTransformerAdvancedPluginConfigReplaceJSONTypesValues returns every known ResponseTransformerAdvancedPluginConfigReplaceJSONTypes value in schema order.
+func ResponseTransformerAdvancedPluginConfigReplaceJSONTypesValues() []ResponseTransformerAdvancedPluginConfigReplaceJSONTypes {
+	return []ResponseTransformerAdvancedPluginConfigReplaceJSONTypes{
+		ResponseTransformerAdvancedPluginConfigReplaceJSONTypesBoolean,
+		ResponseTransformerAdvancedPluginConfigReplaceJSONTypesNumber,
+		ResponseTransformerAdvancedPluginConfigReplaceJSONTypesString,
+	}
 }
 func (e *ResponseTransformerAdvancedPluginConfigReplaceJSONTypes) UnmarshalJSON(data []byte) error {
 	var v string
@@ -620,6 +647,16 @@ const (
 
 func (e ResponseTransformerAdvancedPluginProtocols) ToPointer() *ResponseTransformerAdvancedPluginProtocols {
 	return &e
+}
+
+// ResponseTransformerAdvancedPluginProtocolsValues returns every known ResponseTransformerAdvancedPluginProtocols value in schema order.
+func ResponseTransformerAdvancedPluginProtocolsValues() []ResponseTransformerAdvancedPluginProtocols {
+	return []ResponseTransformerAdvancedPluginProtocols{
+		ResponseTransformerAdvancedPluginProtocolsGrpc,
+		ResponseTransformerAdvancedPluginProtocolsGrpcs,
+		ResponseTransformerAdvancedPluginProtocolsHTTP,
+		ResponseTransformerAdvancedPluginProtocolsHTTPS,
+	}
 }
 func (e *ResponseTransformerAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

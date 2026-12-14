@@ -276,6 +276,18 @@ const (
 func (e LdapAuthPluginProtocols) ToPointer() *LdapAuthPluginProtocols {
 	return &e
 }
+
+// LdapAuthPluginProtocolsValues returns every known LdapAuthPluginProtocols value in schema order.
+func LdapAuthPluginProtocolsValues() []LdapAuthPluginProtocols {
+	return []LdapAuthPluginProtocols{
+		LdapAuthPluginProtocolsGrpc,
+		LdapAuthPluginProtocolsGrpcs,
+		LdapAuthPluginProtocolsHTTP,
+		LdapAuthPluginProtocolsHTTPS,
+		LdapAuthPluginProtocolsWs,
+		LdapAuthPluginProtocolsWss,
+	}
+}
 func (e *LdapAuthPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

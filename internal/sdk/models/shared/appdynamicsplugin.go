@@ -157,6 +157,16 @@ const (
 func (e AppDynamicsPluginProtocols) ToPointer() *AppDynamicsPluginProtocols {
 	return &e
 }
+
+// AppDynamicsPluginProtocolsValues returns every known AppDynamicsPluginProtocols value in schema order.
+func AppDynamicsPluginProtocolsValues() []AppDynamicsPluginProtocols {
+	return []AppDynamicsPluginProtocols{
+		AppDynamicsPluginProtocolsGrpc,
+		AppDynamicsPluginProtocolsGrpcs,
+		AppDynamicsPluginProtocolsHTTP,
+		AppDynamicsPluginProtocolsHTTPS,
+	}
+}
 func (e *AppDynamicsPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -166,6 +166,14 @@ const (
 func (e CertType) ToPointer() *CertType {
 	return &e
 }
+
+// CertTypeValues returns every known CertType value in schema order.
+func CertTypeValues() []CertType {
+	return []CertType{
+		CertTypeEcc,
+		CertTypeRsa,
+	}
+}
 func (e *CertType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -193,6 +201,15 @@ const (
 
 func (e RsaKeySize) ToPointer() *RsaKeySize {
 	return &e
+}
+
+// RsaKeySizeValues returns every known RsaKeySize value in schema order.
+func RsaKeySizeValues() []RsaKeySize {
+	return []RsaKeySize{
+		RsaKeySizeTwoThousandAndFortyEight,
+		RsaKeySizeThreeThousandAndSeventyTwo,
+		RsaKeySizeFourThousandAndNinetySix,
+	}
 }
 func (e *RsaKeySize) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -225,6 +242,17 @@ const (
 
 func (e Storage) ToPointer() *Storage {
 	return &e
+}
+
+// StorageValues returns every known Storage value in schema order.
+func StorageValues() []Storage {
+	return []Storage{
+		StorageConsul,
+		StorageKong,
+		StorageRedis,
+		StorageShm,
+		StorageVault,
+	}
 }
 func (e *Storage) UnmarshalJSON(data []byte) error {
 	var v string
@@ -329,6 +357,16 @@ const (
 func (e AcmePluginAuthProvider) ToPointer() *AcmePluginAuthProvider {
 	return &e
 }
+
+// AcmePluginAuthProviderValues returns every known AcmePluginAuthProvider value in schema order.
+func AcmePluginAuthProviderValues() []AcmePluginAuthProvider {
+	return []AcmePluginAuthProvider{
+		AcmePluginAuthProviderAws,
+		AcmePluginAuthProviderAzure,
+		AcmePluginAuthProviderGcp,
+		AcmePluginAuthProviderOauth,
+	}
+}
 func (e *AcmePluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -361,6 +399,15 @@ const (
 func (e AcmePluginConfigAuthMethod) ToPointer() *AcmePluginConfigAuthMethod {
 	return &e
 }
+
+// AcmePluginConfigAuthMethodValues returns every known AcmePluginConfigAuthMethod value in schema order.
+func AcmePluginConfigAuthMethodValues() []AcmePluginConfigAuthMethod {
+	return []AcmePluginConfigAuthMethod{
+		AcmePluginConfigAuthMethodClientSecretBasic,
+		AcmePluginConfigAuthMethodClientSecretJwt,
+		AcmePluginConfigAuthMethodClientSecretPost,
+	}
+}
 func (e *AcmePluginConfigAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -390,6 +437,14 @@ const (
 func (e AcmePluginClientSecretJwtAlg) ToPointer() *AcmePluginClientSecretJwtAlg {
 	return &e
 }
+
+// AcmePluginClientSecretJwtAlgValues returns every known AcmePluginClientSecretJwtAlg value in schema order.
+func AcmePluginClientSecretJwtAlgValues() []AcmePluginClientSecretJwtAlg {
+	return []AcmePluginClientSecretJwtAlg{
+		AcmePluginClientSecretJwtAlgHs256,
+		AcmePluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AcmePluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -416,6 +471,14 @@ const (
 
 func (e AcmePluginGrantType) ToPointer() *AcmePluginGrantType {
 	return &e
+}
+
+// AcmePluginGrantTypeValues returns every known AcmePluginGrantType value in schema order.
+func AcmePluginGrantTypeValues() []AcmePluginGrantType {
+	return []AcmePluginGrantType{
+		AcmePluginGrantTypeClientCredentials,
+		AcmePluginGrantTypePassword,
+	}
 }
 func (e *AcmePluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -895,6 +958,14 @@ const (
 func (e AcmePluginAuthMethod) ToPointer() *AcmePluginAuthMethod {
 	return &e
 }
+
+// AcmePluginAuthMethodValues returns every known AcmePluginAuthMethod value in schema order.
+func AcmePluginAuthMethodValues() []AcmePluginAuthMethod {
+	return []AcmePluginAuthMethod{
+		AcmePluginAuthMethodKubernetes,
+		AcmePluginAuthMethodToken,
+	}
+}
 func (e *AcmePluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1256,6 +1327,16 @@ const (
 
 func (e AcmePluginProtocols) ToPointer() *AcmePluginProtocols {
 	return &e
+}
+
+// AcmePluginProtocolsValues returns every known AcmePluginProtocols value in schema order.
+func AcmePluginProtocolsValues() []AcmePluginProtocols {
+	return []AcmePluginProtocols{
+		AcmePluginProtocolsGrpc,
+		AcmePluginProtocolsGrpcs,
+		AcmePluginProtocolsHTTP,
+		AcmePluginProtocolsHTTPS,
+	}
 }
 func (e *AcmePluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

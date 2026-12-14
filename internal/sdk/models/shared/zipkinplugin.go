@@ -140,6 +140,21 @@ const (
 func (e DefaultHeaderType) ToPointer() *DefaultHeaderType {
 	return &e
 }
+
+// DefaultHeaderTypeValues returns every known DefaultHeaderType value in schema order.
+func DefaultHeaderTypeValues() []DefaultHeaderType {
+	return []DefaultHeaderType{
+		DefaultHeaderTypeAws,
+		DefaultHeaderTypeB3,
+		DefaultHeaderTypeB3Single,
+		DefaultHeaderTypeDatadog,
+		DefaultHeaderTypeGcp,
+		DefaultHeaderTypeInstana,
+		DefaultHeaderTypeJaeger,
+		DefaultHeaderTypeOt,
+		DefaultHeaderTypeW3c,
+	}
+}
 func (e *DefaultHeaderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -190,6 +205,23 @@ const (
 func (e ZipkinPluginHeaderType) ToPointer() *ZipkinPluginHeaderType {
 	return &e
 }
+
+// ZipkinPluginHeaderTypeValues returns every known ZipkinPluginHeaderType value in schema order.
+func ZipkinPluginHeaderTypeValues() []ZipkinPluginHeaderType {
+	return []ZipkinPluginHeaderType{
+		ZipkinPluginHeaderTypeAws,
+		ZipkinPluginHeaderTypeB3,
+		ZipkinPluginHeaderTypeB3Single,
+		ZipkinPluginHeaderTypeDatadog,
+		ZipkinPluginHeaderTypeGcp,
+		ZipkinPluginHeaderTypeIgnore,
+		ZipkinPluginHeaderTypeInstana,
+		ZipkinPluginHeaderTypeJaeger,
+		ZipkinPluginHeaderTypeOt,
+		ZipkinPluginHeaderTypePreserve,
+		ZipkinPluginHeaderTypeW3c,
+	}
+}
 func (e *ZipkinPluginHeaderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -235,6 +267,14 @@ const (
 func (e HTTPSpanName) ToPointer() *HTTPSpanName {
 	return &e
 }
+
+// HTTPSpanNameValues returns every known HTTPSpanName value in schema order.
+func HTTPSpanNameValues() []HTTPSpanName {
+	return []HTTPSpanName{
+		HTTPSpanNameMethod,
+		HTTPSpanNameMethodPath,
+	}
+}
 func (e *HTTPSpanName) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -261,6 +301,14 @@ const (
 
 func (e PhaseDurationFlavor) ToPointer() *PhaseDurationFlavor {
 	return &e
+}
+
+// PhaseDurationFlavorValues returns every known PhaseDurationFlavor value in schema order.
+func PhaseDurationFlavorValues() []PhaseDurationFlavor {
+	return []PhaseDurationFlavor{
+		PhaseDurationFlavorAnnotations,
+		PhaseDurationFlavorTags,
+	}
 }
 func (e *PhaseDurationFlavor) UnmarshalJSON(data []byte) error {
 	var v string
@@ -295,6 +343,21 @@ const (
 
 func (e ZipkinPluginDefaultFormat) ToPointer() *ZipkinPluginDefaultFormat {
 	return &e
+}
+
+// ZipkinPluginDefaultFormatValues returns every known ZipkinPluginDefaultFormat value in schema order.
+func ZipkinPluginDefaultFormatValues() []ZipkinPluginDefaultFormat {
+	return []ZipkinPluginDefaultFormat{
+		ZipkinPluginDefaultFormatAws,
+		ZipkinPluginDefaultFormatB3,
+		ZipkinPluginDefaultFormatB3Single,
+		ZipkinPluginDefaultFormatDatadog,
+		ZipkinPluginDefaultFormatGcp,
+		ZipkinPluginDefaultFormatInstana,
+		ZipkinPluginDefaultFormatJaeger,
+		ZipkinPluginDefaultFormatOt,
+		ZipkinPluginDefaultFormatW3c,
+	}
 }
 func (e *ZipkinPluginDefaultFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -342,6 +405,20 @@ const (
 func (e ZipkinPluginExtract) ToPointer() *ZipkinPluginExtract {
 	return &e
 }
+
+// ZipkinPluginExtractValues returns every known ZipkinPluginExtract value in schema order.
+func ZipkinPluginExtractValues() []ZipkinPluginExtract {
+	return []ZipkinPluginExtract{
+		ZipkinPluginExtractAws,
+		ZipkinPluginExtractB3,
+		ZipkinPluginExtractDatadog,
+		ZipkinPluginExtractGcp,
+		ZipkinPluginExtractInstana,
+		ZipkinPluginExtractJaeger,
+		ZipkinPluginExtractOt,
+		ZipkinPluginExtractW3c,
+	}
+}
 func (e *ZipkinPluginExtract) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -387,6 +464,22 @@ const (
 
 func (e ZipkinPluginInject) ToPointer() *ZipkinPluginInject {
 	return &e
+}
+
+// ZipkinPluginInjectValues returns every known ZipkinPluginInject value in schema order.
+func ZipkinPluginInjectValues() []ZipkinPluginInject {
+	return []ZipkinPluginInject{
+		ZipkinPluginInjectAws,
+		ZipkinPluginInjectB3,
+		ZipkinPluginInjectB3Single,
+		ZipkinPluginInjectDatadog,
+		ZipkinPluginInjectGcp,
+		ZipkinPluginInjectInstana,
+		ZipkinPluginInjectJaeger,
+		ZipkinPluginInjectOt,
+		ZipkinPluginInjectPreserve,
+		ZipkinPluginInjectW3c,
+	}
 }
 func (e *ZipkinPluginInject) UnmarshalJSON(data []byte) error {
 	var v string
@@ -480,6 +573,14 @@ const (
 
 func (e ZipkinPluginConcurrencyLimit) ToPointer() *ZipkinPluginConcurrencyLimit {
 	return &e
+}
+
+// ZipkinPluginConcurrencyLimitValues returns every known ZipkinPluginConcurrencyLimit value in schema order.
+func ZipkinPluginConcurrencyLimitValues() []ZipkinPluginConcurrencyLimit {
+	return []ZipkinPluginConcurrencyLimit{
+		ZipkinPluginConcurrencyLimitMinus1,
+		ZipkinPluginConcurrencyLimitOne,
+	}
 }
 func (e *ZipkinPluginConcurrencyLimit) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -641,6 +742,14 @@ const (
 
 func (e TraceidByteCount) ToPointer() *TraceidByteCount {
 	return &e
+}
+
+// TraceidByteCountValues returns every known TraceidByteCount value in schema order.
+func TraceidByteCountValues() []TraceidByteCount {
+	return []TraceidByteCount{
+		TraceidByteCountEight,
+		TraceidByteCountSixteen,
+	}
 }
 func (e *TraceidByteCount) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -872,6 +981,22 @@ const (
 
 func (e ZipkinPluginProtocols) ToPointer() *ZipkinPluginProtocols {
 	return &e
+}
+
+// ZipkinPluginProtocolsValues returns every known ZipkinPluginProtocols value in schema order.
+func ZipkinPluginProtocolsValues() []ZipkinPluginProtocols {
+	return []ZipkinPluginProtocols{
+		ZipkinPluginProtocolsGrpc,
+		ZipkinPluginProtocolsGrpcs,
+		ZipkinPluginProtocolsHTTP,
+		ZipkinPluginProtocolsHTTPS,
+		ZipkinPluginProtocolsTCP,
+		ZipkinPluginProtocolsTLS,
+		ZipkinPluginProtocolsTLSPassthrough,
+		ZipkinPluginProtocolsUDP,
+		ZipkinPluginProtocolsWs,
+		ZipkinPluginProtocolsWss,
+	}
 }
 func (e *ZipkinPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

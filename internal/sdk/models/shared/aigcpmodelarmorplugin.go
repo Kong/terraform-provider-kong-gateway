@@ -134,6 +134,15 @@ const (
 func (e AiGcpModelArmorPluginGuardingMode) ToPointer() *AiGcpModelArmorPluginGuardingMode {
 	return &e
 }
+
+// AiGcpModelArmorPluginGuardingModeValues returns every known AiGcpModelArmorPluginGuardingMode value in schema order.
+func AiGcpModelArmorPluginGuardingModeValues() []AiGcpModelArmorPluginGuardingMode {
+	return []AiGcpModelArmorPluginGuardingMode{
+		AiGcpModelArmorPluginGuardingModeBoth,
+		AiGcpModelArmorPluginGuardingModeInput,
+		AiGcpModelArmorPluginGuardingModeOutput,
+	}
+}
 func (e *AiGcpModelArmorPluginGuardingMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -163,6 +172,15 @@ const (
 
 func (e AiGcpModelArmorPluginTextSource) ToPointer() *AiGcpModelArmorPluginTextSource {
 	return &e
+}
+
+// AiGcpModelArmorPluginTextSourceValues returns every known AiGcpModelArmorPluginTextSource value in schema order.
+func AiGcpModelArmorPluginTextSourceValues() []AiGcpModelArmorPluginTextSource {
+	return []AiGcpModelArmorPluginTextSource{
+		AiGcpModelArmorPluginTextSourceConcatenateAllContent,
+		AiGcpModelArmorPluginTextSourceConcatenateUserContent,
+		AiGcpModelArmorPluginTextSourceLastMessage,
+	}
 }
 func (e *AiGcpModelArmorPluginTextSource) UnmarshalJSON(data []byte) error {
 	var v string
@@ -415,6 +433,16 @@ const (
 
 func (e AiGcpModelArmorPluginProtocols) ToPointer() *AiGcpModelArmorPluginProtocols {
 	return &e
+}
+
+// AiGcpModelArmorPluginProtocolsValues returns every known AiGcpModelArmorPluginProtocols value in schema order.
+func AiGcpModelArmorPluginProtocolsValues() []AiGcpModelArmorPluginProtocols {
+	return []AiGcpModelArmorPluginProtocols{
+		AiGcpModelArmorPluginProtocolsGrpc,
+		AiGcpModelArmorPluginProtocolsGrpcs,
+		AiGcpModelArmorPluginProtocolsHTTP,
+		AiGcpModelArmorPluginProtocolsHTTPS,
+	}
 }
 func (e *AiGcpModelArmorPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

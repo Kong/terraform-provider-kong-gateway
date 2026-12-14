@@ -133,6 +133,14 @@ const (
 func (e AiResponseTransformerPluginParamLocation) ToPointer() *AiResponseTransformerPluginParamLocation {
 	return &e
 }
+
+// AiResponseTransformerPluginParamLocationValues returns every known AiResponseTransformerPluginParamLocation value in schema order.
+func AiResponseTransformerPluginParamLocationValues() []AiResponseTransformerPluginParamLocation {
+	return []AiResponseTransformerPluginParamLocation{
+		AiResponseTransformerPluginParamLocationBody,
+		AiResponseTransformerPluginParamLocationQuery,
+	}
+}
 func (e *AiResponseTransformerPluginParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -478,6 +486,17 @@ const (
 func (e AiResponseTransformerPluginEmbeddingInputType) ToPointer() *AiResponseTransformerPluginEmbeddingInputType {
 	return &e
 }
+
+// AiResponseTransformerPluginEmbeddingInputTypeValues returns every known AiResponseTransformerPluginEmbeddingInputType value in schema order.
+func AiResponseTransformerPluginEmbeddingInputTypeValues() []AiResponseTransformerPluginEmbeddingInputType {
+	return []AiResponseTransformerPluginEmbeddingInputType{
+		AiResponseTransformerPluginEmbeddingInputTypeClassification,
+		AiResponseTransformerPluginEmbeddingInputTypeClustering,
+		AiResponseTransformerPluginEmbeddingInputTypeImage,
+		AiResponseTransformerPluginEmbeddingInputTypeSearchDocument,
+		AiResponseTransformerPluginEmbeddingInputTypeSearchQuery,
+	}
+}
 func (e *AiResponseTransformerPluginEmbeddingInputType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -712,6 +731,15 @@ const (
 func (e AiResponseTransformerPluginLlama2Format) ToPointer() *AiResponseTransformerPluginLlama2Format {
 	return &e
 }
+
+// AiResponseTransformerPluginLlama2FormatValues returns every known AiResponseTransformerPluginLlama2Format value in schema order.
+func AiResponseTransformerPluginLlama2FormatValues() []AiResponseTransformerPluginLlama2Format {
+	return []AiResponseTransformerPluginLlama2Format{
+		AiResponseTransformerPluginLlama2FormatOllama,
+		AiResponseTransformerPluginLlama2FormatOpenai,
+		AiResponseTransformerPluginLlama2FormatRaw,
+	}
+}
 func (e *AiResponseTransformerPluginLlama2Format) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -740,6 +768,14 @@ const (
 
 func (e AiResponseTransformerPluginMistralFormat) ToPointer() *AiResponseTransformerPluginMistralFormat {
 	return &e
+}
+
+// AiResponseTransformerPluginMistralFormatValues returns every known AiResponseTransformerPluginMistralFormat value in schema order.
+func AiResponseTransformerPluginMistralFormatValues() []AiResponseTransformerPluginMistralFormat {
+	return []AiResponseTransformerPluginMistralFormat{
+		AiResponseTransformerPluginMistralFormatOllama,
+		AiResponseTransformerPluginMistralFormatOpenai,
+	}
 }
 func (e *AiResponseTransformerPluginMistralFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1056,6 +1092,28 @@ const (
 func (e AiResponseTransformerPluginProvider) ToPointer() *AiResponseTransformerPluginProvider {
 	return &e
 }
+
+// AiResponseTransformerPluginProviderValues returns every known AiResponseTransformerPluginProvider value in schema order.
+func AiResponseTransformerPluginProviderValues() []AiResponseTransformerPluginProvider {
+	return []AiResponseTransformerPluginProvider{
+		AiResponseTransformerPluginProviderAnthropic,
+		AiResponseTransformerPluginProviderAzure,
+		AiResponseTransformerPluginProviderBedrock,
+		AiResponseTransformerPluginProviderCerebras,
+		AiResponseTransformerPluginProviderCohere,
+		AiResponseTransformerPluginProviderDashscope,
+		AiResponseTransformerPluginProviderDatabricks,
+		AiResponseTransformerPluginProviderDeepseek,
+		AiResponseTransformerPluginProviderGemini,
+		AiResponseTransformerPluginProviderHuggingface,
+		AiResponseTransformerPluginProviderLlama2,
+		AiResponseTransformerPluginProviderMistral,
+		AiResponseTransformerPluginProviderOllama,
+		AiResponseTransformerPluginProviderOpenai,
+		AiResponseTransformerPluginProviderVllm,
+		AiResponseTransformerPluginProviderXai,
+	}
+}
 func (e *AiResponseTransformerPluginProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1173,6 +1231,27 @@ const (
 
 func (e AiResponseTransformerPluginRouteType) ToPointer() *AiResponseTransformerPluginRouteType {
 	return &e
+}
+
+// AiResponseTransformerPluginRouteTypeValues returns every known AiResponseTransformerPluginRouteType value in schema order.
+func AiResponseTransformerPluginRouteTypeValues() []AiResponseTransformerPluginRouteType {
+	return []AiResponseTransformerPluginRouteType{
+		AiResponseTransformerPluginRouteTypeAudioV1AudioSpeech,
+		AiResponseTransformerPluginRouteTypeAudioV1AudioTranscriptions,
+		AiResponseTransformerPluginRouteTypeAudioV1AudioTranslations,
+		AiResponseTransformerPluginRouteTypeImageV1ImagesEdits,
+		AiResponseTransformerPluginRouteTypeImageV1ImagesGenerations,
+		AiResponseTransformerPluginRouteTypeLlmV1Assistants,
+		AiResponseTransformerPluginRouteTypeLlmV1Batches,
+		AiResponseTransformerPluginRouteTypeLlmV1Chat,
+		AiResponseTransformerPluginRouteTypeLlmV1Completions,
+		AiResponseTransformerPluginRouteTypeLlmV1Embeddings,
+		AiResponseTransformerPluginRouteTypeLlmV1Files,
+		AiResponseTransformerPluginRouteTypeLlmV1Responses,
+		AiResponseTransformerPluginRouteTypePreserve,
+		AiResponseTransformerPluginRouteTypeRealtimeV1Realtime,
+		AiResponseTransformerPluginRouteTypeVideoV1VideosGenerations,
+	}
 }
 func (e *AiResponseTransformerPluginRouteType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1459,6 +1538,16 @@ const (
 
 func (e AiResponseTransformerPluginProtocols) ToPointer() *AiResponseTransformerPluginProtocols {
 	return &e
+}
+
+// AiResponseTransformerPluginProtocolsValues returns every known AiResponseTransformerPluginProtocols value in schema order.
+func AiResponseTransformerPluginProtocolsValues() []AiResponseTransformerPluginProtocols {
+	return []AiResponseTransformerPluginProtocols{
+		AiResponseTransformerPluginProtocolsGrpc,
+		AiResponseTransformerPluginProtocolsGrpcs,
+		AiResponseTransformerPluginProtocolsHTTP,
+		AiResponseTransformerPluginProtocolsHTTPS,
+	}
 }
 func (e *AiResponseTransformerPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

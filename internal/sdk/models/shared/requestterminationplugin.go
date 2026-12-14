@@ -248,6 +248,16 @@ const (
 func (e RequestTerminationPluginProtocols) ToPointer() *RequestTerminationPluginProtocols {
 	return &e
 }
+
+// RequestTerminationPluginProtocolsValues returns every known RequestTerminationPluginProtocols value in schema order.
+func RequestTerminationPluginProtocolsValues() []RequestTerminationPluginProtocols {
+	return []RequestTerminationPluginProtocols{
+		RequestTerminationPluginProtocolsGrpc,
+		RequestTerminationPluginProtocolsGrpcs,
+		RequestTerminationPluginProtocolsHTTP,
+		RequestTerminationPluginProtocolsHTTPS,
+	}
+}
 func (e *RequestTerminationPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

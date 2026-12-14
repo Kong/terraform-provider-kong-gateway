@@ -197,6 +197,16 @@ const (
 func (e ExitTransformerPluginProtocols) ToPointer() *ExitTransformerPluginProtocols {
 	return &e
 }
+
+// ExitTransformerPluginProtocolsValues returns every known ExitTransformerPluginProtocols value in schema order.
+func ExitTransformerPluginProtocolsValues() []ExitTransformerPluginProtocols {
+	return []ExitTransformerPluginProtocols{
+		ExitTransformerPluginProtocolsGrpc,
+		ExitTransformerPluginProtocolsGrpcs,
+		ExitTransformerPluginProtocolsHTTP,
+		ExitTransformerPluginProtocolsHTTPS,
+	}
+}
 func (e *ExitTransformerPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

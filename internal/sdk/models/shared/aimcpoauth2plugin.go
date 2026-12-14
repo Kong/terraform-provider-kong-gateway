@@ -188,6 +188,25 @@ const (
 func (e ClientAlg) ToPointer() *ClientAlg {
 	return &e
 }
+
+// ClientAlgValues returns every known ClientAlg value in schema order.
+func ClientAlgValues() []ClientAlg {
+	return []ClientAlg{
+		ClientAlgEs256,
+		ClientAlgEs384,
+		ClientAlgEs512,
+		ClientAlgEdDsa,
+		ClientAlgHs256,
+		ClientAlgHs384,
+		ClientAlgHs512,
+		ClientAlgPs256,
+		ClientAlgPs384,
+		ClientAlgPs512,
+		ClientAlgRs256,
+		ClientAlgRs384,
+		ClientAlgRs512,
+	}
+}
 func (e *ClientAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -242,6 +261,19 @@ const (
 func (e ClientAuth) ToPointer() *ClientAuth {
 	return &e
 }
+
+// ClientAuthValues returns every known ClientAuth value in schema order.
+func ClientAuthValues() []ClientAuth {
+	return []ClientAuth{
+		ClientAuthClientSecretBasic,
+		ClientAuthClientSecretJwt,
+		ClientAuthClientSecretPost,
+		ClientAuthNone,
+		ClientAuthPrivateKeyJwt,
+		ClientAuthSelfSignedTLSClientAuth,
+		ClientAuthTLSClientAuth,
+	}
+}
 func (e *ClientAuth) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -279,6 +311,15 @@ const (
 func (e ConsumerBy) ToPointer() *ConsumerBy {
 	return &e
 }
+
+// ConsumerByValues returns every known ConsumerBy value in schema order.
+func ConsumerByValues() []ConsumerBy {
+	return []ConsumerBy{
+		ConsumerByCustomID,
+		ConsumerByID,
+		ConsumerByUsername,
+	}
+}
 func (e *ConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -308,6 +349,15 @@ const (
 
 func (e IntrospectionFormat) ToPointer() *IntrospectionFormat {
 	return &e
+}
+
+// IntrospectionFormatValues returns every known IntrospectionFormat value in schema order.
+func IntrospectionFormatValues() []IntrospectionFormat {
+	return []IntrospectionFormat{
+		IntrospectionFormatBase64,
+		IntrospectionFormatBase64url,
+		IntrospectionFormatString,
+	}
 }
 func (e *IntrospectionFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -375,6 +425,16 @@ const (
 func (e AiMcpOauth2PluginClientAuth) ToPointer() *AiMcpOauth2PluginClientAuth {
 	return &e
 }
+
+// AiMcpOauth2PluginClientAuthValues returns every known AiMcpOauth2PluginClientAuth value in schema order.
+func AiMcpOauth2PluginClientAuthValues() []AiMcpOauth2PluginClientAuth {
+	return []AiMcpOauth2PluginClientAuth{
+		AiMcpOauth2PluginClientAuthClientSecretBasic,
+		AiMcpOauth2PluginClientAuthClientSecretPost,
+		AiMcpOauth2PluginClientAuthInherit,
+		AiMcpOauth2PluginClientAuthNone,
+	}
+}
 func (e *AiMcpOauth2PluginClientAuth) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -406,6 +466,15 @@ const (
 
 func (e ActorTokenSource) ToPointer() *ActorTokenSource {
 	return &e
+}
+
+// ActorTokenSourceValues returns every known ActorTokenSource value in schema order.
+func ActorTokenSourceValues() []ActorTokenSource {
+	return []ActorTokenSource{
+		ActorTokenSourceConfig,
+		ActorTokenSourceHeader,
+		ActorTokenSourceNone,
+	}
 }
 func (e *ActorTokenSource) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1063,6 +1132,16 @@ const (
 
 func (e AiMcpOauth2PluginProtocols) ToPointer() *AiMcpOauth2PluginProtocols {
 	return &e
+}
+
+// AiMcpOauth2PluginProtocolsValues returns every known AiMcpOauth2PluginProtocols value in schema order.
+func AiMcpOauth2PluginProtocolsValues() []AiMcpOauth2PluginProtocols {
+	return []AiMcpOauth2PluginProtocols{
+		AiMcpOauth2PluginProtocolsGrpc,
+		AiMcpOauth2PluginProtocolsGrpcs,
+		AiMcpOauth2PluginProtocolsHTTP,
+		AiMcpOauth2PluginProtocolsHTTPS,
+	}
 }
 func (e *AiMcpOauth2PluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -189,6 +189,16 @@ const (
 func (e StandardWebhooksPluginProtocols) ToPointer() *StandardWebhooksPluginProtocols {
 	return &e
 }
+
+// StandardWebhooksPluginProtocolsValues returns every known StandardWebhooksPluginProtocols value in schema order.
+func StandardWebhooksPluginProtocolsValues() []StandardWebhooksPluginProtocols {
+	return []StandardWebhooksPluginProtocols{
+		StandardWebhooksPluginProtocolsGrpc,
+		StandardWebhooksPluginProtocolsGrpcs,
+		StandardWebhooksPluginProtocolsHTTP,
+		StandardWebhooksPluginProtocolsHTTPS,
+	}
+}
 func (e *StandardWebhooksPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

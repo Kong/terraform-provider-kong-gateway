@@ -210,6 +210,16 @@ const (
 func (e RouteByHeaderPluginProtocols) ToPointer() *RouteByHeaderPluginProtocols {
 	return &e
 }
+
+// RouteByHeaderPluginProtocolsValues returns every known RouteByHeaderPluginProtocols value in schema order.
+func RouteByHeaderPluginProtocolsValues() []RouteByHeaderPluginProtocols {
+	return []RouteByHeaderPluginProtocols{
+		RouteByHeaderPluginProtocolsGrpc,
+		RouteByHeaderPluginProtocolsGrpcs,
+		RouteByHeaderPluginProtocolsHTTP,
+		RouteByHeaderPluginProtocolsHTTPS,
+	}
+}
 func (e *RouteByHeaderPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

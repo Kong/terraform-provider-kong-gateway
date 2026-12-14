@@ -133,6 +133,14 @@ const (
 func (e DeliveryMode) ToPointer() *DeliveryMode {
 	return &e
 }
+
+// DeliveryModeValues returns every known DeliveryMode value in schema order.
+func DeliveryModeValues() []DeliveryMode {
+	return []DeliveryMode{
+		DeliveryModeDirect,
+		DeliveryModePersistent,
+	}
+}
 func (e *DeliveryMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -159,6 +167,14 @@ const (
 
 func (e SolaceLogPluginType) ToPointer() *SolaceLogPluginType {
 	return &e
+}
+
+// SolaceLogPluginTypeValues returns every known SolaceLogPluginType value in schema order.
+func SolaceLogPluginTypeValues() []SolaceLogPluginType {
+	return []SolaceLogPluginType{
+		SolaceLogPluginTypeQueue,
+		SolaceLogPluginTypeTopic,
+	}
 }
 func (e *SolaceLogPluginType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -394,6 +410,16 @@ const (
 
 func (e SolaceLogPluginScheme) ToPointer() *SolaceLogPluginScheme {
 	return &e
+}
+
+// SolaceLogPluginSchemeValues returns every known SolaceLogPluginScheme value in schema order.
+func SolaceLogPluginSchemeValues() []SolaceLogPluginScheme {
+	return []SolaceLogPluginScheme{
+		SolaceLogPluginSchemeBasic,
+		SolaceLogPluginSchemeClientCredentials,
+		SolaceLogPluginSchemeNone,
+		SolaceLogPluginSchemeOauth2,
+	}
 }
 func (e *SolaceLogPluginScheme) UnmarshalJSON(data []byte) error {
 	var v string
@@ -670,6 +696,18 @@ const (
 
 func (e SolaceLogPluginProtocols) ToPointer() *SolaceLogPluginProtocols {
 	return &e
+}
+
+// SolaceLogPluginProtocolsValues returns every known SolaceLogPluginProtocols value in schema order.
+func SolaceLogPluginProtocolsValues() []SolaceLogPluginProtocols {
+	return []SolaceLogPluginProtocols{
+		SolaceLogPluginProtocolsGrpc,
+		SolaceLogPluginProtocolsGrpcs,
+		SolaceLogPluginProtocolsHTTP,
+		SolaceLogPluginProtocolsHTTPS,
+		SolaceLogPluginProtocolsWs,
+		SolaceLogPluginProtocolsWss,
+	}
 }
 func (e *SolaceLogPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

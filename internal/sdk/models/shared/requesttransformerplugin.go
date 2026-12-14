@@ -448,6 +448,22 @@ const (
 func (e RequestTransformerPluginProtocols) ToPointer() *RequestTransformerPluginProtocols {
 	return &e
 }
+
+// RequestTransformerPluginProtocolsValues returns every known RequestTransformerPluginProtocols value in schema order.
+func RequestTransformerPluginProtocolsValues() []RequestTransformerPluginProtocols {
+	return []RequestTransformerPluginProtocols{
+		RequestTransformerPluginProtocolsGrpc,
+		RequestTransformerPluginProtocolsGrpcs,
+		RequestTransformerPluginProtocolsHTTP,
+		RequestTransformerPluginProtocolsHTTPS,
+		RequestTransformerPluginProtocolsTCP,
+		RequestTransformerPluginProtocolsTLS,
+		RequestTransformerPluginProtocolsTLSPassthrough,
+		RequestTransformerPluginProtocolsUDP,
+		RequestTransformerPluginProtocolsWs,
+		RequestTransformerPluginProtocolsWss,
+	}
+}
 func (e *RequestTransformerPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

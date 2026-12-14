@@ -87,6 +87,7 @@ func (r *PluginDatakitResourceModel) RefreshFromSharedDatakitPlugin(ctx context.
 			}
 			if nodesItem.Call != nil {
 				nodes.Call = &tfTypes.Call{}
+				nodes.Call.ContinueOnError = types.BoolPointerValue(nodesItem.Call.ContinueOnError)
 				nodes.Call.Input = types.StringPointerValue(nodesItem.Call.Input)
 				if nodesItem.Call.Inputs == nil {
 					nodes.Call.Inputs = nil
@@ -109,9 +110,21 @@ func (r *PluginDatakitResourceModel) RefreshFromSharedDatakitPlugin(ctx context.
 				} else {
 					nodes.Call.Outputs = &tfTypes.DatakitPluginNodesOutputs{}
 					nodes.Call.Outputs.Body = types.StringPointerValue(nodesItem.Call.Outputs.Body)
+					nodes.Call.Outputs.Error = types.StringPointerValue(nodesItem.Call.Outputs.Error)
 					nodes.Call.Outputs.Headers = types.StringPointerValue(nodesItem.Call.Outputs.Headers)
 					nodes.Call.Outputs.RawBody = types.StringPointerValue(nodesItem.Call.Outputs.RawBody)
 					nodes.Call.Outputs.Status = types.StringPointerValue(nodesItem.Call.Outputs.Status)
+				}
+				if nodesItem.Call.Retry == nil {
+					nodes.Call.Retry = nil
+				} else {
+					nodes.Call.Retry = &tfTypes.Retry{}
+					nodes.Call.Retry.Count = types.Int64PointerValue(nodesItem.Call.Retry.Count)
+					nodes.Call.Retry.Interval = types.Float64PointerValue(nodesItem.Call.Retry.Interval)
+					nodes.Call.Retry.StatusCodes = make([]types.String, 0, len(nodesItem.Call.Retry.StatusCodes))
+					for _, v := range nodesItem.Call.Retry.StatusCodes {
+						nodes.Call.Retry.StatusCodes = append(nodes.Call.Retry.StatusCodes, types.StringValue(v))
+					}
 				}
 				nodes.Call.SslServerName = types.StringPointerValue(nodesItem.Call.SslServerName)
 				nodes.Call.SslVerify = types.BoolPointerValue(nodesItem.Call.SslVerify)
@@ -321,6 +334,10 @@ func (r *PluginDatakitResourceModel) RefreshFromSharedDatakitPlugin(ctx context.
 				nodes.XMLToJSON = &tfTypes.XMLToJSON{}
 				nodes.XMLToJSON.AttributesBlockName = types.StringPointerValue(nodesItem.XMLToJSON.AttributesBlockName)
 				nodes.XMLToJSON.AttributesNamePrefix = types.StringPointerValue(nodesItem.XMLToJSON.AttributesNamePrefix)
+				nodes.XMLToJSON.ForceArrayPaths = make([]types.String, 0, len(nodesItem.XMLToJSON.ForceArrayPaths))
+				for _, v := range nodesItem.XMLToJSON.ForceArrayPaths {
+					nodes.XMLToJSON.ForceArrayPaths = append(nodes.XMLToJSON.ForceArrayPaths, types.StringValue(v))
+				}
 				nodes.XMLToJSON.Input = types.StringPointerValue(nodesItem.XMLToJSON.Input)
 				nodes.XMLToJSON.Name = types.StringPointerValue(nodesItem.XMLToJSON.Name)
 				nodes.XMLToJSON.Output = types.StringPointerValue(nodesItem.XMLToJSON.Output)
@@ -925,6 +942,12 @@ func (r *PluginDatakitResourceModel) ToSharedDatakitPlugin(ctx context.Context) 
 			})
 		}
 		if r.Config.Nodes[nodesItem].Call != nil {
+			continueOnError := new(bool)
+			if !r.Config.Nodes[nodesItem].Call.ContinueOnError.IsUnknown() && !r.Config.Nodes[nodesItem].Call.ContinueOnError.IsNull() {
+				*continueOnError = r.Config.Nodes[nodesItem].Call.ContinueOnError.ValueBool()
+			} else {
+				continueOnError = nil
+			}
 			input2 := new(string)
 			if !r.Config.Nodes[nodesItem].Call.Input.IsUnknown() && !r.Config.Nodes[nodesItem].Call.Input.IsNull() {
 				*input2 = r.Config.Nodes[nodesItem].Call.Input.ValueString()
@@ -1018,6 +1041,12 @@ func (r *PluginDatakitResourceModel) ToSharedDatakitPlugin(ctx context.Context) 
 				} else {
 					body1 = nil
 				}
+				error := new(string)
+				if !r.Config.Nodes[nodesItem].Call.Outputs.Error.IsUnknown() && !r.Config.Nodes[nodesItem].Call.Outputs.Error.IsNull() {
+					*error = r.Config.Nodes[nodesItem].Call.Outputs.Error.ValueString()
+				} else {
+					error = nil
+				}
 				headers1 := new(string)
 				if !r.Config.Nodes[nodesItem].Call.Outputs.Headers.IsUnknown() && !r.Config.Nodes[nodesItem].Call.Outputs.Headers.IsNull() {
 					*headers1 = r.Config.Nodes[nodesItem].Call.Outputs.Headers.ValueString()
@@ -1038,9 +1067,34 @@ func (r *PluginDatakitResourceModel) ToSharedDatakitPlugin(ctx context.Context) 
 				}
 				outputs2 = &shared.DatakitPluginNodesOutputs{
 					Body:    body1,
+					Error:   error,
 					Headers: headers1,
 					RawBody: rawBody,
 					Status:  status,
+				}
+			}
+			var retry *shared.Retry
+			if r.Config.Nodes[nodesItem].Call.Retry != nil {
+				count := new(int64)
+				if !r.Config.Nodes[nodesItem].Call.Retry.Count.IsUnknown() && !r.Config.Nodes[nodesItem].Call.Retry.Count.IsNull() {
+					*count = r.Config.Nodes[nodesItem].Call.Retry.Count.ValueInt64()
+				} else {
+					count = nil
+				}
+				interval := new(float64)
+				if !r.Config.Nodes[nodesItem].Call.Retry.Interval.IsUnknown() && !r.Config.Nodes[nodesItem].Call.Retry.Interval.IsNull() {
+					*interval = r.Config.Nodes[nodesItem].Call.Retry.Interval.ValueFloat64()
+				} else {
+					interval = nil
+				}
+				statusCodes := make([]string, 0, len(r.Config.Nodes[nodesItem].Call.Retry.StatusCodes))
+				for statusCodesIndex := range r.Config.Nodes[nodesItem].Call.Retry.StatusCodes {
+					statusCodes = append(statusCodes, r.Config.Nodes[nodesItem].Call.Retry.StatusCodes[statusCodesIndex].ValueString())
+				}
+				retry = &shared.Retry{
+					Count:       count,
+					Interval:    interval,
+					StatusCodes: statusCodes,
 				}
 			}
 			sslServerName := new(string)
@@ -1074,17 +1128,19 @@ func (r *PluginDatakitResourceModel) ToSharedDatakitPlugin(ctx context.Context) 
 				url1 = nil
 			}
 			call := shared.Call{
-				Input:         input2,
-				Inputs:        inputs1,
-				Method:        method,
-				Name:          name3,
-				Output:        output2,
-				Outputs:       outputs2,
-				SslServerName: sslServerName,
-				SslVerify:     sslVerify,
-				Timeout:       timeout,
-				Type:          typeVar2,
-				URL:           url1,
+				ContinueOnError: continueOnError,
+				Input:           input2,
+				Inputs:          inputs1,
+				Method:          method,
+				Name:            name3,
+				Output:          output2,
+				Outputs:         outputs2,
+				Retry:           retry,
+				SslServerName:   sslServerName,
+				SslVerify:       sslVerify,
+				Timeout:         timeout,
+				Type:            typeVar2,
+				URL:             url1,
 			}
 			nodes = append(nodes, shared.Nodes{
 				Call: &call,
@@ -1673,6 +1729,10 @@ func (r *PluginDatakitResourceModel) ToSharedDatakitPlugin(ctx context.Context) 
 			} else {
 				attributesNamePrefix1 = nil
 			}
+			forceArrayPaths := make([]string, 0, len(r.Config.Nodes[nodesItem].XMLToJSON.ForceArrayPaths))
+			for forceArrayPathsIndex := range r.Config.Nodes[nodesItem].XMLToJSON.ForceArrayPaths {
+				forceArrayPaths = append(forceArrayPaths, r.Config.Nodes[nodesItem].XMLToJSON.ForceArrayPaths[forceArrayPathsIndex].ValueString())
+			}
 			input10 := new(string)
 			if !r.Config.Nodes[nodesItem].XMLToJSON.Input.IsUnknown() && !r.Config.Nodes[nodesItem].XMLToJSON.Input.IsNull() {
 				*input10 = r.Config.Nodes[nodesItem].XMLToJSON.Input.ValueString()
@@ -1724,6 +1784,7 @@ func (r *PluginDatakitResourceModel) ToSharedDatakitPlugin(ctx context.Context) 
 			xmlToJSON := shared.XMLToJSON{
 				AttributesBlockName:  attributesBlockName1,
 				AttributesNamePrefix: attributesNamePrefix1,
+				ForceArrayPaths:      forceArrayPaths,
 				Input:                input10,
 				Name:                 name12,
 				Output:               output10,

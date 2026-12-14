@@ -17,6 +17,7 @@ resource "kong-gateway_plugin_response_ratelimiting" "my_pluginresponseratelimit
   condition = "...my_condition..."
   config = {
     block_on_first_violation = true
+    custom_key               = "...my_custom_key..."
     fault_tolerant           = false
     header_name              = "...my_header_name..."
     hide_client_headers      = false
@@ -84,8 +85,11 @@ resource "kong-gateway_plugin_response_ratelimiting" "my_pluginresponseratelimit
   consumer = {
     id = "...my_id..."
   }
-  created_at    = 8
-  enabled       = true
+  created_at = 8
+  enabled    = true
+  expressions = {
+    custom_key = "...my_custom_key..."
+  }
   id            = "...my_id..."
   instance_name = "...my_instance_name..."
   ordering = {
@@ -134,6 +138,7 @@ resource "kong-gateway_plugin_response_ratelimiting" "my_pluginresponseratelimit
 - `consumer` (Attributes) If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer. (see [below for nested schema](#nestedatt--consumer))
 - `created_at` (Number) Unix epoch when the resource was created.
 - `enabled` (Boolean) Whether the plugin is applied.
+- `expressions` (Attributes) (see [below for nested schema](#nestedatt--expressions))
 - `id` (String) A string representing a UUID (universally unique identifier).
 - `instance_name` (String) A unique string representing a UTF-8 encoded name.
 - `ordering` (Attributes) (see [below for nested schema](#nestedatt--ordering))
@@ -143,7 +148,7 @@ resource "kong-gateway_plugin_response_ratelimiting" "my_pluginresponseratelimit
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -151,6 +156,7 @@ resource "kong-gateway_plugin_response_ratelimiting" "my_pluginresponseratelimit
 Optional:
 
 - `block_on_first_violation` (Boolean) A boolean value that determines if the requests should be blocked as soon as one limit is being exceeded. This will block requests that are supposed to consume other limits too.
+- `custom_key` (String) Overrides the computed rate-limiting key with a literal value for this request, regardless of `limit_by`.
 - `fault_tolerant` (Boolean) A boolean value that determines if the requests should be proxied even if Kong has troubles connecting a third-party datastore. If `true`, requests will be proxied anyway, effectively disabling the rate-limiting function until the datastore is working again. If `false`, then the clients will see `500` errors.
 - `header_name` (String) The name of the response header used to increment the counters.
 - `hide_client_headers` (Boolean) Optionally hide informative response headers.
@@ -238,6 +244,14 @@ Optional:
 Optional:
 
 - `id` (String)
+
+
+<a id="nestedatt--expressions"></a>
+### Nested Schema for `expressions`
+
+Optional:
+
+- `custom_key` (String)
 
 
 <a id="nestedatt--ordering"></a>

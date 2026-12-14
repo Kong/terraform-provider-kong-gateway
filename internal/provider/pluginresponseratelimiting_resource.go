@@ -12,7 +12,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -37,21 +39,22 @@ type PluginResponseRatelimitingResource struct {
 
 // PluginResponseRatelimitingResourceModel describes the resource data model.
 type PluginResponseRatelimitingResourceModel struct {
-	Condition    types.String                              `tfsdk:"condition"`
-	Config       *tfTypes.ResponseRatelimitingPluginConfig `tfsdk:"config"`
-	Consumer     *tfTypes.Set                              `tfsdk:"consumer"`
-	CreatedAt    types.Int64                               `tfsdk:"created_at"`
-	Enabled      types.Bool                                `tfsdk:"enabled"`
-	ID           types.String                              `tfsdk:"id"`
-	InstanceName types.String                              `tfsdk:"instance_name"`
-	Ordering     *tfTypes.ACLPluginOrdering                `tfsdk:"ordering"`
-	Partials     []tfTypes.ACLPluginPartials               `tfsdk:"partials"`
-	Protocols    []types.String                            `tfsdk:"protocols"`
-	Route        *tfTypes.Set                              `tfsdk:"route"`
-	Service      *tfTypes.Set                              `tfsdk:"service"`
-	Tags         []types.String                            `tfsdk:"tags"`
-	UpdatedAt    types.Int64                               `tfsdk:"updated_at"`
-	Workspace    types.String                              `tfsdk:"workspace"`
+	Condition    types.String                                   `tfsdk:"condition"`
+	Config       *tfTypes.ResponseRatelimitingPluginConfig      `tfsdk:"config"`
+	Consumer     *tfTypes.Set                                   `tfsdk:"consumer"`
+	CreatedAt    types.Int64                                    `tfsdk:"created_at"`
+	Enabled      types.Bool                                     `tfsdk:"enabled"`
+	Expressions  *tfTypes.ResponseRatelimitingPluginExpressions `tfsdk:"expressions"`
+	ID           types.String                                   `tfsdk:"id"`
+	InstanceName types.String                                   `tfsdk:"instance_name"`
+	Ordering     *tfTypes.ACLPluginOrdering                     `tfsdk:"ordering"`
+	Partials     []tfTypes.ACLPluginPartials                    `tfsdk:"partials"`
+	Protocols    []types.String                                 `tfsdk:"protocols"`
+	Route        *tfTypes.Set                                   `tfsdk:"route"`
+	Service      *tfTypes.Set                                   `tfsdk:"service"`
+	Tags         []types.String                                 `tfsdk:"tags"`
+	UpdatedAt    types.Int64                                    `tfsdk:"updated_at"`
+	Workspace    types.String                                   `tfsdk:"workspace"`
 }
 
 func (r *PluginResponseRatelimitingResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -78,6 +81,14 @@ func (r *PluginResponseRatelimitingResource) Schema(ctx context.Context, req res
 						Computed:    true,
 						Optional:    true,
 						Description: `A boolean value that determines if the requests should be blocked as soon as one limit is being exceeded. This will block requests that are supposed to consume other limits too.`,
+					},
+					"custom_key": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Overrides the computed rate-limiting key with a literal value for this request, regardless of ` + "`" + `limit_by` + "`" + `.`,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthBetween(1, 256),
+						},
 					},
 					"fault_tolerant": schema.BoolAttribute{
 						Computed:    true,
@@ -414,6 +425,19 @@ func (r *PluginResponseRatelimitingResource) Schema(ctx context.Context, req res
 				Optional:    true,
 				Description: `Whether the plugin is applied.`,
 			},
+			"expressions": schema.SingleNestedAttribute{
+				Computed: true,
+				Optional: true,
+				Attributes: map[string]schema.Attribute{
+					"custom_key": schema.StringAttribute{
+						Computed: true,
+						Optional: true,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthAtMost(1024),
+						},
+					},
+				},
+			},
 			"id": schema.StringAttribute{
 				Computed:    true,
 				Optional:    true,
@@ -524,10 +548,13 @@ func (r *PluginResponseRatelimitingResource) Schema(ctx context.Context, req res
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

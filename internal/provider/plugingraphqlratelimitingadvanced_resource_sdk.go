@@ -22,6 +22,7 @@ func (r *PluginGraphqlRateLimitingAdvancedResourceModel) RefreshFromSharedGraphq
 		} else {
 			r.Config.CostStrategy = types.StringNull()
 		}
+		r.Config.CustomKey = types.StringPointerValue(resp.Config.CustomKey)
 		r.Config.DictionaryName = types.StringPointerValue(resp.Config.DictionaryName)
 		r.Config.HideClientHeaders = types.BoolPointerValue(resp.Config.HideClientHeaders)
 		if resp.Config.Identifier != nil {
@@ -174,6 +175,16 @@ func (r *PluginGraphqlRateLimitingAdvancedResourceModel) RefreshFromSharedGraphq
 		}
 		r.CreatedAt = types.Int64PointerValue(resp.CreatedAt)
 		r.Enabled = types.BoolPointerValue(resp.Enabled)
+		if resp.Expressions == nil {
+			r.Expressions = nil
+		} else {
+			r.Expressions = &tfTypes.Expressions{}
+			r.Expressions.CustomKey = types.StringPointerValue(resp.Expressions.CustomKey)
+			r.Expressions.Limit = make([]types.String, 0, len(resp.Expressions.Limit))
+			for _, v := range resp.Expressions.Limit {
+				r.Expressions.Limit = append(r.Expressions.Limit, types.StringValue(v))
+			}
+		}
 		r.ID = types.StringPointerValue(resp.ID)
 		r.InstanceName = types.StringPointerValue(resp.InstanceName)
 		if resp.Ordering == nil {
@@ -424,6 +435,12 @@ func (r *PluginGraphqlRateLimitingAdvancedResourceModel) ToSharedGraphqlRateLimi
 		*costStrategy = shared.CostStrategy(r.Config.CostStrategy.ValueString())
 	} else {
 		costStrategy = nil
+	}
+	customKey := new(string)
+	if !r.Config.CustomKey.IsUnknown() && !r.Config.CustomKey.IsNull() {
+		*customKey = r.Config.CustomKey.ValueString()
+	} else {
+		customKey = nil
 	}
 	dictionaryName := new(string)
 	if !r.Config.DictionaryName.IsUnknown() && !r.Config.DictionaryName.IsNull() {
@@ -871,6 +888,7 @@ func (r *PluginGraphqlRateLimitingAdvancedResourceModel) ToSharedGraphqlRateLimi
 	}
 	config := shared.GraphqlRateLimitingAdvancedPluginConfig{
 		CostStrategy:             costStrategy,
+		CustomKey:                customKey,
 		DictionaryName:           dictionaryName,
 		HideClientHeaders:        hideClientHeaders,
 		Identifier:               identifier,
@@ -895,6 +913,23 @@ func (r *PluginGraphqlRateLimitingAdvancedResourceModel) ToSharedGraphqlRateLimi
 		}
 		consumer = &shared.GraphqlRateLimitingAdvancedPluginConsumer{
 			ID: id2,
+		}
+	}
+	var expressions *shared.Expressions
+	if r.Expressions != nil {
+		customKey1 := new(string)
+		if !r.Expressions.CustomKey.IsUnknown() && !r.Expressions.CustomKey.IsNull() {
+			*customKey1 = r.Expressions.CustomKey.ValueString()
+		} else {
+			customKey1 = nil
+		}
+		limit1 := make([]string, 0, len(r.Expressions.Limit))
+		for limitIndex1 := range r.Expressions.Limit {
+			limit1 = append(limit1, r.Expressions.Limit[limitIndex1].ValueString())
+		}
+		expressions = &shared.Expressions{
+			CustomKey: customKey1,
+			Limit:     limit1,
 		}
 	}
 	protocols := make([]shared.GraphqlRateLimitingAdvancedPluginProtocols, 0, len(r.Protocols))
@@ -937,6 +972,7 @@ func (r *PluginGraphqlRateLimitingAdvancedResourceModel) ToSharedGraphqlRateLimi
 		UpdatedAt:    updatedAt,
 		Config:       config,
 		Consumer:     consumer,
+		Expressions:  expressions,
 		Protocols:    protocols,
 		Route:        route,
 		Service:      service,

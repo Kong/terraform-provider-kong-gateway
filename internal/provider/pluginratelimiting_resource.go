@@ -12,7 +12,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -37,23 +39,23 @@ type PluginRateLimitingResource struct {
 
 // PluginRateLimitingResourceModel describes the resource data model.
 type PluginRateLimitingResourceModel struct {
-	Condition     types.String                      `tfsdk:"condition"`
-	Config        *tfTypes.RateLimitingPluginConfig `tfsdk:"config"`
-	Consumer      *tfTypes.Set                      `tfsdk:"consumer"`
-	ConsumerGroup *tfTypes.Set                      `tfsdk:"consumer_group"`
-	CreatedAt     types.Int64                       `tfsdk:"created_at"`
-	Enabled       types.Bool                        `tfsdk:"enabled"`
-	Expressions   *tfTypes.Expressions              `tfsdk:"expressions"`
-	ID            types.String                      `tfsdk:"id"`
-	InstanceName  types.String                      `tfsdk:"instance_name"`
-	Ordering      *tfTypes.ACLPluginOrdering        `tfsdk:"ordering"`
-	Partials      []tfTypes.ACLPluginPartials       `tfsdk:"partials"`
-	Protocols     []types.String                    `tfsdk:"protocols"`
-	Route         *tfTypes.Set                      `tfsdk:"route"`
-	Service       *tfTypes.Set                      `tfsdk:"service"`
-	Tags          []types.String                    `tfsdk:"tags"`
-	UpdatedAt     types.Int64                       `tfsdk:"updated_at"`
-	Workspace     types.String                      `tfsdk:"workspace"`
+	Condition     types.String                           `tfsdk:"condition"`
+	Config        *tfTypes.RateLimitingPluginConfig      `tfsdk:"config"`
+	Consumer      *tfTypes.Set                           `tfsdk:"consumer"`
+	ConsumerGroup *tfTypes.Set                           `tfsdk:"consumer_group"`
+	CreatedAt     types.Int64                            `tfsdk:"created_at"`
+	Enabled       types.Bool                             `tfsdk:"enabled"`
+	Expressions   *tfTypes.RateLimitingPluginExpressions `tfsdk:"expressions"`
+	ID            types.String                           `tfsdk:"id"`
+	InstanceName  types.String                           `tfsdk:"instance_name"`
+	Ordering      *tfTypes.ACLPluginOrdering             `tfsdk:"ordering"`
+	Partials      []tfTypes.ACLPluginPartials            `tfsdk:"partials"`
+	Protocols     []types.String                         `tfsdk:"protocols"`
+	Route         *tfTypes.Set                           `tfsdk:"route"`
+	Service       *tfTypes.Set                           `tfsdk:"service"`
+	Tags          []types.String                         `tfsdk:"tags"`
+	UpdatedAt     types.Int64                            `tfsdk:"updated_at"`
+	Workspace     types.String                           `tfsdk:"workspace"`
 }
 
 func (r *PluginRateLimitingResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -614,10 +616,13 @@ func (r *PluginRateLimitingResource) Schema(ctx context.Context, req resource.Sc
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

@@ -122,7 +122,7 @@ func (a *AiGcpModelArmorPluginPartials) GetPath() *string {
 	return a.Path
 }
 
-// AiGcpModelArmorPluginGuardingMode - The guardrail mode to use for the request
+// AiGcpModelArmorPluginGuardingMode - The guardrail mode to use for the request.
 type AiGcpModelArmorPluginGuardingMode string
 
 const (
@@ -161,7 +161,46 @@ func (e *AiGcpModelArmorPluginGuardingMode) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// AiGcpModelArmorPluginTextSource - Select where to pick the 'text' for the GCP Model Armor Services request.
+// AiGcpModelArmorPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiGcpModelArmorPluginRejectionMode string
+
+const (
+	AiGcpModelArmorPluginRejectionModeNone    AiGcpModelArmorPluginRejectionMode = "none"
+	AiGcpModelArmorPluginRejectionModeStealth AiGcpModelArmorPluginRejectionMode = "stealth"
+	AiGcpModelArmorPluginRejectionModeVerbose AiGcpModelArmorPluginRejectionMode = "verbose"
+)
+
+func (e AiGcpModelArmorPluginRejectionMode) ToPointer() *AiGcpModelArmorPluginRejectionMode {
+	return &e
+}
+
+// AiGcpModelArmorPluginRejectionModeValues returns every known AiGcpModelArmorPluginRejectionMode value in schema order.
+func AiGcpModelArmorPluginRejectionModeValues() []AiGcpModelArmorPluginRejectionMode {
+	return []AiGcpModelArmorPluginRejectionMode{
+		AiGcpModelArmorPluginRejectionModeNone,
+		AiGcpModelArmorPluginRejectionModeStealth,
+		AiGcpModelArmorPluginRejectionModeVerbose,
+	}
+}
+func (e *AiGcpModelArmorPluginRejectionMode) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "none":
+		fallthrough
+	case "stealth":
+		fallthrough
+	case "verbose":
+		*e = AiGcpModelArmorPluginRejectionMode(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AiGcpModelArmorPluginRejectionMode: %v", v)
+	}
+}
+
+// AiGcpModelArmorPluginTextSource - Select where to pick the 'text' for the guardrail service request.
 type AiGcpModelArmorPluginTextSource string
 
 const (
@@ -201,6 +240,8 @@ func (e *AiGcpModelArmorPluginTextSource) UnmarshalJSON(data []byte) error {
 }
 
 type AiGcpModelArmorPluginConfig struct {
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool `json:"continue_on_detection,omitempty"`
 	// Enables multi-language detection mode. Must be used with 'source_language'.
 	EnableMultiLanguageDetection *bool `json:"enable_multi_language_detection,omitempty"`
 	// Custom metadata URL for GCP authentication. Useful for restricted network environments or custom GCP endpoints. If null, Kong will use the default Google metadata endpoint.
@@ -211,7 +252,7 @@ type AiGcpModelArmorPluginConfig struct {
 	GcpServiceAccountJSON *string `json:"gcp_service_account_json,omitempty"`
 	// Use service account auth for GCP-based providers and models.
 	GcpUseServiceAccount *bool `json:"gcp_use_service_account,omitempty"`
-	// The guardrail mode to use for the request
+	// The guardrail mode to use for the request.
 	GuardingMode *AiGcpModelArmorPluginGuardingMode `json:"guarding_mode,omitempty"`
 	// GCP Location ID for the GCP Model Armor subscription.
 	LocationID string `json:"location_id"`
@@ -219,9 +260,11 @@ type AiGcpModelArmorPluginConfig struct {
 	LogBlockedContent *bool `json:"log_blocked_content,omitempty"`
 	// GCP Project ID for the GCP Model Armor subscription.
 	ProjectID string `json:"project_id"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiGcpModelArmorPluginRejectionMode `json:"rejection_mode,omitempty"`
 	// The message to return when a failure occurs on the request phase.
 	RequestFailureMessage *string `json:"request_failure_message,omitempty"`
-	// The amount of bytes receiving from upstream to be buffered before sending to the model armor service. This only applies to the response content guard.
+	// The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
 	ResponseBufferSize *float64 `json:"response_buffer_size,omitempty"`
 	// The message to return when a failure occurs on the response phase.
 	ResponseFailureMessage *string `json:"response_failure_message,omitempty"`
@@ -233,9 +276,9 @@ type AiGcpModelArmorPluginConfig struct {
 	StopOnError *bool `json:"stop_on_error,omitempty"`
 	// GCP Model Armor Template ID to enforce.
 	TemplateID string `json:"template_id"`
-	// Select where to pick the 'text' for the GCP Model Armor Services request.
+	// Select where to pick the 'text' for the guardrail service request.
 	TextSource *AiGcpModelArmorPluginTextSource `json:"text_source,omitempty"`
-	// Connection timeout with the GCP Model Armor service
+	// Connection timeout with the guardrail service.
 	Timeout *float64 `json:"timeout,omitempty"`
 }
 
@@ -248,6 +291,13 @@ func (a *AiGcpModelArmorPluginConfig) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AiGcpModelArmorPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiGcpModelArmorPluginConfig) GetEnableMultiLanguageDetection() *bool {
@@ -311,6 +361,13 @@ func (a *AiGcpModelArmorPluginConfig) GetProjectID() string {
 		return ""
 	}
 	return a.ProjectID
+}
+
+func (a *AiGcpModelArmorPluginConfig) GetRejectionMode() *AiGcpModelArmorPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiGcpModelArmorPluginConfig) GetRequestFailureMessage() *string {

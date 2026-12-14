@@ -17,6 +17,7 @@ func (r *PluginAiGcpModelArmorResourceModel) RefreshFromSharedAiGcpModelArmorPlu
 	if resp != nil {
 		r.Condition = types.StringPointerValue(resp.Condition)
 		r.Config = &tfTypes.AiGcpModelArmorPluginConfig{}
+		r.Config.ContinueOnDetection = types.BoolPointerValue(resp.Config.ContinueOnDetection)
 		r.Config.EnableMultiLanguageDetection = types.BoolPointerValue(resp.Config.EnableMultiLanguageDetection)
 		r.Config.GcpMetadataURL = types.StringPointerValue(resp.Config.GcpMetadataURL)
 		r.Config.GcpOauthTokenURL = types.StringPointerValue(resp.Config.GcpOauthTokenURL)
@@ -30,6 +31,11 @@ func (r *PluginAiGcpModelArmorResourceModel) RefreshFromSharedAiGcpModelArmorPlu
 		r.Config.LocationID = types.StringValue(resp.Config.LocationID)
 		r.Config.LogBlockedContent = types.BoolPointerValue(resp.Config.LogBlockedContent)
 		r.Config.ProjectID = types.StringValue(resp.Config.ProjectID)
+		if resp.Config.RejectionMode != nil {
+			r.Config.RejectionMode = types.StringValue(string(*resp.Config.RejectionMode))
+		} else {
+			r.Config.RejectionMode = types.StringNull()
+		}
 		r.Config.RequestFailureMessage = types.StringPointerValue(resp.Config.RequestFailureMessage)
 		r.Config.ResponseBufferSize = types.Float64PointerValue(resp.Config.ResponseBufferSize)
 		r.Config.ResponseFailureMessage = types.StringPointerValue(resp.Config.ResponseFailureMessage)
@@ -302,6 +308,12 @@ func (r *PluginAiGcpModelArmorResourceModel) ToSharedAiGcpModelArmorPlugin(ctx c
 	} else {
 		updatedAt = nil
 	}
+	continueOnDetection := new(bool)
+	if !r.Config.ContinueOnDetection.IsUnknown() && !r.Config.ContinueOnDetection.IsNull() {
+		*continueOnDetection = r.Config.ContinueOnDetection.ValueBool()
+	} else {
+		continueOnDetection = nil
+	}
 	enableMultiLanguageDetection := new(bool)
 	if !r.Config.EnableMultiLanguageDetection.IsUnknown() && !r.Config.EnableMultiLanguageDetection.IsNull() {
 		*enableMultiLanguageDetection = r.Config.EnableMultiLanguageDetection.ValueBool()
@@ -350,6 +362,12 @@ func (r *PluginAiGcpModelArmorResourceModel) ToSharedAiGcpModelArmorPlugin(ctx c
 	var projectID string
 	projectID = r.Config.ProjectID.ValueString()
 
+	rejectionMode := new(shared.AiGcpModelArmorPluginRejectionMode)
+	if !r.Config.RejectionMode.IsUnknown() && !r.Config.RejectionMode.IsNull() {
+		*rejectionMode = shared.AiGcpModelArmorPluginRejectionMode(r.Config.RejectionMode.ValueString())
+	} else {
+		rejectionMode = nil
+	}
 	requestFailureMessage := new(string)
 	if !r.Config.RequestFailureMessage.IsUnknown() && !r.Config.RequestFailureMessage.IsNull() {
 		*requestFailureMessage = r.Config.RequestFailureMessage.ValueString()
@@ -402,6 +420,7 @@ func (r *PluginAiGcpModelArmorResourceModel) ToSharedAiGcpModelArmorPlugin(ctx c
 		timeout = nil
 	}
 	config := shared.AiGcpModelArmorPluginConfig{
+		ContinueOnDetection:          continueOnDetection,
 		EnableMultiLanguageDetection: enableMultiLanguageDetection,
 		GcpMetadataURL:               gcpMetadataURL,
 		GcpOauthTokenURL:             gcpOauthTokenURL,
@@ -411,6 +430,7 @@ func (r *PluginAiGcpModelArmorResourceModel) ToSharedAiGcpModelArmorPlugin(ctx c
 		LocationID:                   locationID,
 		LogBlockedContent:            logBlockedContent,
 		ProjectID:                    projectID,
+		RejectionMode:                rejectionMode,
 		RequestFailureMessage:        requestFailureMessage,
 		ResponseBufferSize:           responseBufferSize,
 		ResponseFailureMessage:       responseFailureMessage,

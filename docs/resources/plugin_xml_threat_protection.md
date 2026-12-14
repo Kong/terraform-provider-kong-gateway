@@ -27,22 +27,23 @@ resource "kong-gateway_plugin_xml_threat_protection" "my_pluginxmlthreatprotecti
     checked_content_types = [
       "..."
     ]
-    comment         = 4
-    document        = 5
-    entity          = 5
-    entityname      = 0
-    entityproperty  = 4
-    localname       = 3
-    max_attributes  = 5
-    max_children    = 3
-    max_depth       = 5
-    max_namespaces  = 4
-    namespace_aware = true
-    namespaceuri    = 9
-    pidata          = 8
-    pitarget        = 6
-    prefix          = 8
-    text            = 3
+    comment              = 4
+    document             = 5
+    entity               = 5
+    entityname           = 0
+    entityproperty       = 4
+    localname            = 3
+    max_attributes       = 5
+    max_children         = 3
+    max_depth            = 5
+    max_namespaces       = 4
+    namespace_aware      = true
+    namespaceuri         = 9
+    pidata               = 8
+    pitarget             = 6
+    prefix               = 8
+    scan_multipart_parts = false
+    text                 = 3
   }
   consumer = {
     id = "...my_id..."
@@ -106,7 +107,7 @@ resource "kong-gateway_plugin_xml_threat_protection" "my_pluginxmlthreatprotecti
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -135,6 +136,7 @@ Optional:
 - `pidata` (Number) Maximum size of processing instruction data.
 - `pitarget` (Number) Maximum size of processing instruction targets.
 - `prefix` (Number) Maximum size of the prefix. This applies to tags and attributes. This value is required if parsing is namespace-aware.
+- `scan_multipart_parts` (Boolean) Inspect the XML parts of multipart requests. When true, the plugin parses a multipart request body and validates each part whose content type matches `checked_content_types`, including the parts of nested multipart bodies and the parts that have no name. The plugin does not reject the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response.
 - `text` (Number) Maximum text inside tags (counted over all adjacent text/CDATA elements combined).
 
 

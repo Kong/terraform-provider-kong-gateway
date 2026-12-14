@@ -27,6 +27,7 @@ resource "kong-gateway_plugin_json_threat_protection" "my_pluginjsonthreatprotec
     max_object_entry_count            = 1346643259
     max_object_entry_name_length      = 60000046
     max_string_value_length           = 64603073
+    scan_multipart_parts              = false
   }
   created_at    = 4
   enabled       = false
@@ -86,7 +87,7 @@ resource "kong-gateway_plugin_json_threat_protection" "my_pluginjsonthreatprotec
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -104,6 +105,7 @@ Optional:
 - `max_object_entry_count` (Number) Max number of entries in an object. -1 means unlimited.
 - `max_object_entry_name_length` (Number) Max string length of object name. -1 means unlimited.
 - `max_string_value_length` (Number) Max string value length. -1 means unlimited.
+- `scan_multipart_parts` (Boolean) Inspect the JSON parts of multipart requests. When true, the plugin parses a multipart request body and validates each part that has a JSON content type, including the parts of nested multipart bodies and the parts that have no name. The plugin does not validate the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response in every enforcement mode.
 
 
 <a id="nestedatt--ordering"></a>

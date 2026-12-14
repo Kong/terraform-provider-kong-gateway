@@ -972,7 +972,7 @@ func (r *RateLimitingPluginConsumerGroup) GetID() *string {
 	return r.ID
 }
 
-type Expressions struct {
+type RateLimitingPluginExpressions struct {
 	CustomKey *string `json:"custom_key,omitempty"`
 	Day       *string `json:"day,omitempty"`
 	Hour      *string `json:"hour,omitempty"`
@@ -982,64 +982,64 @@ type Expressions struct {
 	Year      *string `json:"year,omitempty"`
 }
 
-func (e Expressions) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(e, "", false)
+func (r RateLimitingPluginExpressions) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
 }
 
-func (e *Expressions) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+func (r *RateLimitingPluginExpressions) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *Expressions) GetCustomKey() *string {
-	if e == nil {
+func (r *RateLimitingPluginExpressions) GetCustomKey() *string {
+	if r == nil {
 		return nil
 	}
-	return e.CustomKey
+	return r.CustomKey
 }
 
-func (e *Expressions) GetDay() *string {
-	if e == nil {
+func (r *RateLimitingPluginExpressions) GetDay() *string {
+	if r == nil {
 		return nil
 	}
-	return e.Day
+	return r.Day
 }
 
-func (e *Expressions) GetHour() *string {
-	if e == nil {
+func (r *RateLimitingPluginExpressions) GetHour() *string {
+	if r == nil {
 		return nil
 	}
-	return e.Hour
+	return r.Hour
 }
 
-func (e *Expressions) GetMinute() *string {
-	if e == nil {
+func (r *RateLimitingPluginExpressions) GetMinute() *string {
+	if r == nil {
 		return nil
 	}
-	return e.Minute
+	return r.Minute
 }
 
-func (e *Expressions) GetMonth() *string {
-	if e == nil {
+func (r *RateLimitingPluginExpressions) GetMonth() *string {
+	if r == nil {
 		return nil
 	}
-	return e.Month
+	return r.Month
 }
 
-func (e *Expressions) GetSecond() *string {
-	if e == nil {
+func (r *RateLimitingPluginExpressions) GetSecond() *string {
+	if r == nil {
 		return nil
 	}
-	return e.Second
+	return r.Second
 }
 
-func (e *Expressions) GetYear() *string {
-	if e == nil {
+func (r *RateLimitingPluginExpressions) GetYear() *string {
+	if r == nil {
 		return nil
 	}
-	return e.Year
+	return r.Year
 }
 
 type RateLimitingPluginProtocols string
@@ -1156,7 +1156,7 @@ type RateLimitingPlugin struct {
 	Consumer *RateLimitingPluginConsumer `json:"consumer,omitempty"`
 	// If set, the plugin will activate only for requests where the specified consumer group has been authenticated. (Note that some plugins can not be restricted to consumers groups this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer Groups
 	ConsumerGroup *RateLimitingPluginConsumerGroup `json:"consumer_group,omitempty"`
-	Expressions   *Expressions                     `json:"expressions,omitempty"`
+	Expressions   *RateLimitingPluginExpressions   `json:"expressions,omitempty"`
 	// A set of strings representing HTTP protocols.
 	Protocols []RateLimitingPluginProtocols `json:"protocols,omitempty"`
 	// If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.
@@ -1264,7 +1264,7 @@ func (r *RateLimitingPlugin) GetConsumerGroup() *RateLimitingPluginConsumerGroup
 	return r.ConsumerGroup
 }
 
-func (r *RateLimitingPlugin) GetExpressions() *Expressions {
+func (r *RateLimitingPlugin) GetExpressions() *RateLimitingPluginExpressions {
 	if r == nil {
 		return nil
 	}

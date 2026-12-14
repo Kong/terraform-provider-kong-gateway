@@ -11,7 +11,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -76,12 +78,17 @@ func (r *PluginPrometheusResource) Schema(ctx context.Context, req resource.Sche
 					"ai_metrics": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `A boolean value that determines if ai metrics should be collected. If enabled, the ` + "`" + `ai_llm_requests_total` + "`" + `, ` + "`" + `ai_llm_cost_total` + "`" + ` and ` + "`" + `ai_llm_tokens_total` + "`" + ` metrics will be exported.`,
+						Description: `A boolean value that determines if AI metrics should be collected. If enabled, the ` + "`" + `ai_llm_requests_total` + "`" + `, ` + "`" + `ai_llm_cost_total` + "`" + `, and ` + "`" + `ai_llm_tokens_total` + "`" + ` metrics will be exported. Additionally, if AI MCP plugins are used, MCP-related metrics like ` + "`" + `kong_ai_mcp_response_body_size_bytes` + "`" + `, ` + "`" + `kong_ai_mcp_latency_ms` + "`" + `, and ` + "`" + `kong_ai_mcp_error_total` + "`" + ` will also be exported.`,
 					},
 					"bandwidth_metrics": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
 						Description: `A boolean value that determines if bandwidth metrics should be collected. If enabled, ` + "`" + `bandwidth_bytes` + "`" + ` and ` + "`" + `stream_sessions_total` + "`" + ` metrics will be exported.`,
+					},
+					"config_risk_metrics": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `A boolean value that determines if configuration risk metrics, such as ` + "`" + `config_risk_active` + "`" + `, are exported on nodes where ` + "`" + `config_risk_detection` + "`" + ` is on. If any instance of this plugin enables it, the metrics count the findings of all workspaces. The Status API, which has no authentication, also serves them. A control plane and a node without proxy listeners read this option from the database, after their first configuration risk scan.`,
 					},
 					"latency_metrics": schema.BoolAttribute{
 						Computed:    true,
@@ -240,10 +247,13 @@ func (r *PluginPrometheusResource) Schema(ctx context.Context, req resource.Sche
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

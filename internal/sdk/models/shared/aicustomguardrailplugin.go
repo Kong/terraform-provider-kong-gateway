@@ -122,7 +122,7 @@ func (a *AiCustomGuardrailPluginPartials) GetPath() *string {
 	return a.Path
 }
 
-// AiCustomGuardrailPluginGuardingMode - The guardrail mode to use for the request
+// AiCustomGuardrailPluginGuardingMode - The guardrail mode to use for the request.
 type AiCustomGuardrailPluginGuardingMode string
 
 const (
@@ -200,6 +200,45 @@ func (m *Metrics) GetMasked() *string {
 		return nil
 	}
 	return m.Masked
+}
+
+// AiCustomGuardrailPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiCustomGuardrailPluginRejectionMode string
+
+const (
+	AiCustomGuardrailPluginRejectionModeNone    AiCustomGuardrailPluginRejectionMode = "none"
+	AiCustomGuardrailPluginRejectionModeStealth AiCustomGuardrailPluginRejectionMode = "stealth"
+	AiCustomGuardrailPluginRejectionModeVerbose AiCustomGuardrailPluginRejectionMode = "verbose"
+)
+
+func (e AiCustomGuardrailPluginRejectionMode) ToPointer() *AiCustomGuardrailPluginRejectionMode {
+	return &e
+}
+
+// AiCustomGuardrailPluginRejectionModeValues returns every known AiCustomGuardrailPluginRejectionMode value in schema order.
+func AiCustomGuardrailPluginRejectionModeValues() []AiCustomGuardrailPluginRejectionMode {
+	return []AiCustomGuardrailPluginRejectionMode{
+		AiCustomGuardrailPluginRejectionModeNone,
+		AiCustomGuardrailPluginRejectionModeStealth,
+		AiCustomGuardrailPluginRejectionModeVerbose,
+	}
+}
+func (e *AiCustomGuardrailPluginRejectionMode) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "none":
+		fallthrough
+	case "stealth":
+		fallthrough
+	case "verbose":
+		*e = AiCustomGuardrailPluginRejectionMode(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AiCustomGuardrailPluginRejectionMode: %v", v)
+	}
 }
 
 // Location - Specify whether the 'param_name' and 'param_value' options go in a query string, or the POST form/JSON body.
@@ -416,30 +455,36 @@ func (e *AiCustomGuardrailPluginTextSource) UnmarshalJSON(data []byte) error {
 }
 
 type AiCustomGuardrailPluginConfig struct {
-	// Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.
+	// Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.
 	AllowMasking *bool `json:"allow_masking,omitempty"`
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool `json:"continue_on_detection,omitempty"`
 	// A list of custom metrics to be recorded.
 	CustomMetrics map[string]string `json:"custom_metrics,omitempty"`
 	// Custom functions to be used in expression templates.
 	Functions map[string]string `json:"functions,omitempty"`
-	// The guardrail mode to use for the request
+	// The guardrail mode to use for the request.
 	GuardingMode *AiCustomGuardrailPluginGuardingMode `json:"guarding_mode,omitempty"`
-	Metrics      *Metrics                             `json:"metrics,omitempty"`
+	// Whether to log prompts and responses that are blocked by the guardrail.
+	LogBlockedContent *bool    `json:"log_blocked_content,omitempty"`
+	Metrics           *Metrics `json:"metrics,omitempty"`
 	// Parameters to be used in the guardrail service request. Keys are the parameter name and values can be either Lua expressions in the form `$(some_lua_expression)`or string. For expression, it will be evaluated as the value for the corresponding key. For string, it will be attempted to be parsed as string in JSON format, otherwise it will be used as is.
 	Params map[string]string `json:"params,omitempty"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiCustomGuardrailPluginRejectionMode `json:"rejection_mode,omitempty"`
 	// Configuration specific to guardrail request.
 	Request Request `json:"request"`
 	// Configuration specific to parse guardrail response.
 	Response Response `json:"response"`
 	// The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
 	ResponseBufferSize *float64 `json:"response_buffer_size,omitempty"`
-	// Whether to verify SSL certificate when Kong makes request to guardrail service.
+	// Whether to verify the SSL certificate of the guardrail service endpoint.
 	SslVerify *bool `json:"ssl_verify,omitempty"`
 	// Stop processing if an error occurs.
 	StopOnError *bool `json:"stop_on_error,omitempty"`
 	// Select where to pick the 'text' for the guardrail service request.
 	TextSource *AiCustomGuardrailPluginTextSource `json:"text_source,omitempty"`
-	// Connection timeout with the guardrail service
+	// Connection timeout with the guardrail service.
 	Timeout *float64 `json:"timeout,omitempty"`
 }
 
@@ -459,6 +504,13 @@ func (a *AiCustomGuardrailPluginConfig) GetAllowMasking() *bool {
 		return nil
 	}
 	return a.AllowMasking
+}
+
+func (a *AiCustomGuardrailPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiCustomGuardrailPluginConfig) GetCustomMetrics() map[string]string {
@@ -482,6 +534,13 @@ func (a *AiCustomGuardrailPluginConfig) GetGuardingMode() *AiCustomGuardrailPlug
 	return a.GuardingMode
 }
 
+func (a *AiCustomGuardrailPluginConfig) GetLogBlockedContent() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.LogBlockedContent
+}
+
 func (a *AiCustomGuardrailPluginConfig) GetMetrics() *Metrics {
 	if a == nil {
 		return nil
@@ -494,6 +553,13 @@ func (a *AiCustomGuardrailPluginConfig) GetParams() map[string]string {
 		return nil
 	}
 	return a.Params
+}
+
+func (a *AiCustomGuardrailPluginConfig) GetRejectionMode() *AiCustomGuardrailPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiCustomGuardrailPluginConfig) GetRequest() Request {

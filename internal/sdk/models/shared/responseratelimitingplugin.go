@@ -804,6 +804,8 @@ func (r *ResponseRatelimitingPluginRedis) GetUsername() *string {
 type ResponseRatelimitingPluginConfig struct {
 	// A boolean value that determines if the requests should be blocked as soon as one limit is being exceeded. This will block requests that are supposed to consume other limits too.
 	BlockOnFirstViolation *bool `json:"block_on_first_violation,omitempty"`
+	// Overrides the computed rate-limiting key with a literal value for this request, regardless of `limit_by`.
+	CustomKey *string `json:"custom_key,omitempty"`
 	// A boolean value that determines if the requests should be proxied even if Kong has troubles connecting a third-party datastore. If `true`, requests will be proxied anyway, effectively disabling the rate-limiting function until the datastore is working again. If `false`, then the clients will see `500` errors.
 	FaultTolerant *bool `json:"fault_tolerant,omitempty"`
 	// The name of the response header used to increment the counters.
@@ -836,6 +838,13 @@ func (r *ResponseRatelimitingPluginConfig) GetBlockOnFirstViolation() *bool {
 		return nil
 	}
 	return r.BlockOnFirstViolation
+}
+
+func (r *ResponseRatelimitingPluginConfig) GetCustomKey() *string {
+	if r == nil {
+		return nil
+	}
+	return r.CustomKey
 }
 
 func (r *ResponseRatelimitingPluginConfig) GetFaultTolerant() *bool {
@@ -908,6 +917,28 @@ func (r *ResponseRatelimitingPluginConsumer) GetID() *string {
 		return nil
 	}
 	return r.ID
+}
+
+type ResponseRatelimitingPluginExpressions struct {
+	CustomKey *string `json:"custom_key,omitempty"`
+}
+
+func (r ResponseRatelimitingPluginExpressions) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *ResponseRatelimitingPluginExpressions) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *ResponseRatelimitingPluginExpressions) GetCustomKey() *string {
+	if r == nil {
+		return nil
+	}
+	return r.CustomKey
 }
 
 type ResponseRatelimitingPluginProtocols string
@@ -1021,7 +1052,8 @@ type ResponseRatelimitingPlugin struct {
 	UpdatedAt *int64                            `json:"updated_at,omitempty"`
 	Config    *ResponseRatelimitingPluginConfig `json:"config,omitempty"`
 	// If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.
-	Consumer *ResponseRatelimitingPluginConsumer `json:"consumer,omitempty"`
+	Consumer    *ResponseRatelimitingPluginConsumer    `json:"consumer,omitempty"`
+	Expressions *ResponseRatelimitingPluginExpressions `json:"expressions,omitempty"`
 	// A set of strings representing HTTP protocols.
 	Protocols []ResponseRatelimitingPluginProtocols `json:"protocols,omitempty"`
 	// If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.
@@ -1120,6 +1152,13 @@ func (r *ResponseRatelimitingPlugin) GetConsumer() *ResponseRatelimitingPluginCo
 		return nil
 	}
 	return r.Consumer
+}
+
+func (r *ResponseRatelimitingPlugin) GetExpressions() *ResponseRatelimitingPluginExpressions {
+	if r == nil {
+		return nil
+	}
+	return r.Expressions
 }
 
 func (r *ResponseRatelimitingPlugin) GetProtocols() []ResponseRatelimitingPluginProtocols {

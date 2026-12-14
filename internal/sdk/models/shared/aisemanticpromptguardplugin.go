@@ -160,9 +160,9 @@ func (e *AiSemanticPromptGuardPluginParamLocation) UnmarshalJSON(data []byte) er
 type AiSemanticPromptGuardPluginAuth struct {
 	// If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
 	AllowOverride *bool `json:"allow_override,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
 	AwsAccessKeyID *string `json:"aws_access_key_id,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 	AwsSecretAccessKey *string `json:"aws_secret_access_key,omitempty"`
 	// If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 	AzureClientID *string `json:"azure_client_id,omitempty"`
@@ -809,6 +809,45 @@ func (e *AiSemanticPromptGuardPluginLlmFormat) UnmarshalJSON(data []byte) error 
 		return nil
 	default:
 		return fmt.Errorf("invalid value for AiSemanticPromptGuardPluginLlmFormat: %v", v)
+	}
+}
+
+// AiSemanticPromptGuardPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiSemanticPromptGuardPluginRejectionMode string
+
+const (
+	AiSemanticPromptGuardPluginRejectionModeNone    AiSemanticPromptGuardPluginRejectionMode = "none"
+	AiSemanticPromptGuardPluginRejectionModeStealth AiSemanticPromptGuardPluginRejectionMode = "stealth"
+	AiSemanticPromptGuardPluginRejectionModeVerbose AiSemanticPromptGuardPluginRejectionMode = "verbose"
+)
+
+func (e AiSemanticPromptGuardPluginRejectionMode) ToPointer() *AiSemanticPromptGuardPluginRejectionMode {
+	return &e
+}
+
+// AiSemanticPromptGuardPluginRejectionModeValues returns every known AiSemanticPromptGuardPluginRejectionMode value in schema order.
+func AiSemanticPromptGuardPluginRejectionModeValues() []AiSemanticPromptGuardPluginRejectionMode {
+	return []AiSemanticPromptGuardPluginRejectionMode{
+		AiSemanticPromptGuardPluginRejectionModeNone,
+		AiSemanticPromptGuardPluginRejectionModeStealth,
+		AiSemanticPromptGuardPluginRejectionModeVerbose,
+	}
+}
+func (e *AiSemanticPromptGuardPluginRejectionMode) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "none":
+		fallthrough
+	case "stealth":
+		fallthrough
+	case "verbose":
+		*e = AiSemanticPromptGuardPluginRejectionMode(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AiSemanticPromptGuardPluginRejectionMode: %v", v)
 	}
 }
 
@@ -1941,16 +1980,20 @@ func (a *AiSemanticPromptGuardPluginVectordb) GetThreshold() *float64 {
 }
 
 type AiSemanticPromptGuardPluginConfig struct {
-	Embeddings AiSemanticPromptGuardPluginEmbeddings `json:"embeddings"`
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool                                 `json:"continue_on_detection,omitempty"`
+	Embeddings          AiSemanticPromptGuardPluginEmbeddings `json:"embeddings"`
 	// Generative AI category of the request
 	GenaiCategory *AiSemanticPromptGuardPluginGenaiCategory `json:"genai_category,omitempty"`
 	// LLM input and output format and schema to use
 	LlmFormat *AiSemanticPromptGuardPluginLlmFormat `json:"llm_format,omitempty"`
 	// max allowed body size allowed to be introspected. 0 means unlimited, but the size of this body will still be limited by Nginx's client_max_body_size.
-	MaxRequestBodySize *int64                              `json:"max_request_body_size,omitempty"`
-	Rules              *Rules                              `json:"rules,omitempty"`
-	Search             *Search                             `json:"search,omitempty"`
-	Vectordb           AiSemanticPromptGuardPluginVectordb `json:"vectordb"`
+	MaxRequestBodySize *int64 `json:"max_request_body_size,omitempty"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiSemanticPromptGuardPluginRejectionMode `json:"rejection_mode,omitempty"`
+	Rules         *Rules                                    `json:"rules,omitempty"`
+	Search        *Search                                   `json:"search,omitempty"`
+	Vectordb      AiSemanticPromptGuardPluginVectordb       `json:"vectordb"`
 }
 
 func (a AiSemanticPromptGuardPluginConfig) MarshalJSON() ([]byte, error) {
@@ -1962,6 +2005,13 @@ func (a *AiSemanticPromptGuardPluginConfig) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AiSemanticPromptGuardPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiSemanticPromptGuardPluginConfig) GetEmbeddings() AiSemanticPromptGuardPluginEmbeddings {
@@ -1990,6 +2040,13 @@ func (a *AiSemanticPromptGuardPluginConfig) GetMaxRequestBodySize() *int64 {
 		return nil
 	}
 	return a.MaxRequestBodySize
+}
+
+func (a *AiSemanticPromptGuardPluginConfig) GetRejectionMode() *AiSemanticPromptGuardPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiSemanticPromptGuardPluginConfig) GetRules() *Rules {

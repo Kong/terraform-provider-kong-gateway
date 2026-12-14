@@ -13,7 +13,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -357,6 +359,11 @@ func (r *PluginKafkaUpstreamResource) Schema(ctx context.Context, req resource.S
 							int64validator.Between(1, 100),
 						},
 					},
+					"producer_idempotent": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Prevent duplicate messages when the plugin retries a request to Kafka. Requires ` + "`" + `producer_request_acks` + "`" + ` to be ` + "`" + `-1` + "`" + `.`,
+					},
 					"producer_request_acks": schema.Int64Attribute{
 						Computed:    true,
 						Optional:    true,
@@ -389,6 +396,24 @@ func (r *PluginKafkaUpstreamResource) Schema(ctx context.Context, req resource.S
 						Computed:    true,
 						Optional:    true,
 						Description: `Time to wait for a Produce response in milliseconds.`,
+					},
+					"producer_transaction_timeout": schema.Int64Attribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `The maximum time in milliseconds that a transaction can stay open. After this time, Kafka aborts it. Must be greater than ` + "`" + `producer_request_timeout` + "`" + `, and cannot be greater than the ` + "`" + `transaction.max.timeout.ms` + "`" + ` setting of the Kafka broker (900000 by default).`,
+						Validators: []validator.Int64{
+							int64validator.Between(1, 900000),
+						},
+					},
+					"producer_transactional": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Write the message to all topics of a request in one transaction, so that either all topics get the message or none does. Requests of one plugin instance in one worker run one after the other, and a request that waits longer than ` + "`" + `producer_request_timeout` + "`" + ` gets 503. Consumers must use ` + "`" + `isolation.level=read_committed` + "`" + ` to see only committed messages. Requires ` + "`" + `producer_idempotent` + "`" + `, ` + "`" + `topics_query_arg` + "`" + ` and ` + "`" + `producer_async` + "`" + ` set to ` + "`" + `false` + "`" + `.`,
+					},
+					"producer_transactional_id_prefix": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `The prefix of the transactional ID that the plugin uses for Kafka transactions.`,
 					},
 					"schema_registry": schema.SingleNestedAttribute{
 						Computed: true,
@@ -840,10 +865,13 @@ func (r *PluginKafkaUpstreamResource) Schema(ctx context.Context, req resource.S
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

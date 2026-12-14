@@ -22,6 +22,7 @@ resource "kong-gateway_plugin_jwe_decrypt" "my_pluginjwedecrypt" {
     ]
     lookup_header_name = "...my_lookup_header_name..."
     strict             = false
+    strict_key_check   = false
   }
   created_at    = 5
   enabled       = true
@@ -84,7 +85,7 @@ resource "kong-gateway_plugin_jwe_decrypt" "my_pluginjwedecrypt" {
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -98,6 +99,7 @@ Optional:
 - `forward_header_name` (String) The name of the header that is used to set the decrypted value.
 - `lookup_header_name` (String) The name of the header to look for the JWE token.
 - `strict` (Boolean) Defines how the plugin behaves in cases where no token was found in the request. When using `strict` mode, the request requires a token to be present and subsequently raise an error if none could be found.
+- `strict_key_check` (Boolean) Defines how the plugin behaves when the JWK algorithm doesn't match the JWE header algorithm, or when an RSA key used with `RSA-OAEP`, `RSA-OAEP-256`, `RSA-OAEP-384`, or `RSA-OAEP-512` is smaller than 2048 bits. When `false` (default), the plugin logs a warning and continues to decrypt the token. When `true`, the plugin rejects the request with an HTTP 403 response.
 
 
 <a id="nestedatt--ordering"></a>

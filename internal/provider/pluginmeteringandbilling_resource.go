@@ -13,7 +13,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -39,21 +41,22 @@ type PluginMeteringAndBillingResource struct {
 
 // PluginMeteringAndBillingResourceModel describes the resource data model.
 type PluginMeteringAndBillingResourceModel struct {
-	Condition    types.String                            `tfsdk:"condition"`
-	Config       *tfTypes.MeteringAndBillingPluginConfig `tfsdk:"config"`
-	Consumer     *tfTypes.Set                            `tfsdk:"consumer"`
-	CreatedAt    types.Int64                             `tfsdk:"created_at"`
-	Enabled      types.Bool                              `tfsdk:"enabled"`
-	ID           types.String                            `tfsdk:"id"`
-	InstanceName types.String                            `tfsdk:"instance_name"`
-	Ordering     *tfTypes.ACLPluginOrdering              `tfsdk:"ordering"`
-	Partials     []tfTypes.ACLPluginPartials             `tfsdk:"partials"`
-	Protocols    []types.String                          `tfsdk:"protocols"`
-	Route        *tfTypes.Set                            `tfsdk:"route"`
-	Service      *tfTypes.Set                            `tfsdk:"service"`
-	Tags         []types.String                          `tfsdk:"tags"`
-	UpdatedAt    types.Int64                             `tfsdk:"updated_at"`
-	Workspace    types.String                            `tfsdk:"workspace"`
+	Condition    types.String                                 `tfsdk:"condition"`
+	Config       *tfTypes.MeteringAndBillingPluginConfig      `tfsdk:"config"`
+	Consumer     *tfTypes.Set                                 `tfsdk:"consumer"`
+	CreatedAt    types.Int64                                  `tfsdk:"created_at"`
+	Enabled      types.Bool                                   `tfsdk:"enabled"`
+	Expressions  *tfTypes.MeteringAndBillingPluginExpressions `tfsdk:"expressions"`
+	ID           types.String                                 `tfsdk:"id"`
+	InstanceName types.String                                 `tfsdk:"instance_name"`
+	Ordering     *tfTypes.ACLPluginOrdering                   `tfsdk:"ordering"`
+	Partials     []tfTypes.ACLPluginPartials                  `tfsdk:"partials"`
+	Protocols    []types.String                               `tfsdk:"protocols"`
+	Route        *tfTypes.Set                                 `tfsdk:"route"`
+	Service      *tfTypes.Set                                 `tfsdk:"service"`
+	Tags         []types.String                               `tfsdk:"tags"`
+	UpdatedAt    types.Int64                                  `tfsdk:"updated_at"`
+	Workspace    types.String                                 `tfsdk:"workspace"`
 }
 
 func (r *PluginMeteringAndBillingResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -254,10 +257,23 @@ func (r *PluginMeteringAndBillingResource) Schema(ctx context.Context, req resou
 						},
 						Description: `The subject identifies who gets billed for each request. Choose where the plugin should look for the customer identifier.`,
 					},
+					"subject_advanced": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Overrides the billing subject computed from ` + "`" + `subject` + "`" + ` with a literal value for this request.`,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthBetween(1, 256),
+						},
+					},
 					"timeout": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
 						Description: `Maximum time in milliseconds to wait for a response from the ingest endpoint.`,
+					},
+					"use_cluster_proxy": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Send usage events through the data plane's ` + "`" + `proxy_server` + "`" + ` when ` + "`" + `cluster_use_proxy` + "`" + ` is enabled. Only an ` + "`" + `http://` + "`" + ` ` + "`" + `proxy_server` + "`" + ` is supported.`,
 					},
 				},
 			},
@@ -281,6 +297,19 @@ func (r *PluginMeteringAndBillingResource) Schema(ctx context.Context, req resou
 				Computed:    true,
 				Optional:    true,
 				Description: `Whether the plugin is applied.`,
+			},
+			"expressions": schema.SingleNestedAttribute{
+				Computed: true,
+				Optional: true,
+				Attributes: map[string]schema.Attribute{
+					"subject_advanced": schema.StringAttribute{
+						Computed: true,
+						Optional: true,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthAtMost(1024),
+						},
+					},
+				},
 			},
 			"id": schema.StringAttribute{
 				Computed:    true,
@@ -392,10 +421,13 @@ func (r *PluginMeteringAndBillingResource) Schema(ctx context.Context, req resou
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

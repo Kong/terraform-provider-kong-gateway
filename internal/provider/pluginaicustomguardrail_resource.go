@@ -11,7 +11,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -76,7 +78,12 @@ func (r *PluginAiCustomGuardrailResource) Schema(ctx context.Context, req resour
 					"allow_masking": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.`,
+						Description: `Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.`,
+					},
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `guarding_mode` + "`" + ` parameter.`,
 					},
 					"custom_metrics": schema.MapAttribute{
 						Computed:    true,
@@ -101,6 +108,11 @@ func (r *PluginAiCustomGuardrailResource) Schema(ctx context.Context, req resour
 								"OUTPUT",
 							),
 						},
+					},
+					"log_blocked_content": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Whether to log prompts and responses that are blocked by the guardrail.`,
 					},
 					"metrics": schema.SingleNestedAttribute{
 						Computed: true,
@@ -128,6 +140,18 @@ func (r *PluginAiCustomGuardrailResource) Schema(ctx context.Context, req resour
 						Optional:    true,
 						ElementType: types.StringType,
 						Description: `Parameters to be used in the guardrail service request. Keys are the parameter name and values can be either Lua expressions in the form ` + "`" + `$(some_lua_expression)` + "`" + `or string. For expression, it will be evaluated as the value for the corresponding key. For string, it will be attempted to be parsed as string in JSON format, otherwise it will be used as is.`,
+					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. must be one of ["none", "stealth", "verbose"]`,
+						Validators: []validator.String{
+							stringvalidator.OneOf(
+								"none",
+								"stealth",
+								"verbose",
+							),
+						},
 					},
 					"request": schema.SingleNestedAttribute{
 						Required: true,
@@ -208,7 +232,7 @@ func (r *PluginAiCustomGuardrailResource) Schema(ctx context.Context, req resour
 					"ssl_verify": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Whether to verify SSL certificate when Kong makes request to guardrail service.`,
+						Description: `Whether to verify the SSL certificate of the guardrail service endpoint.`,
 					},
 					"stop_on_error": schema.BoolAttribute{
 						Computed:    true,
@@ -230,7 +254,7 @@ func (r *PluginAiCustomGuardrailResource) Schema(ctx context.Context, req resour
 					"timeout": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Connection timeout with the guardrail service`,
+						Description: `Connection timeout with the guardrail service.`,
 					},
 				},
 			},
@@ -376,10 +400,13 @@ func (r *PluginAiCustomGuardrailResource) Schema(ctx context.Context, req resour
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

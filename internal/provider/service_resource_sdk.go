@@ -33,6 +33,11 @@ func (r *ServiceResourceModel) RefreshFromSharedServiceOutput(ctx context.Contex
 		r.CreatedAt = types.Int64PointerValue(resp.CreatedAt)
 		r.Enabled = types.BoolPointerValue(resp.Enabled)
 		r.Host = types.StringValue(resp.Host)
+		if resp.HTTPVersion != nil {
+			r.HTTPVersion = types.StringValue(string(*resp.HTTPVersion))
+		} else {
+			r.HTTPVersion = types.StringNull()
+		}
 		r.ID = types.StringPointerValue(resp.ID)
 		r.Name = types.StringPointerValue(resp.Name)
 		r.Path = types.StringPointerValue(resp.Path)
@@ -197,6 +202,12 @@ func (r *ServiceResourceModel) ToSharedService(ctx context.Context) (*shared.Ser
 	var host string
 	host = r.Host.ValueString()
 
+	httpVersion := new(shared.HTTPVersion)
+	if !r.HTTPVersion.IsUnknown() && !r.HTTPVersion.IsNull() {
+		*httpVersion = shared.HTTPVersion(r.HTTPVersion.ValueString())
+	} else {
+		httpVersion = nil
+	}
 	id1 := new(string)
 	if !r.ID.IsUnknown() && !r.ID.IsNull() {
 		*id1 = r.ID.ValueString()
@@ -298,6 +309,7 @@ func (r *ServiceResourceModel) ToSharedService(ctx context.Context) (*shared.Ser
 		CreatedAt:         createdAt,
 		Enabled:           enabled,
 		Host:              host,
+		HTTPVersion:       httpVersion,
 		ID:                id1,
 		Name:              name,
 		Path:              path,

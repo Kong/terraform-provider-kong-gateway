@@ -48,7 +48,7 @@ resource "kong-gateway_certificate" "my_certificate" {
 - `snis` (List of String)
 - `tags` (List of String) An optional set of strings associated with the Certificate for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 ## Import
 

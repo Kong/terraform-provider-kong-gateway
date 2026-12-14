@@ -11,5 +11,6 @@ type BasicAuthPluginConfig struct {
 	BruteForceProtection *BruteForceProtection `tfsdk:"brute_force_protection"`
 	HideCredentials      types.Bool            `tfsdk:"hide_credentials"`
 	Principals           *Principals           `tfsdk:"principals"`
+	PrincipalsCache      *PrincipalsCache      `tfsdk:"principals_cache"`
 	Realm                types.String          `tfsdk:"realm"`
 }

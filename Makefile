@@ -1,5 +1,9 @@
 .PHONY: *
 
+# Go version to pin in go.mod after each Speakeasy regeneration.
+# Override with: make speakeasy GO_VERSION=<version>
+GO_VERSION ?= 1.27.5
+
 all: speakeasy
 
 format:
@@ -11,6 +15,7 @@ format:
 
 speakeasy: check-speakeasy
 	speakeasy run --skip-versioning --output console --minimal
+	@go mod edit -go=$(GO_VERSION)
 	@go generate .
 	@git clean -fd docs/data-sources examples > /dev/null
 	@git checkout -- README.md examples/README.md

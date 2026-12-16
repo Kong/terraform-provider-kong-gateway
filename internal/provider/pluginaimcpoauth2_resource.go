@@ -7,11 +7,14 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -82,6 +85,9 @@ func (r *PluginAiMcpOauth2Resource) Schema(ctx context.Context, req resource.Sch
 					"authorization_servers": schema.ListAttribute{
 						Required:    true,
 						ElementType: types.StringType,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
+						},
 					},
 					"cache_introspection": schema.BoolAttribute{
 						Computed:    true,
@@ -115,6 +121,9 @@ func (r *PluginAiMcpOauth2Resource) Schema(ctx context.Context, req resource.Sch
 							},
 						},
 						Description: `Map top-level token claims to upstream headers. Mutually exclusive with upstream_headers.`,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
+						},
 					},
 					"client_alg": schema.StringAttribute{
 						Computed:    true,
@@ -174,18 +183,27 @@ func (r *PluginAiMcpOauth2Resource) Schema(ctx context.Context, req resource.Sch
 						Optional:    true,
 						ElementType: types.StringType,
 						Description: `Consumer fields used for mapping: - ` + "`" + `id` + "`" + `: try to find the matching Consumer by ` + "`" + `id` + "`" + ` - ` + "`" + `username` + "`" + `: try to find the matching Consumer by ` + "`" + `username` + "`" + ` - ` + "`" + `custom_id` + "`" + `: try to find the matching Consumer by ` + "`" + `custom_id` + "`" + `.`,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
+						},
 					},
 					"consumer_claim": schema.ListAttribute{
 						Computed:    true,
 						Optional:    true,
 						ElementType: types.StringType,
 						Description: `The claim used for consumer mapping. If multiple values are set, it means the claim is inside a nested object of the token payload.`,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
+						},
 					},
 					"consumer_groups_claim": schema.ListAttribute{
 						Computed:    true,
 						Optional:    true,
 						ElementType: types.StringType,
 						Description: `The claim used for consumer groups mapping. If multiple values are set, it means the claim is inside a nested object of the token payload.`,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
+						},
 					},
 					"consumer_groups_optional": schema.BoolAttribute{
 						Computed:    true,
@@ -324,6 +342,9 @@ func (r *PluginAiMcpOauth2Resource) Schema(ctx context.Context, req resource.Sch
 						Computed:    true,
 						Optional:    true,
 						ElementType: types.StringType,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
+						},
 					},
 					"ssl_verify": schema.BoolAttribute{
 						Computed:    true,
@@ -434,6 +455,9 @@ func (r *PluginAiMcpOauth2Resource) Schema(ctx context.Context, req resource.Sch
 										Optional:    true,
 										ElementType: types.StringType,
 										Description: `Audiences used in the token exchange request.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
 									},
 									"requested_token_type": schema.StringAttribute{
 										Computed:    true,
@@ -450,6 +474,9 @@ func (r *PluginAiMcpOauth2Resource) Schema(ctx context.Context, req resource.Sch
 										Optional:    true,
 										ElementType: types.StringType,
 										Description: `Scopes used in the token exchange request.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
 									},
 									"subject_token_type": schema.StringAttribute{
 										Computed:    true,
@@ -492,6 +519,7 @@ func (r *PluginAiMcpOauth2Resource) Schema(ctx context.Context, req resource.Sch
 									Description: `The path of the header value. Not Null`,
 									Validators: []validator.List{
 										speakeasy_listvalidators.NotNull(),
+										listvalidator.SizeAtLeast(1),
 									},
 								},
 							},
@@ -621,10 +649,13 @@ func (r *PluginAiMcpOauth2Resource) Schema(ctx context.Context, req resource.Sch
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

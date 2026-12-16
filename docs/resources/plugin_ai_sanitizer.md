@@ -20,7 +20,8 @@ resource "kong-gateway_plugin_ai_sanitizer" "my_pluginaisanitizer" {
     anonymize = [
       "ssn"
     ]
-    block_if_detected = false
+    block_if_detected     = false
+    continue_on_detection = false
     custom_patterns = [
       {
         name  = "...my_name..."
@@ -33,6 +34,7 @@ resource "kong-gateway_plugin_ai_sanitizer" "my_pluginaisanitizer" {
     port                         = 5.24
     recover_redacted             = true
     redact_type                  = "placeholder"
+    rejection_mode               = "none"
     sanitization_mode            = "INPUT"
     scheme                       = "...my_scheme..."
     skip_logging_sanitized_items = true
@@ -105,7 +107,7 @@ resource "kong-gateway_plugin_ai_sanitizer" "my_pluginaisanitizer" {
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -115,17 +117,19 @@ Optional:
 - `allow_all_conversation_history` (Boolean) If false, will ignore all previous chat messages from the conversation history.
 - `anonymize` (List of String) List of types to be anonymized
 - `block_if_detected` (Boolean) Whether to block requests containing PII data
+- `continue_on_detection` (Boolean) If true, the guardrail will not block the request or response. Sanitization data and details will still be visible via kong logs. You can expect this field to work coherently with `sanitization_mode` parameter.
 - `custom_patterns` (Attributes List) List of custom patterns to be used for anonymization (see [below for nested schema](#nestedatt--config--custom_patterns))
 - `host` (String) The host of the sanitizer
 - `keepalive_timeout` (Number) The keepalive timeout for the established http connnection
 - `port` (Number) The port of the sanitizer
 - `recover_redacted` (Boolean) Whether to recover redacted data. This doesn't apply to the redacted output.
 - `redact_type` (String) What value to be used to redacted to. must be one of ["placeholder", "synthetic"]
+- `rejection_mode` (String) Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. must be one of ["none", "stealth", "verbose"]
 - `sanitization_mode` (String) The sanitization mode to use for the request. must be one of ["BOTH", "INPUT", "OUTPUT"]
 - `scheme` (String) The protocol can be http and https
 - `skip_logging_sanitized_items` (Boolean) Whether to log sanitized items in the Kong log plugins. Turn it on if you want to hide sensitive data from logs.
 - `stop_on_error` (Boolean) Stop processing if an error occurs.
-- `timeout` (Number) Connection timeout with the sanitizer
+- `timeout` (Number) Connection timeout with the sanitizer service.
 
 <a id="nestedatt--config--custom_patterns"></a>
 ### Nested Schema for `config.custom_patterns`

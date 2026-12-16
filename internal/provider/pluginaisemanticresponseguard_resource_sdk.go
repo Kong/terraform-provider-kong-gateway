@@ -17,6 +17,7 @@ func (r *PluginAiSemanticResponseGuardResourceModel) RefreshFromSharedAiSemantic
 	if resp != nil {
 		r.Condition = types.StringPointerValue(resp.Condition)
 		r.Config = &tfTypes.AiSemanticResponseGuardPluginConfig{}
+		r.Config.ContinueOnDetection = types.BoolPointerValue(resp.Config.ContinueOnDetection)
 		r.Config.Embeddings = &tfTypes.PartialEmbeddingsConfig{}
 		if resp.Config.Embeddings.Auth == nil {
 			r.Config.Embeddings.Auth = nil
@@ -98,6 +99,11 @@ func (r *PluginAiSemanticResponseGuardResourceModel) RefreshFromSharedAiSemantic
 			r.Config.LlmFormat = types.StringValue(string(*resp.Config.LlmFormat))
 		} else {
 			r.Config.LlmFormat = types.StringNull()
+		}
+		if resp.Config.RejectionMode != nil {
+			r.Config.RejectionMode = types.StringValue(string(*resp.Config.RejectionMode))
+		} else {
+			r.Config.RejectionMode = types.StringNull()
 		}
 		if resp.Config.Rules == nil {
 			r.Config.Rules = nil
@@ -518,6 +524,12 @@ func (r *PluginAiSemanticResponseGuardResourceModel) ToSharedAiSemanticResponseG
 	} else {
 		updatedAt = nil
 	}
+	continueOnDetection := new(bool)
+	if !r.Config.ContinueOnDetection.IsUnknown() && !r.Config.ContinueOnDetection.IsNull() {
+		*continueOnDetection = r.Config.ContinueOnDetection.ValueBool()
+	} else {
+		continueOnDetection = nil
+	}
 	var auth *shared.AiSemanticResponseGuardPluginAuth
 	if r.Config.Embeddings.Auth != nil {
 		allowOverride := new(bool)
@@ -814,6 +826,12 @@ func (r *PluginAiSemanticResponseGuardResourceModel) ToSharedAiSemanticResponseG
 		*llmFormat = shared.AiSemanticResponseGuardPluginLlmFormat(r.Config.LlmFormat.ValueString())
 	} else {
 		llmFormat = nil
+	}
+	rejectionMode := new(shared.AiSemanticResponseGuardPluginRejectionMode)
+	if !r.Config.RejectionMode.IsUnknown() && !r.Config.RejectionMode.IsNull() {
+		*rejectionMode = shared.AiSemanticResponseGuardPluginRejectionMode(r.Config.RejectionMode.ValueString())
+	} else {
+		rejectionMode = nil
 	}
 	var rules *shared.AiSemanticResponseGuardPluginRules
 	if r.Config.Rules != nil {
@@ -1337,12 +1355,14 @@ func (r *PluginAiSemanticResponseGuardResourceModel) ToSharedAiSemanticResponseG
 		Threshold:      threshold1,
 	}
 	config := shared.AiSemanticResponseGuardPluginConfig{
-		Embeddings:    embeddings,
-		GenaiCategory: genaiCategory,
-		LlmFormat:     llmFormat,
-		Rules:         rules,
-		Search:        search,
-		Vectordb:      vectordb,
+		ContinueOnDetection: continueOnDetection,
+		Embeddings:          embeddings,
+		GenaiCategory:       genaiCategory,
+		LlmFormat:           llmFormat,
+		RejectionMode:       rejectionMode,
+		Rules:               rules,
+		Search:              search,
+		Vectordb:            vectordb,
 	}
 	var consumer *shared.AiSemanticResponseGuardPluginConsumer
 	if r.Consumer != nil {

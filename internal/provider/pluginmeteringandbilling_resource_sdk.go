@@ -68,7 +68,9 @@ func (r *PluginMeteringAndBillingResourceModel) RefreshFromSharedMeteringAndBill
 				r.Config.Subject.LookUpValueIn = types.StringNull()
 			}
 		}
+		r.Config.SubjectAdvanced = types.StringPointerValue(resp.Config.SubjectAdvanced)
 		r.Config.Timeout = types.Float64PointerValue(resp.Config.Timeout)
+		r.Config.UseClusterProxy = types.BoolPointerValue(resp.Config.UseClusterProxy)
 		if resp.Consumer == nil {
 			r.Consumer = nil
 		} else {
@@ -77,6 +79,12 @@ func (r *PluginMeteringAndBillingResourceModel) RefreshFromSharedMeteringAndBill
 		}
 		r.CreatedAt = types.Int64PointerValue(resp.CreatedAt)
 		r.Enabled = types.BoolPointerValue(resp.Enabled)
+		if resp.Expressions == nil {
+			r.Expressions = nil
+		} else {
+			r.Expressions = &tfTypes.MeteringAndBillingPluginExpressions{}
+			r.Expressions.SubjectAdvanced = types.StringPointerValue(resp.Expressions.SubjectAdvanced)
+		}
 		r.ID = types.StringPointerValue(resp.ID)
 		r.InstanceName = types.StringPointerValue(resp.InstanceName)
 		if resp.Ordering == nil {
@@ -465,11 +473,23 @@ func (r *PluginMeteringAndBillingResourceModel) ToSharedMeteringAndBillingPlugin
 			LookUpValueIn: lookUpValueIn1,
 		}
 	}
+	subjectAdvanced := new(string)
+	if !r.Config.SubjectAdvanced.IsUnknown() && !r.Config.SubjectAdvanced.IsNull() {
+		*subjectAdvanced = r.Config.SubjectAdvanced.ValueString()
+	} else {
+		subjectAdvanced = nil
+	}
 	timeout := new(float64)
 	if !r.Config.Timeout.IsUnknown() && !r.Config.Timeout.IsNull() {
 		*timeout = r.Config.Timeout.ValueFloat64()
 	} else {
 		timeout = nil
+	}
+	useClusterProxy := new(bool)
+	if !r.Config.UseClusterProxy.IsUnknown() && !r.Config.UseClusterProxy.IsNull() {
+		*useClusterProxy = r.Config.UseClusterProxy.ValueBool()
+	} else {
+		useClusterProxy = nil
 	}
 	config := shared.MeteringAndBillingPluginConfig{
 		AllowStatusCodes:  allowStatusCodes,
@@ -482,7 +502,9 @@ func (r *PluginMeteringAndBillingResourceModel) ToSharedMeteringAndBillingPlugin
 		Queue:             queue,
 		SslVerify:         sslVerify,
 		Subject:           subject,
+		SubjectAdvanced:   subjectAdvanced,
 		Timeout:           timeout,
+		UseClusterProxy:   useClusterProxy,
 	}
 	var consumer *shared.MeteringAndBillingPluginConsumer
 	if r.Consumer != nil {
@@ -494,6 +516,18 @@ func (r *PluginMeteringAndBillingResourceModel) ToSharedMeteringAndBillingPlugin
 		}
 		consumer = &shared.MeteringAndBillingPluginConsumer{
 			ID: id2,
+		}
+	}
+	var expressions *shared.MeteringAndBillingPluginExpressions
+	if r.Expressions != nil {
+		subjectAdvanced1 := new(string)
+		if !r.Expressions.SubjectAdvanced.IsUnknown() && !r.Expressions.SubjectAdvanced.IsNull() {
+			*subjectAdvanced1 = r.Expressions.SubjectAdvanced.ValueString()
+		} else {
+			subjectAdvanced1 = nil
+		}
+		expressions = &shared.MeteringAndBillingPluginExpressions{
+			SubjectAdvanced: subjectAdvanced1,
 		}
 	}
 	protocols := make([]shared.MeteringAndBillingPluginProtocols, 0, len(r.Protocols))
@@ -536,6 +570,7 @@ func (r *PluginMeteringAndBillingResourceModel) ToSharedMeteringAndBillingPlugin
 		UpdatedAt:    updatedAt,
 		Config:       config,
 		Consumer:     consumer,
+		Expressions:  expressions,
 		Protocols:    protocols,
 		Route:        route,
 		Service:      service,

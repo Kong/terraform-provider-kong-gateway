@@ -6,7 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type StaticTags struct {
-	Name  types.String `tfsdk:"name"`
-	Value types.String `tfsdk:"value"`
+type OpenidConnectPluginPrincipalsCache struct {
+	Pepper   types.String `tfsdk:"pepper"`
+	Strategy types.String `tfsdk:"strategy"`
 }

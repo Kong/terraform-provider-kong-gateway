@@ -32,10 +32,12 @@ resource "kong-gateway_plugin_ai_azure_content_safety" "my_pluginaiazurecontents
     ]
     content_safety_key    = "...my_content_safety_key..."
     content_safety_url    = "...my_content_safety_url..."
+    continue_on_detection = false
     guarding_mode         = "INPUT"
     halt_on_blocklist_hit = false
     log_blocked_content   = true
     output_type           = "EightSeverityLevels"
+    rejection_mode        = "stealth"
     response_buffer_size  = 8
     reveal_failure_reason = true
     ssl_verify            = true
@@ -103,7 +105,7 @@ resource "kong-gateway_plugin_ai_azure_content_safety" "my_pluginaiazurecontents
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -122,14 +124,16 @@ Optional:
 - `blocklist_names` (List of String) Use these configured blocklists (in Azure Content Services) when inspecting content.
 - `categories` (Attributes List) Array of categories, and their thresholds, to measure on. (see [below for nested schema](#nestedatt--config--categories))
 - `content_safety_key` (String) If `azure_use_managed_identity` is true, set the API key to call Content Safety.
-- `guarding_mode` (String) The guard mode to use for the request. must be one of ["BOTH", "INPUT", "OUTPUT"]
+- `continue_on_detection` (Boolean) If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+- `guarding_mode` (String) The guardrail mode to use for the request. must be one of ["BOTH", "INPUT", "OUTPUT"]
 - `halt_on_blocklist_hit` (Boolean) Tells Azure to reject the request if any blocklist filter is hit.
 - `log_blocked_content` (Boolean) Whether to log prompts and responses that are blocked by the guardrail.
 - `output_type` (String) See https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/content-filter#content-filtering-categories. must be one of ["EightSeverityLevels", "FourSeverityLevels"]
-- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard.
+- `rejection_mode` (String) Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. must be one of ["none", "stealth", "verbose"]
+- `response_buffer_size` (Number) The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
 - `reveal_failure_reason` (Boolean) Set true to tell the caller why their request was rejected, if so.
-- `ssl_verify` (Boolean) Whether to verify the certificate presented by the Azure Content Safety service when using HTTPS.
-- `stop_on_error` (Boolean) Stop processing if an error occurs
+- `ssl_verify` (Boolean) Whether to verify the SSL certificate of the guardrail service endpoint.
+- `stop_on_error` (Boolean) Stop processing if an error occurs.
 - `text_source` (String) Select where to pick the 'text' for the Azure Content Services request. must be one of ["concatenate_all_content", "concatenate_user_content", "last_message"]
 
 <a id="nestedatt--config--categories"></a>

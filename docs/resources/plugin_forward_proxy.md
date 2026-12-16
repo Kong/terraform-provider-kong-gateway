@@ -16,18 +16,21 @@ PluginForwardProxy Resource
 resource "kong-gateway_plugin_forward_proxy" "my_pluginforwardproxy" {
   condition = "...my_condition..."
   config = {
-    auth_password = "...my_auth_password..."
-    auth_username = "...my_auth_username..."
+    allow_response_buffering = false
+    auth_password            = "...my_auth_password..."
+    auth_username            = "...my_auth_username..."
     ca_certificates = [
       "..."
     ]
-    http_proxy_host  = "...my_http_proxy_host..."
-    http_proxy_port  = 59229
-    https_proxy_host = "...my_https_proxy_host..."
-    https_proxy_port = 32773
-    https_verify     = false
-    proxy_scheme     = "http"
-    x_headers        = "delete"
+    http_proxy_host        = "...my_http_proxy_host..."
+    http_proxy_port        = 59229
+    https_proxy_host       = "...my_https_proxy_host..."
+    https_proxy_port       = 32773
+    https_verify           = false
+    keepalive_idle_timeout = 1859168138
+    keepalive_pool_size    = 1071138470
+    proxy_scheme           = "http"
+    x_headers              = "delete"
   }
   consumer = {
     id = "...my_id..."
@@ -91,13 +94,14 @@ resource "kong-gateway_plugin_forward_proxy" "my_pluginforwardproxy" {
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
 
 Optional:
 
+- `allow_response_buffering` (Boolean) Whether to buffer the proxied response so that response-phase plugins and the PDK can read it. When unset or false, the plugin streams the response and the response phase does not run. When true and a plugin on the route needs the response body, Kong buffers the whole response in memory and runs the response phase over it. Event-stream responses are always streamed, because they never end. Do not turn this option on for an upstream that streams its responses.
 - `auth_password` (String) The password to authenticate with, if the forward proxy is protected
 by basic authentication.
 - `auth_username` (String) The username to authenticate with, if the forward proxy is protected
@@ -108,6 +112,8 @@ by basic authentication.
 - `https_proxy_host` (String) A string representing a host name, such as example.com.
 - `https_proxy_port` (Number) An integer representing a port number between 0 and 65535, inclusive.
 - `https_verify` (Boolean) Whether the server certificate will be verified. When ca_certificates is configured, those certificates are used for verification. Otherwise, verification uses the CA certificates specified in lua_ssl_trusted_certificate.
+- `keepalive_idle_timeout` (Number) The maximum time, in milliseconds, that an upstream connection stays in the connection pool. Set `0` to close the connection after each response, which stops connection reuse. Use a low value, or `0`, when a component on the path to the upstream server drops idle connections without a TCP close. When unset, the `lua_socket_keepalive_timeout` NGINX directive decides the value.
+- `keepalive_pool_size` (Number) The maximum number of upstream connections that the connection pool keeps. When unset, the `lua_socket_pool_size` NGINX directive decides the value.
 - `proxy_scheme` (String) The proxy scheme to use when connecting. Only `http` is supported. must be "http"
 - `x_headers` (String) Determines how to handle headers when forwarding the request. must be one of ["append", "delete", "transparent"]
 

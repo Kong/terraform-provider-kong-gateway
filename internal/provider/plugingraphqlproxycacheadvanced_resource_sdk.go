@@ -21,7 +21,12 @@ func (r *PluginGraphqlProxyCacheAdvancedResourceModel) RefreshFromSharedGraphqlP
 		} else {
 			r.Config = &tfTypes.GraphqlProxyCacheAdvancedPluginConfig{}
 			r.Config.BypassOnErr = types.BoolPointerValue(resp.Config.BypassOnErr)
+			r.Config.CacheControl = types.BoolPointerValue(resp.Config.CacheControl)
 			r.Config.CacheTTL = types.Int64PointerValue(resp.Config.CacheTTL)
+			r.Config.ContentType = make([]types.String, 0, len(resp.Config.ContentType))
+			for _, v := range resp.Config.ContentType {
+				r.Config.ContentType = append(r.Config.ContentType, types.StringValue(v))
+			}
 			if resp.Config.Memory == nil {
 				r.Config.Memory = nil
 			} else {
@@ -141,6 +146,10 @@ func (r *PluginGraphqlProxyCacheAdvancedResourceModel) RefreshFromSharedGraphqlP
 				r.Config.Redis.Ssl = types.BoolPointerValue(resp.Config.Redis.Ssl)
 				r.Config.Redis.SslVerify = types.BoolPointerValue(resp.Config.Redis.SslVerify)
 				r.Config.Redis.Username = types.StringPointerValue(resp.Config.Redis.Username)
+			}
+			r.Config.ResponseCode = make([]types.Int64, 0, len(resp.Config.ResponseCode))
+			for _, v := range resp.Config.ResponseCode {
+				r.Config.ResponseCode = append(r.Config.ResponseCode, types.Int64Value(v))
 			}
 			if resp.Config.Strategy != nil {
 				r.Config.Strategy = types.StringValue(string(*resp.Config.Strategy))
@@ -413,11 +422,21 @@ func (r *PluginGraphqlProxyCacheAdvancedResourceModel) ToSharedGraphqlProxyCache
 		} else {
 			bypassOnErr = nil
 		}
+		cacheControl := new(bool)
+		if !r.Config.CacheControl.IsUnknown() && !r.Config.CacheControl.IsNull() {
+			*cacheControl = r.Config.CacheControl.ValueBool()
+		} else {
+			cacheControl = nil
+		}
 		cacheTTL := new(int64)
 		if !r.Config.CacheTTL.IsUnknown() && !r.Config.CacheTTL.IsNull() {
 			*cacheTTL = r.Config.CacheTTL.ValueInt64()
 		} else {
 			cacheTTL = nil
+		}
+		contentType := make([]string, 0, len(r.Config.ContentType))
+		for contentTypeIndex := range r.Config.ContentType {
+			contentType = append(contentType, r.Config.ContentType[contentTypeIndex].ValueString())
 		}
 		var memory *shared.Memory
 		if r.Config.Memory != nil {
@@ -810,6 +829,10 @@ func (r *PluginGraphqlProxyCacheAdvancedResourceModel) ToSharedGraphqlProxyCache
 				Username:               username1,
 			}
 		}
+		responseCode := make([]int64, 0, len(r.Config.ResponseCode))
+		for responseCodeIndex := range r.Config.ResponseCode {
+			responseCode = append(responseCode, r.Config.ResponseCode[responseCodeIndex].ValueInt64())
+		}
 		strategy := new(shared.GraphqlProxyCacheAdvancedPluginStrategy)
 		if !r.Config.Strategy.IsUnknown() && !r.Config.Strategy.IsNull() {
 			*strategy = shared.GraphqlProxyCacheAdvancedPluginStrategy(r.Config.Strategy.ValueString())
@@ -821,12 +844,15 @@ func (r *PluginGraphqlProxyCacheAdvancedResourceModel) ToSharedGraphqlProxyCache
 			varyHeaders = append(varyHeaders, r.Config.VaryHeaders[varyHeadersIndex].ValueString())
 		}
 		config = &shared.GraphqlProxyCacheAdvancedPluginConfig{
-			BypassOnErr: bypassOnErr,
-			CacheTTL:    cacheTTL,
-			Memory:      memory,
-			Redis:       redis,
-			Strategy:    strategy,
-			VaryHeaders: varyHeaders,
+			BypassOnErr:  bypassOnErr,
+			CacheControl: cacheControl,
+			CacheTTL:     cacheTTL,
+			ContentType:  contentType,
+			Memory:       memory,
+			Redis:        redis,
+			ResponseCode: responseCode,
+			Strategy:     strategy,
+			VaryHeaders:  varyHeaders,
 		}
 	}
 	var consumer *shared.GraphqlProxyCacheAdvancedPluginConsumer

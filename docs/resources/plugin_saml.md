@@ -98,6 +98,7 @@ resource "kong-gateway_plugin_saml" "my_pluginsaml" {
     request_signature_algorithm       = "SHA384"
     request_signing_certificate       = "...my_request_signing_certificate..."
     request_signing_key               = "...my_request_signing_key..."
+    require_audience_restriction      = false
     response_digest_algorithm         = "SHA256"
     response_encryption_key           = "...my_response_encryption_key..."
     response_signature_algorithm      = "SHA512"
@@ -194,7 +195,7 @@ resource "kong-gateway_plugin_saml" "my_pluginsaml" {
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -216,6 +217,7 @@ Optional:
 - `request_signature_algorithm` (String) The signature algorithm for signing Authn requests. Options available are: - `SHA256` - `SHA384` - `SHA512`. must be one of ["SHA256", "SHA384", "SHA512"]
 - `request_signing_certificate` (String) The certificate for signing requests.
 - `request_signing_key` (String) The private key for signing requests.  If this parameter is set, requests sent to the IdP are signed.  The `request_signing_certificate` parameter must be set as well.
+- `require_audience_restriction` (Boolean) Controls whether the assertion's audience must always be verified against the configured `issuer`. When disabled (the default), an assertion whose `saml:Conditions` has no `saml:AudienceRestriction`, or an `AudienceRestriction` with no `saml:Audience` values, is still accepted and a warning is logged. When enabled, such an assertion is rejected instead.
 - `response_digest_algorithm` (String) The algorithm for verifying digest in SAML responses: - `SHA256` - `SHA1`. must be one of ["SHA1", "SHA256"]
 - `response_encryption_key` (String) The private encryption key required to decrypt encrypted assertions.
 - `response_signature_algorithm` (String) The algorithm for validating signatures in SAML responses. Options available are: - `SHA256` - `SHA384` - `SHA512`. must be one of ["SHA256", "SHA384", "SHA512"]

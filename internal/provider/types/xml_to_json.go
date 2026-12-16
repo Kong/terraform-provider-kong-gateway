@@ -7,14 +7,15 @@ import (
 )
 
 type XMLToJSON struct {
-	AttributesBlockName  types.String `tfsdk:"attributes_block_name"`
-	AttributesNamePrefix types.String `tfsdk:"attributes_name_prefix"`
-	Input                types.String `tfsdk:"input"`
-	Name                 types.String `tfsdk:"name"`
-	Output               types.String `tfsdk:"output"`
-	RecognizeType        types.Bool   `tfsdk:"recognize_type"`
-	TextAsProperty       types.Bool   `tfsdk:"text_as_property"`
-	TextBlockName        types.String `tfsdk:"text_block_name"`
-	Type                 types.String `tfsdk:"type"`
-	Xpath                types.String `tfsdk:"xpath"`
+	AttributesBlockName  types.String   `tfsdk:"attributes_block_name"`
+	AttributesNamePrefix types.String   `tfsdk:"attributes_name_prefix"`
+	ForceArrayPaths      []types.String `tfsdk:"force_array_paths"`
+	Input                types.String   `tfsdk:"input"`
+	Name                 types.String   `tfsdk:"name"`
+	Output               types.String   `tfsdk:"output"`
+	RecognizeType        types.Bool     `tfsdk:"recognize_type"`
+	TextAsProperty       types.Bool     `tfsdk:"text_as_property"`
+	TextBlockName        types.String   `tfsdk:"text_block_name"`
+	Type                 types.String   `tfsdk:"type"`
+	Xpath                types.String   `tfsdk:"xpath"`
 }

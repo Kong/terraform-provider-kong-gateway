@@ -26,6 +26,7 @@ func (r *PluginAiSanitizerResourceModel) RefreshFromSharedAiSanitizerPlugin(ctx 
 				r.Config.Anonymize = append(r.Config.Anonymize, types.StringValue(string(v)))
 			}
 			r.Config.BlockIfDetected = types.BoolPointerValue(resp.Config.BlockIfDetected)
+			r.Config.ContinueOnDetection = types.BoolPointerValue(resp.Config.ContinueOnDetection)
 			r.Config.CustomPatterns = []tfTypes.CustomPatterns{}
 
 			for _, customPatternsItem := range resp.Config.CustomPatterns {
@@ -45,6 +46,11 @@ func (r *PluginAiSanitizerResourceModel) RefreshFromSharedAiSanitizerPlugin(ctx 
 				r.Config.RedactType = types.StringValue(string(*resp.Config.RedactType))
 			} else {
 				r.Config.RedactType = types.StringNull()
+			}
+			if resp.Config.RejectionMode != nil {
+				r.Config.RejectionMode = types.StringValue(string(*resp.Config.RejectionMode))
+			} else {
+				r.Config.RejectionMode = types.StringNull()
 			}
 			if resp.Config.SanitizationMode != nil {
 				r.Config.SanitizationMode = types.StringValue(string(*resp.Config.SanitizationMode))
@@ -333,6 +339,12 @@ func (r *PluginAiSanitizerResourceModel) ToSharedAiSanitizerPlugin(ctx context.C
 		} else {
 			blockIfDetected = nil
 		}
+		continueOnDetection := new(bool)
+		if !r.Config.ContinueOnDetection.IsUnknown() && !r.Config.ContinueOnDetection.IsNull() {
+			*continueOnDetection = r.Config.ContinueOnDetection.ValueBool()
+		} else {
+			continueOnDetection = nil
+		}
 		customPatterns := make([]shared.CustomPatterns, 0, len(r.Config.CustomPatterns))
 		for customPatternsIndex := range r.Config.CustomPatterns {
 			var name1 string
@@ -383,6 +395,12 @@ func (r *PluginAiSanitizerResourceModel) ToSharedAiSanitizerPlugin(ctx context.C
 		} else {
 			redactType = nil
 		}
+		rejectionMode := new(shared.AiSanitizerPluginRejectionMode)
+		if !r.Config.RejectionMode.IsUnknown() && !r.Config.RejectionMode.IsNull() {
+			*rejectionMode = shared.AiSanitizerPluginRejectionMode(r.Config.RejectionMode.ValueString())
+		} else {
+			rejectionMode = nil
+		}
 		sanitizationMode := new(shared.SanitizationMode)
 		if !r.Config.SanitizationMode.IsUnknown() && !r.Config.SanitizationMode.IsNull() {
 			*sanitizationMode = shared.SanitizationMode(r.Config.SanitizationMode.ValueString())
@@ -417,12 +435,14 @@ func (r *PluginAiSanitizerResourceModel) ToSharedAiSanitizerPlugin(ctx context.C
 			AllowAllConversationHistory: allowAllConversationHistory,
 			Anonymize:                   anonymize,
 			BlockIfDetected:             blockIfDetected,
+			ContinueOnDetection:         continueOnDetection,
 			CustomPatterns:              customPatterns,
 			Host:                        host,
 			KeepaliveTimeout:            keepaliveTimeout,
 			Port:                        port,
 			RecoverRedacted:             recoverRedacted,
 			RedactType:                  redactType,
+			RejectionMode:               rejectionMode,
 			SanitizationMode:            sanitizationMode,
 			Scheme:                      scheme,
 			SkipLoggingSanitizedItems:   skipLoggingSanitizedItems,

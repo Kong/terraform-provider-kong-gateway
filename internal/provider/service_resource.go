@@ -12,7 +12,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -42,6 +44,7 @@ type ServiceResourceModel struct {
 	CreatedAt         types.Int64      `tfsdk:"created_at"`
 	Enabled           types.Bool       `tfsdk:"enabled"`
 	Host              types.String     `tfsdk:"host"`
+	HTTPVersion       types.String     `tfsdk:"http_version"`
 	ID                types.String     `tfsdk:"id"`
 	Name              types.String     `tfsdk:"name"`
 	Path              types.String     `tfsdk:"path"`
@@ -105,6 +108,14 @@ func (r *ServiceResource) Schema(ctx context.Context, req resource.SchemaRequest
 			"host": schema.StringAttribute{
 				Required:    true,
 				Description: `The host of the upstream server. Note that the host value is case sensitive.`,
+			},
+			"http_version": schema.StringAttribute{
+				Computed:    true,
+				Optional:    true,
+				Description: `The HTTP version used to talk to the upstream server. ` + "`" + `2` + "`" + ` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is ` + "`" + `http` + "`" + `. If unset, Kong uses HTTP/1.1. must be one of ["1.1", "2"]`,
+				Validators: []validator.String{
+					stringvalidator.OneOf("1.1", "2"),
+				},
 			},
 			"id": schema.StringAttribute{
 				Computed:    true,
@@ -215,10 +226,13 @@ func (r *ServiceResource) Schema(ctx context.Context, req resource.SchemaRequest
 				Description: `Helper field to set ` + "`" + `protocol` + "`" + `, ` + "`" + `host` + "`" + `, ` + "`" + `port` + "`" + ` and ` + "`" + `path` + "`" + ` using a URL. This field is write-only and is not returned in responses.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 			"write_timeout": schema.Int64Attribute{
 				Computed:    true,

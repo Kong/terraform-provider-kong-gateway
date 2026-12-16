@@ -8,11 +8,14 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -42,6 +45,7 @@ type PluginGraphqlRateLimitingAdvancedResourceModel struct {
 	Consumer     *tfTypes.Set                                     `tfsdk:"consumer"`
 	CreatedAt    types.Int64                                      `tfsdk:"created_at"`
 	Enabled      types.Bool                                       `tfsdk:"enabled"`
+	Expressions  *tfTypes.Expressions                             `tfsdk:"expressions"`
 	ID           types.String                                     `tfsdk:"id"`
 	InstanceName types.String                                     `tfsdk:"instance_name"`
 	Ordering     *tfTypes.ACLPluginOrdering                       `tfsdk:"ordering"`
@@ -82,6 +86,14 @@ func (r *PluginGraphqlRateLimitingAdvancedResource) Schema(ctx context.Context, 
 								"default",
 								"node_quantifier",
 							),
+						},
+					},
+					"custom_key": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Overrides the computed rate-limiting key with a literal value for this request, regardless of ` + "`" + `identifier` + "`" + `.`,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthBetween(1, 256),
 						},
 					},
 					"dictionary_name": schema.StringAttribute{
@@ -341,6 +353,9 @@ func (r *PluginGraphqlRateLimitingAdvancedResource) Schema(ctx context.Context, 
 									},
 								},
 								Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 							"connect_timeout": schema.Int64Attribute{
 								Computed:    true,
@@ -439,6 +454,9 @@ func (r *PluginGraphqlRateLimitingAdvancedResource) Schema(ctx context.Context, 
 									},
 								},
 								Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 							"sentinel_password": schema.StringAttribute{
 								Computed:    true,
@@ -542,6 +560,24 @@ func (r *PluginGraphqlRateLimitingAdvancedResource) Schema(ctx context.Context, 
 				Computed:    true,
 				Optional:    true,
 				Description: `Whether the plugin is applied.`,
+			},
+			"expressions": schema.SingleNestedAttribute{
+				Computed: true,
+				Optional: true,
+				Attributes: map[string]schema.Attribute{
+					"custom_key": schema.StringAttribute{
+						Computed: true,
+						Optional: true,
+						Validators: []validator.String{
+							stringvalidator.UTF8LengthAtMost(1024),
+						},
+					},
+					"limit": schema.ListAttribute{
+						Computed:    true,
+						Optional:    true,
+						ElementType: types.StringType,
+					},
+				},
 			},
 			"id": schema.StringAttribute{
 				Computed:    true,
@@ -653,10 +689,13 @@ func (r *PluginGraphqlRateLimitingAdvancedResource) Schema(ctx context.Context, 
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

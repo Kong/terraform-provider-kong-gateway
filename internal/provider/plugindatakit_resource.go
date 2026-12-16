@@ -8,13 +8,17 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
+	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/objectvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -102,6 +106,10 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 											Optional:    true,
 											ElementType: types.StringType,
 											Description: `nodes to execute if the input condition is ` + "`" + `false` + "`" + ``,
+											Validators: []validator.List{
+												listvalidator.SizeAtLeast(1),
+												listvalidator.SizeAtMost(64),
+											},
 										},
 										"input": schema.StringAttribute{
 											Computed:    true,
@@ -155,6 +163,10 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 											Optional:    true,
 											ElementType: types.StringType,
 											Description: `nodes to execute if the input condition is ` + "`" + `true` + "`" + ``,
+											Validators: []validator.List{
+												listvalidator.SizeAtLeast(1),
+												listvalidator.SizeAtMost(64),
+											},
 										},
 										"type": schema.StringAttribute{
 											Computed:    true,
@@ -316,6 +328,11 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 								"call": schema.SingleNestedAttribute{
 									Optional: true,
 									Attributes: map[string]schema.Attribute{
+										"continue_on_error": schema.BoolAttribute{
+											Computed:    true,
+											Optional:    true,
+											Description: `Whether the node completes and continues the flow after a failed call, instead of stopping the flow with an error.`,
+										},
 										"input": schema.StringAttribute{
 											Computed:    true,
 											Optional:    true,
@@ -431,6 +448,14 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 														stringvalidator.UTF8LengthBetween(1, 255),
 													},
 												},
+												"error": schema.StringAttribute{
+													Computed:    true,
+													Optional:    true,
+													Description: `The reason the call failed. ` + "`" + `nil` + "`" + ` on a normal response. Keys: ` + "`" + `kind` + "`" + ` (either ` + "`" + `"transport"` + "`" + ` or ` + "`" + `"decode"` + "`" + `) and ` + "`" + `message` + "`" + ` (a human-readable, redacted reason).`,
+													Validators: []validator.String{
+														stringvalidator.UTF8LengthBetween(1, 255),
+													},
+												},
 												"headers": schema.StringAttribute{
 													Computed:    true,
 													Optional:    true,
@@ -457,6 +482,39 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 												},
 											},
 											Description: `call node outputs`,
+										},
+										"retry": schema.SingleNestedAttribute{
+											Computed: true,
+											Optional: true,
+											Attributes: map[string]schema.Attribute{
+												"count": schema.Int64Attribute{
+													Computed:    true,
+													Optional:    true,
+													Description: `The number of extra attempts to make after the first attempt.`,
+													Validators: []validator.Int64{
+														int64validator.Between(0, 10),
+													},
+												},
+												"interval": schema.Float64Attribute{
+													Computed:    true,
+													Optional:    true,
+													Description: `The wait, in seconds, before each extra attempt.`,
+													Validators: []validator.Float64{
+														float64validator.Between(0, 30),
+													},
+												},
+												"status_codes": schema.ListAttribute{
+													Computed:    true,
+													Optional:    true,
+													ElementType: types.StringType,
+													Description: `Response status codes that trigger a retry. Transport failures always retry when ` + "`" + `count` + "`" + ` is above 0, whatever this lists.`,
+													Validators: []validator.List{
+														listvalidator.SizeAtLeast(1),
+														listvalidator.SizeAtMost(32),
+													},
+												},
+											},
+											Description: `Retries for a failed call. Every transport failure retries when ` + "`" + `count` + "`" + ` is above 0. A transport failure can happen after the upstream already processed the request, so a retry repeats it and can duplicate its side effects. Do not enable retries for a call that is not safe to repeat.`,
 										},
 										"ssl_server_name": schema.StringAttribute{
 											Computed:    true,
@@ -1283,6 +1341,12 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 												stringvalidator.UTF8LengthBetween(1, 32),
 											},
 										},
+										"force_array_paths": schema.ListAttribute{
+											Computed:    true,
+											Optional:    true,
+											ElementType: types.StringType,
+											Description: `Element paths that always serialize as a JSON array, even when the element occurs once. Each path is a '/'-separated list of element names from the document root, for example 'store/product'. When 'xpath' is set, paths start at the matched node, not the document root.`,
+										},
 										"input": schema.StringAttribute{
 											Computed:    true,
 											Optional:    true,
@@ -1358,6 +1422,10 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 									},
 								},
 							},
+						},
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
+							listvalidator.SizeAtMost(64),
 						},
 					},
 					"resources": schema.SingleNestedAttribute{
@@ -1594,6 +1662,9 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 													},
 												},
 												Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+												Validators: []validator.List{
+													listvalidator.SizeAtLeast(1),
+												},
 											},
 											"connect_timeout": schema.Int64Attribute{
 												Computed:    true,
@@ -1692,6 +1763,9 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 													},
 												},
 												Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+												Validators: []validator.List{
+													listvalidator.SizeAtLeast(1),
+												},
 											},
 											"sentinel_password": schema.StringAttribute{
 												Computed:    true,
@@ -1901,10 +1975,13 @@ func (r *PluginDatakitResource) Schema(ctx context.Context, req resource.SchemaR
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

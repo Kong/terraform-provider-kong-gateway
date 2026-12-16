@@ -79,12 +79,16 @@ resource "kong-gateway_plugin_confluent" "my_pluginconfluent" {
     producer_async_health_probe_interval               = 237009
     producer_async_health_recovery_threshold           = 35
     producer_config_enabled                            = true
+    producer_idempotent                                = false
     producer_request_acks                              = 0
     producer_request_limits_bytes_per_request          = 3
     producer_request_limits_messages_per_request       = 9
     producer_request_retries_backoff_timeout           = 7
     producer_request_retries_max_attempts              = 10
     producer_request_timeout                           = 4
+    producer_transaction_timeout                       = 31681
+    producer_transactional                             = true
+    producer_transactional_id_prefix                   = "...my_producer_transactional_id_prefix..."
     schema_registry = {
       confluent = {
         authentication = {
@@ -216,7 +220,7 @@ resource "kong-gateway_plugin_confluent" "my_pluginconfluent" {
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -255,12 +259,16 @@ Optional:
 - `producer_async_health_probe_interval` (Number) Interval in milliseconds between background recovery probes while the producer is unhealthy.
 - `producer_async_health_recovery_threshold` (Number) Number of consecutive successful recovery probes required before the producer resumes accepting async requests.
 - `producer_config_enabled` (Boolean) Honor the `producer_*` delivery settings (asynchronous mode, request acks/limits/retries). Historically the Confluent plugin ignored these and always produced synchronously; this flag defaults to false to preserve that behavior. Set to true to opt into the configured producer behavior.
+- `producer_idempotent` (Boolean) Prevent duplicate messages when the plugin retries a request to Kafka. Requires `producer_config_enabled` to be true and `producer_request_acks` to be `-1`.
 - `producer_request_acks` (Number) The number of acknowledgments the producer requires the leader to have received before considering a request complete. Allowed values: 0 for no acknowledgments; 1 for only the leader; and -1 for the full ISR (In-Sync Replica set). must be one of [-1, 0, 1]
 - `producer_request_limits_bytes_per_request` (Number) Maximum size of a Produce request in bytes.
 - `producer_request_limits_messages_per_request` (Number) Maximum number of messages to include into a single producer request.
 - `producer_request_retries_backoff_timeout` (Number) Backoff interval between retry attempts in milliseconds.
 - `producer_request_retries_max_attempts` (Number) Maximum number of retry attempts per single Produce request.
 - `producer_request_timeout` (Number) Time to wait for a Produce response in milliseconds.
+- `producer_transaction_timeout` (Number) The maximum time in milliseconds that a transaction can stay open. After this time, Kafka aborts it. Must be greater than `producer_request_timeout`, and cannot be greater than the `transaction.max.timeout.ms` setting of the Kafka broker (900000 by default).
+- `producer_transactional` (Boolean) Write the message to all topics of a request in one transaction, so that either all topics get the message or none does. Requests of one plugin instance in one worker run one after the other, and a request that waits longer than `producer_request_timeout` gets 503. Consumers must use `isolation.level=read_committed` to see only committed messages. Requires `producer_config_enabled`, `producer_idempotent`, `topics_query_arg` and `producer_async` set to `false`.
+- `producer_transactional_id_prefix` (String) The prefix of the transactional ID that the plugin uses for Kafka transactions.
 - `schema_registry` (Attributes) The plugin-global schema registry configuration. This can be overwritten by the topic configuration. (see [below for nested schema](#nestedatt--config--schema_registry))
 - `security` (Attributes) (see [below for nested schema](#nestedatt--config--security))
 - `timeout` (Number) Socket timeout in milliseconds.

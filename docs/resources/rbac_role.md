@@ -35,7 +35,7 @@ resource "kong-gateway_rbac_role" "my_rbacrole" {
 - `is_default` (Boolean) Indicates whether the RBAC role is the default role.
 - `name` (String) The name of the RBAC role.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 ## Import
 

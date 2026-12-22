@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.0
+> Released on 2026/12/22
+
+### Features
+* Upgrade to Kong Gateway v3.17
+  * Add support for new plugins `kong-gateway_plugin_analytics_dimensions`, `kong-gateway_plugin_hmac_signature_validator` and `kong-gateway_plugin_kong_circuit_breaker`
+
+### Chores
+* Bumping dependencies, including Go 1.27.5
+* Bump Speakeasy to 1.814.3
+
 ## 1.4.1
 > Released on 2026/10/27
 

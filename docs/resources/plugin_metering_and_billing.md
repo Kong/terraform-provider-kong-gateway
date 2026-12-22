@@ -48,13 +48,18 @@ resource "kong-gateway_plugin_metering_and_billing" "my_pluginmeteringandbilling
       field            = "...my_field..."
       look_up_value_in = "consumer"
     }
-    timeout = 0.65
+    subject_advanced  = "...my_subject_advanced..."
+    timeout           = 0.65
+    use_cluster_proxy = true
   }
   consumer = {
     id = "...my_id..."
   }
-  created_at    = 3
-  enabled       = false
+  created_at = 3
+  enabled    = false
+  expressions = {
+    subject_advanced = "...my_subject_advanced..."
+  }
   id            = "...my_id..."
   instance_name = "...my_instance_name..."
   ordering = {
@@ -106,6 +111,7 @@ resource "kong-gateway_plugin_metering_and_billing" "my_pluginmeteringandbilling
 - `consumer` (Attributes) If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer. (see [below for nested schema](#nestedatt--consumer))
 - `created_at` (Number) Unix epoch when the resource was created.
 - `enabled` (Boolean) Whether the plugin is applied.
+- `expressions` (Attributes) (see [below for nested schema](#nestedatt--expressions))
 - `id` (String) A string representing a UUID (universally unique identifier).
 - `instance_name` (String) A unique string representing a UTF-8 encoded name.
 - `ordering` (Attributes) (see [below for nested schema](#nestedatt--ordering))
@@ -115,7 +121,7 @@ resource "kong-gateway_plugin_metering_and_billing" "my_pluginmeteringandbilling
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -135,7 +141,9 @@ Optional:
 - `queue` (Attributes) (see [below for nested schema](#nestedatt--config--queue))
 - `ssl_verify` (Boolean) Verify the TLS certificate presented by the ingest endpoint.
 - `subject` (Attributes) The subject identifies who gets billed for each request. Choose where the plugin should look for the customer identifier. (see [below for nested schema](#nestedatt--config--subject))
+- `subject_advanced` (String) Overrides the billing subject computed from `subject` with a literal value for this request.
 - `timeout` (Number) Maximum time in milliseconds to wait for a response from the ingest endpoint.
+- `use_cluster_proxy` (Boolean) Send usage events through the data plane's `proxy_server` when `cluster_use_proxy` is enabled. Only an `http://` `proxy_server` is supported.
 
 <a id="nestedatt--config--attributes"></a>
 ### Nested Schema for `config.attributes`
@@ -180,6 +188,14 @@ Optional:
 Optional:
 
 - `id` (String)
+
+
+<a id="nestedatt--expressions"></a>
+### Nested Schema for `expressions`
+
+Optional:
+
+- `subject_advanced` (String)
 
 
 <a id="nestedatt--ordering"></a>

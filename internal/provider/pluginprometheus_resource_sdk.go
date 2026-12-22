@@ -22,6 +22,7 @@ func (r *PluginPrometheusResourceModel) RefreshFromSharedPrometheusPlugin(ctx co
 			r.Config = &tfTypes.PrometheusPluginConfig{}
 			r.Config.AiMetrics = types.BoolPointerValue(resp.Config.AiMetrics)
 			r.Config.BandwidthMetrics = types.BoolPointerValue(resp.Config.BandwidthMetrics)
+			r.Config.ConfigRiskMetrics = types.BoolPointerValue(resp.Config.ConfigRiskMetrics)
 			r.Config.LatencyMetrics = types.BoolPointerValue(resp.Config.LatencyMetrics)
 			r.Config.PerConsumer = types.BoolPointerValue(resp.Config.PerConsumer)
 			r.Config.StatusCodeMetrics = types.BoolPointerValue(resp.Config.StatusCodeMetrics)
@@ -295,6 +296,12 @@ func (r *PluginPrometheusResourceModel) ToSharedPrometheusPlugin(ctx context.Con
 		} else {
 			bandwidthMetrics = nil
 		}
+		configRiskMetrics := new(bool)
+		if !r.Config.ConfigRiskMetrics.IsUnknown() && !r.Config.ConfigRiskMetrics.IsNull() {
+			*configRiskMetrics = r.Config.ConfigRiskMetrics.ValueBool()
+		} else {
+			configRiskMetrics = nil
+		}
 		latencyMetrics := new(bool)
 		if !r.Config.LatencyMetrics.IsUnknown() && !r.Config.LatencyMetrics.IsNull() {
 			*latencyMetrics = r.Config.LatencyMetrics.ValueBool()
@@ -328,6 +335,7 @@ func (r *PluginPrometheusResourceModel) ToSharedPrometheusPlugin(ctx context.Con
 		config = &shared.PrometheusPluginConfig{
 			AiMetrics:             aiMetrics,
 			BandwidthMetrics:      bandwidthMetrics,
+			ConfigRiskMetrics:     configRiskMetrics,
 			LatencyMetrics:        latencyMetrics,
 			PerConsumer:           perConsumer,
 			StatusCodeMetrics:     statusCodeMetrics,

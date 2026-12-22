@@ -8,11 +8,14 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -79,10 +82,21 @@ func (r *PluginGraphqlProxyCacheAdvancedResource) Schema(ctx context.Context, re
 						Optional:    true,
 						Description: `Unhandled errors while trying to retrieve a cache entry (such as redis down) are resolved with ` + "`" + `Bypass` + "`" + `, with the request going upstream.`,
 					},
+					"cache_control": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `When enabled, respect the Cache-Control behaviors defined in RFC7234.`,
+					},
 					"cache_ttl": schema.Int64Attribute{
 						Computed:    true,
 						Optional:    true,
 						Description: `TTL in seconds of cache entities. Must be a value greater than 0.`,
+					},
+					"content_type": schema.ListAttribute{
+						Computed:    true,
+						Optional:    true,
+						ElementType: types.StringType,
+						Description: `Upstream response content types considered cacheable. The plugin matches each specified value's type, subtype, and parameters exactly.`,
 					},
 					"memory": schema.SingleNestedAttribute{
 						Computed: true,
@@ -310,6 +324,9 @@ func (r *PluginGraphqlProxyCacheAdvancedResource) Schema(ctx context.Context, re
 									},
 								},
 								Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 							"connect_timeout": schema.Int64Attribute{
 								Computed:    true,
@@ -408,6 +425,9 @@ func (r *PluginGraphqlProxyCacheAdvancedResource) Schema(ctx context.Context, re
 									},
 								},
 								Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 							"sentinel_password": schema.StringAttribute{
 								Computed:    true,
@@ -451,6 +471,15 @@ func (r *PluginGraphqlProxyCacheAdvancedResource) Schema(ctx context.Context, re
 								Optional:    true,
 								Description: `Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to ` + "`" + `default` + "`" + `.`,
 							},
+						},
+					},
+					"response_code": schema.ListAttribute{
+						Computed:    true,
+						Optional:    true,
+						ElementType: types.Int64Type,
+						Description: `Upstream response status code considered cacheable.`,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
 						},
 					},
 					"strategy": schema.StringAttribute{
@@ -603,10 +632,13 @@ func (r *PluginGraphqlProxyCacheAdvancedResource) Schema(ctx context.Context, re
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

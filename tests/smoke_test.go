@@ -21,6 +21,10 @@ func TestSmoke(t *testing.T) {
 			runWhen: ptr("3.10"),
 		},
 		{
+			name:    "3.17",
+			runWhen: ptr("3.17"),
+		},
+		{
 			name:    "3.11",
 			runWhen: ptr("3.11"),
 		},

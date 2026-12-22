@@ -48,6 +48,7 @@ func (r *PluginXMLThreatProtectionResourceModel) RefreshFromSharedXMLThreatProte
 			r.Config.Pidata = types.Int64PointerValue(resp.Config.Pidata)
 			r.Config.Pitarget = types.Int64PointerValue(resp.Config.Pitarget)
 			r.Config.Prefix = types.Int64PointerValue(resp.Config.Prefix)
+			r.Config.ScanMultipartParts = types.BoolPointerValue(resp.Config.ScanMultipartParts)
 			r.Config.Text = types.Int64PointerValue(resp.Config.Text)
 		}
 		if resp.Consumer == nil {
@@ -433,6 +434,12 @@ func (r *PluginXMLThreatProtectionResourceModel) ToSharedXMLThreatProtectionPlug
 		} else {
 			prefix = nil
 		}
+		scanMultipartParts := new(bool)
+		if !r.Config.ScanMultipartParts.IsUnknown() && !r.Config.ScanMultipartParts.IsNull() {
+			*scanMultipartParts = r.Config.ScanMultipartParts.ValueBool()
+		} else {
+			scanMultipartParts = nil
+		}
 		text := new(int64)
 		if !r.Config.Text.IsUnknown() && !r.Config.Text.IsNull() {
 			*text = r.Config.Text.ValueInt64()
@@ -462,6 +469,7 @@ func (r *PluginXMLThreatProtectionResourceModel) ToSharedXMLThreatProtectionPlug
 			Pidata:              pidata,
 			Pitarget:            pitarget,
 			Prefix:              prefix,
+			ScanMultipartParts:  scanMultipartParts,
 			Text:                text,
 		}
 	}

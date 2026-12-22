@@ -11,7 +11,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -76,7 +78,7 @@ func (r *PluginAiAwsGuardrailsResource) Schema(ctx context.Context, req resource
 					"allow_masking": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Allow to masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.`,
+						Description: `Allow masking the request/response instead of blocking it. Streaming will be disabled if this is enabled.`,
 					},
 					"aws_access_key_id": schema.StringAttribute{
 						Computed:    true,
@@ -107,6 +109,11 @@ func (r *PluginAiAwsGuardrailsResource) Schema(ctx context.Context, req resource
 						Optional:    true,
 						Description: `Override the STS endpoint URL when assuming a different role`,
 					},
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `guarding_mode` + "`" + ` parameter.`,
+					},
 					"guarding_mode": schema.StringAttribute{
 						Computed:    true,
 						Optional:    true,
@@ -132,10 +139,22 @@ func (r *PluginAiAwsGuardrailsResource) Schema(ctx context.Context, req resource
 						Optional:    true,
 						Description: `Whether to log prompts and responses that are blocked by the guardrail.`,
 					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. must be one of ["none", "stealth", "verbose"]`,
+						Validators: []validator.String{
+							stringvalidator.OneOf(
+								"none",
+								"stealth",
+								"verbose",
+							),
+						},
+					},
 					"response_buffer_size": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard.`,
+						Description: `The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.`,
 					},
 					"ssl_verify": schema.BoolAttribute{
 						Computed:    true,
@@ -145,7 +164,7 @@ func (r *PluginAiAwsGuardrailsResource) Schema(ctx context.Context, req resource
 					"stop_on_error": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Stop processing if an error occurs`,
+						Description: `Stop processing if an error occurs.`,
 					},
 					"text_source": schema.StringAttribute{
 						Computed:    true,
@@ -162,7 +181,7 @@ func (r *PluginAiAwsGuardrailsResource) Schema(ctx context.Context, req resource
 					"timeout": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Connection timeout with the bedrock service`,
+						Description: `Connection timeout with the guardrail service.`,
 					},
 				},
 			},
@@ -308,10 +327,13 @@ func (r *PluginAiAwsGuardrailsResource) Schema(ctx context.Context, req resource
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

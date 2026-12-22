@@ -10,11 +10,14 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -129,6 +132,7 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 														Description: `Allowed values for the selected type. Not Null`,
 														Validators: []validator.List{
 															speakeasy_listvalidators.NotNull(),
+															listvalidator.SizeAtLeast(1),
 														},
 													},
 												},
@@ -136,11 +140,15 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 											Description: `All conditions must match for the rule to apply (logical AND). Not Null`,
 											Validators: []validator.List{
 												speakeasy_listvalidators.NotNull(),
+												listvalidator.SizeAtLeast(1),
 											},
 										},
 									},
 								},
 								Description: `Requests matching any allow rule are permitted unless also matched by a deny rule.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 							"deny": schema.ListNestedAttribute{
 								Computed: true,
@@ -187,6 +195,7 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 														Description: `Allowed values for the selected type. Not Null`,
 														Validators: []validator.List{
 															speakeasy_listvalidators.NotNull(),
+															listvalidator.SizeAtLeast(1),
 														},
 													},
 												},
@@ -194,11 +203,15 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 											Description: `All conditions must match for the rule to apply (logical AND). Not Null`,
 											Validators: []validator.List{
 												speakeasy_listvalidators.NotNull(),
+												listvalidator.SizeAtLeast(1),
 											},
 										},
 									},
 								},
 								Description: `Requests matching any deny rule are blocked. Deny rules take precedence over allow rules.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 						},
 						Description: `Optional ACL rules. Deny rules take precedence over allow rules.`,
@@ -224,8 +237,9 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 								},
 							},
 							"connect_timeout": schema.Int64Attribute{
-								Computed: true,
-								Optional: true,
+								Computed:    true,
+								Optional:    true,
+								Description: `The timeout, in milliseconds, to connect to a target. The plugin ignores the ` + "`" + `connect_timeout` + "`" + ` value of the Gateway Service.`,
 								Validators: []validator.Int64{
 									int64validator.Between(1, 2147483646),
 								},
@@ -269,8 +283,9 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 								},
 							},
 							"read_timeout": schema.Int64Attribute{
-								Computed: true,
-								Optional: true,
+								Computed:    true,
+								Optional:    true,
+								Description: `The timeout, in milliseconds, between two successive read operations from a target. The plugin ignores the ` + "`" + `read_timeout` + "`" + ` value of the Gateway Service.`,
 								Validators: []validator.Int64{
 									int64validator.Between(1, 2147483646),
 								},
@@ -278,7 +293,7 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 							"retries": schema.Int64Attribute{
 								Computed:    true,
 								Optional:    true,
-								Description: `The number of retries to execute upon failure to proxy.`,
+								Description: `The number of retries to execute upon failure to proxy. The plugin ignores the ` + "`" + `retries` + "`" + ` value of the Gateway Service. Retries also apply when the plugin has only one target. A request that uses a non-idempotent method, such as POST, is retried only if ` + "`" + `non_idempotent` + "`" + ` is in ` + "`" + `failover_criteria` + "`" + `.`,
 								Validators: []validator.Int64{
 									int64validator.Between(0, 32767),
 								},
@@ -306,8 +321,9 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 								},
 							},
 							"write_timeout": schema.Int64Attribute{
-								Computed: true,
-								Optional: true,
+								Computed:    true,
+								Optional:    true,
+								Description: `The timeout, in milliseconds, between two successive write operations to a target. The plugin ignores the ` + "`" + `write_timeout` + "`" + ` value of the Gateway Service.`,
 								Validators: []validator.Int64{
 									int64validator.Between(1, 2147483646),
 								},
@@ -330,12 +346,12 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 									"aws_access_key_id": schema.StringAttribute{
 										Computed:    true,
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"aws_secret_access_key": schema.StringAttribute{
 										Computed:    true,
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"azure_client_id": schema.StringAttribute{
 										Computed:    true,
@@ -640,12 +656,12 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 										"aws_access_key_id": schema.StringAttribute{
 											Computed:    true,
 											Optional:    true,
-											Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.`,
+											Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.`,
 										},
 										"aws_secret_access_key": schema.StringAttribute{
 											Computed:    true,
 											Optional:    true,
-											Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.`,
+											Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.`,
 										},
 										"azure_client_id": schema.StringAttribute{
 											Computed:    true,
@@ -1489,6 +1505,9 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 											},
 										},
 										Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
 									},
 									"connect_timeout": schema.Int64Attribute{
 										Computed:    true,
@@ -1587,6 +1606,9 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 											},
 										},
 										Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
 									},
 									"sentinel_password": schema.StringAttribute{
 										Computed:    true,
@@ -1795,10 +1817,13 @@ func (r *PluginAiProxyAdvancedResource) Schema(ctx context.Context, req resource
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

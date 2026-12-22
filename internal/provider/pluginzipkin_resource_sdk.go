@@ -90,10 +90,10 @@ func (r *PluginZipkinResourceModel) RefreshFromSharedZipkinPlugin(ctx context.Co
 			r.Config.ReadTimeout = types.Int64PointerValue(resp.Config.ReadTimeout)
 			r.Config.SampleRatio = types.Float64PointerValue(resp.Config.SampleRatio)
 			r.Config.SendTimeout = types.Int64PointerValue(resp.Config.SendTimeout)
-			r.Config.StaticTags = []tfTypes.StaticTags{}
+			r.Config.StaticTags = []tfTypes.Dimensions{}
 
 			for _, staticTagsItem := range resp.Config.StaticTags {
-				var staticTags tfTypes.StaticTags
+				var staticTags tfTypes.Dimensions
 
 				staticTags.Name = types.StringValue(staticTagsItem.Name)
 				staticTags.Value = types.StringValue(staticTagsItem.Value)

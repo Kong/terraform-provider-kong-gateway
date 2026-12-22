@@ -31,6 +31,41 @@ func (c *ClientCertificate) GetID() *string {
 	return c.ID
 }
 
+// HTTPVersion - The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1.
+type HTTPVersion string
+
+const (
+	HTTPVersionOneDot1 HTTPVersion = "1.1"
+	HTTPVersionTwo     HTTPVersion = "2"
+)
+
+func (e HTTPVersion) ToPointer() *HTTPVersion {
+	return &e
+}
+
+// HTTPVersionValues returns every known HTTPVersion value in schema order.
+func HTTPVersionValues() []HTTPVersion {
+	return []HTTPVersion{
+		HTTPVersionOneDot1,
+		HTTPVersionTwo,
+	}
+}
+func (e *HTTPVersion) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "1.1":
+		fallthrough
+	case "2":
+		*e = HTTPVersion(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for HTTPVersion: %v", v)
+	}
+}
+
 // Protocol - The protocol used to communicate with the upstream.
 type Protocol string
 
@@ -145,6 +180,8 @@ type ServiceOutput struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// The host of the upstream server. Note that the host value is case sensitive.
 	Host string `json:"host"`
+	// The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1.
+	HTTPVersion *HTTPVersion `json:"http_version,omitempty"`
 	// A string representing a UUID (universally unique identifier).
 	ID *string `json:"id,omitempty"`
 	// The Service name.
@@ -224,6 +261,13 @@ func (s *ServiceOutput) GetHost() string {
 		return ""
 	}
 	return s.Host
+}
+
+func (s *ServiceOutput) GetHTTPVersion() *HTTPVersion {
+	if s == nil {
+		return nil
+	}
+	return s.HTTPVersion
 }
 
 func (s *ServiceOutput) GetID() *string {
@@ -331,6 +375,8 @@ type Service struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// The host of the upstream server. Note that the host value is case sensitive.
 	Host string `json:"host"`
+	// The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1.
+	HTTPVersion *HTTPVersion `json:"http_version,omitempty"`
 	// A string representing a UUID (universally unique identifier).
 	ID *string `json:"id,omitempty"`
 	// The Service name.
@@ -412,6 +458,13 @@ func (s *Service) GetHost() string {
 		return ""
 	}
 	return s.Host
+}
+
+func (s *Service) GetHTTPVersion() *HTTPVersion {
+	if s == nil {
+		return nil
+	}
+	return s.HTTPVersion
 }
 
 func (s *Service) GetID() *string {

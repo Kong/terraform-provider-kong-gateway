@@ -5,12 +5,12 @@ management:
   docVersion: 3.17.0
   speakeasyVersion: 1.814.3
   generationVersion: 2.973.1
-  releaseVersion: 1.4.1
-  configChecksum: cb488cde15b9241ce288195a7f1cca8d
+  releaseVersion: 1.5.0
+  configChecksum: e51f1d1df1fc1f35d02d0d5b9c57ab1a
 persistentEdits:
-  generation_id: e63e1cab-6940-4583-842b-f5002b566e01
-  pristine_commit_hash: 1c37f0d8ac7442f15fdac9d22164a2c966c3b9fd
-  pristine_tree_hash: b395192b7915b4619b5f8652ec206efe3188ba5c
+  generation_id: 609fa791-a5e8-4b5b-8de6-2422ec531403
+  pristine_commit_hash: 74ac068c60d7e13e9a8f7e93153a219f85fe086b
+  pristine_tree_hash: 40cbb3eba41eb908d97daebaf6ac6a458cdef01c
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -36,8 +36,8 @@ trackedFiles:
     pristine_git_object: 8e707bb129af1da185ba30b4c289b0160819c437
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:a1b9a1704ae5fca04887406438f415f094731bf8
-    pristine_git_object: 4e0e3b0ce06f96e2d16ae7747383bb6390bb6137
+    last_write_checksum: sha1:c44e7eb141b48e016e600290a4e7e3cd8c75c8d3
+    pristine_git_object: f7a9647d1ec36697c3c2f02b3b24762e8ffb1a34
   examples/resources/kong-gateway_acl/import-by-string-id.tf:
     id: 7f29f70a1a5b
     last_write_checksum: sha1:0404ec3008baf4778a42446428f28c9c17cca9fe
@@ -4684,8 +4684,8 @@ trackedFiles:
     pristine_git_object: 402553581b4b2f6e6f1195534cb873908698b074
   internal/sdk/konggateway.go:
     id: "00e542406092"
-    last_write_checksum: sha1:d8c956ae61d9e7c7b19b23577c1b9444922eabb3
-    pristine_git_object: 5cd6c2ad5d5f1d7c87083ec2988d3cde241f1ad6
+    last_write_checksum: sha1:70455caa5f82450a376873b9a6875fc508c16b67
+    pristine_git_object: 33b2eefe532bd148d1454ba6870eae4925315b7d
   internal/sdk/models/errors/responsevalidationerror.go:
     id: e68fc4339a19
     last_write_checksum: sha1:aa7f69462e3a38d05371225adeb8c87bb433e6c4

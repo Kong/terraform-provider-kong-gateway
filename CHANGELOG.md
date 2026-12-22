@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.5.0
-> Released on 2026/??
+> Released on 2026/12/22
 
 ### Features
 * Upgrade to Kong Gateway v3.17

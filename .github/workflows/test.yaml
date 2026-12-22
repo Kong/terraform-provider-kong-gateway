@@ -29,13 +29,6 @@ jobs:
           - "3.12"
           - "3.11"
           - "3.10"
-        include:
-          # 3.17 GA is not published yet; use the dev RC image instead of
-          # the default kong/kong-gateway image. Drop this include once
-          # kong/kong-gateway:3.17 is available.
-          - kong-gateway-version: "3.17"
-            kong-gateway-image-name: "kong-gateway-dev"
-            kong-gateway-image-tag: "3.17.0.0-rc.3"
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@c6295a65d1254861815972266d5933fd6e532bdf # v2.11.1
@@ -58,14 +51,7 @@ jobs:
           KONG_LICENSE_DATA: ${{ steps.license.outputs.license }}
           KONG_CUSTOM_PLUGIN_STREAMING_ENABLED: "on"
         run: |
-          quickstart_args=(-t "${{ matrix.kong-gateway-version }}")
-          if [ -n "${{ matrix.kong-gateway-image-name }}" ]; then
-            quickstart_args+=(-i "${{ matrix.kong-gateway-image-name }}")
-          fi
-          if [ -n "${{ matrix.kong-gateway-image-tag }}" ]; then
-            quickstart_args+=(-t "${{ matrix.kong-gateway-image-tag }}")
-          fi
-          curl -Ls https://get.konghq.com/quickstart | bash -s -- "${quickstart_args[@]}" -e KONG_LICENSE_DATA -e KONG_CUSTOM_PLUGIN_STREAMING_ENABLED
+          curl -Ls https://get.konghq.com/quickstart | bash -s -- -t ${{ matrix.kong-gateway-version }} -e KONG_LICENSE_DATA -e KONG_CUSTOM_PLUGIN_STREAMING_ENABLED
       - run: make acceptance
         env:
           KONG_VERSION: ${{ matrix.kong-gateway-version }}

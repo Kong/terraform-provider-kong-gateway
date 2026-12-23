@@ -132,6 +132,13 @@ const (
 func (e DatakitPluginNodesConfig12Type) ToPointer() *DatakitPluginNodesConfig12Type {
 	return &e
 }
+
+// DatakitPluginNodesConfig12TypeValues returns every known DatakitPluginNodesConfig12Type value in schema order.
+func DatakitPluginNodesConfig12TypeValues() []DatakitPluginNodesConfig12Type {
+	return []DatakitPluginNodesConfig12Type{
+		DatakitPluginNodesConfig12TypeXMLToJSON,
+	}
+}
 func (e *DatakitPluginNodesConfig12Type) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -150,6 +157,8 @@ func (e *DatakitPluginNodesConfig12Type) UnmarshalJSON(data []byte) error {
 type XMLToJSON struct {
 	AttributesBlockName  *string `json:"attributes_block_name,omitempty"`
 	AttributesNamePrefix *string `json:"attributes_name_prefix,omitempty"`
+	// Element paths that always serialize as a JSON array, even when the element occurs once. Each path is a '/'-separated list of element names from the document root, for example 'store/product'. When 'xpath' is set, paths start at the matched node, not the document root.
+	ForceArrayPaths []string `json:"force_array_paths,omitempty"`
 	// XML document string
 	Input *string `json:"input,omitempty"`
 	// A label that uniquely identifies the node within the plugin configuration so that it can be used for input/output connections. Must be valid `snake_case` or `kebab-case`.
@@ -186,6 +195,13 @@ func (x *XMLToJSON) GetAttributesNamePrefix() *string {
 		return nil
 	}
 	return x.AttributesNamePrefix
+}
+
+func (x *XMLToJSON) GetForceArrayPaths() []string {
+	if x == nil {
+		return nil
+	}
+	return x.ForceArrayPaths
 }
 
 func (x *XMLToJSON) GetInput() *string {
@@ -252,6 +268,13 @@ const (
 
 func (e DatakitPluginNodesConfig11Type) ToPointer() *DatakitPluginNodesConfig11Type {
 	return &e
+}
+
+// DatakitPluginNodesConfig11TypeValues returns every known DatakitPluginNodesConfig11Type value in schema order.
+func DatakitPluginNodesConfig11TypeValues() []DatakitPluginNodesConfig11Type {
+	return []DatakitPluginNodesConfig11Type{
+		DatakitPluginNodesConfig11TypeStatic,
+	}
 }
 func (e *DatakitPluginNodesConfig11Type) UnmarshalJSON(data []byte) error {
 	var v string
@@ -338,6 +361,15 @@ const (
 func (e NodesContentType) ToPointer() *NodesContentType {
 	return &e
 }
+
+// NodesContentTypeValues returns every known NodesContentType value in schema order.
+func NodesContentTypeValues() []NodesContentType {
+	return []NodesContentType{
+		NodesContentTypeApplicationJSON,
+		NodesContentTypeApplicationOctetStream,
+		NodesContentTypeTextPlain,
+	}
+}
 func (e *NodesContentType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -364,6 +396,13 @@ const (
 
 func (e DatakitPluginNodesConfig10Type) ToPointer() *DatakitPluginNodesConfig10Type {
 	return &e
+}
+
+// DatakitPluginNodesConfig10TypeValues returns every known DatakitPluginNodesConfig10Type value in schema order.
+func DatakitPluginNodesConfig10TypeValues() []DatakitPluginNodesConfig10Type {
+	return []DatakitPluginNodesConfig10Type{
+		DatakitPluginNodesConfig10TypeProperty,
+	}
 }
 func (e *DatakitPluginNodesConfig10Type) UnmarshalJSON(data []byte) error {
 	var v string
@@ -476,6 +515,25 @@ const (
 
 func (e AllowedAlgorithms) ToPointer() *AllowedAlgorithms {
 	return &e
+}
+
+// AllowedAlgorithmsValues returns every known AllowedAlgorithms value in schema order.
+func AllowedAlgorithmsValues() []AllowedAlgorithms {
+	return []AllowedAlgorithms{
+		AllowedAlgorithmsEs256,
+		AllowedAlgorithmsEs384,
+		AllowedAlgorithmsEs512,
+		AllowedAlgorithmsEdDsa,
+		AllowedAlgorithmsHs256,
+		AllowedAlgorithmsHs384,
+		AllowedAlgorithmsHs512,
+		AllowedAlgorithmsPs256,
+		AllowedAlgorithmsPs384,
+		AllowedAlgorithmsPs512,
+		AllowedAlgorithmsRs256,
+		AllowedAlgorithmsRs384,
+		AllowedAlgorithmsRs512,
+	}
 }
 func (e *AllowedAlgorithms) UnmarshalJSON(data []byte) error {
 	var v string
@@ -595,6 +653,13 @@ const (
 
 func (e DatakitPluginNodesConfig9Type) ToPointer() *DatakitPluginNodesConfig9Type {
 	return &e
+}
+
+// DatakitPluginNodesConfig9TypeValues returns every known DatakitPluginNodesConfig9Type value in schema order.
+func DatakitPluginNodesConfig9TypeValues() []DatakitPluginNodesConfig9Type {
+	return []DatakitPluginNodesConfig9Type{
+		DatakitPluginNodesConfig9TypeJwtVerify,
+	}
 }
 func (e *DatakitPluginNodesConfig9Type) UnmarshalJSON(data []byte) error {
 	var v string
@@ -763,6 +828,25 @@ const (
 func (e NodesAlgorithm) ToPointer() *NodesAlgorithm {
 	return &e
 }
+
+// NodesAlgorithmValues returns every known NodesAlgorithm value in schema order.
+func NodesAlgorithmValues() []NodesAlgorithm {
+	return []NodesAlgorithm{
+		NodesAlgorithmEs256,
+		NodesAlgorithmEs384,
+		NodesAlgorithmEs512,
+		NodesAlgorithmEdDsa,
+		NodesAlgorithmHs256,
+		NodesAlgorithmHs384,
+		NodesAlgorithmHs512,
+		NodesAlgorithmPs256,
+		NodesAlgorithmPs384,
+		NodesAlgorithmPs512,
+		NodesAlgorithmRs256,
+		NodesAlgorithmRs384,
+		NodesAlgorithmRs512,
+	}
+}
 func (e *NodesAlgorithm) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -887,6 +971,13 @@ const (
 
 func (e DatakitPluginNodesConfig8Type) ToPointer() *DatakitPluginNodesConfig8Type {
 	return &e
+}
+
+// DatakitPluginNodesConfig8TypeValues returns every known DatakitPluginNodesConfig8Type value in schema order.
+func DatakitPluginNodesConfig8TypeValues() []DatakitPluginNodesConfig8Type {
+	return []DatakitPluginNodesConfig8Type{
+		DatakitPluginNodesConfig8TypeJwtSign,
+	}
 }
 func (e *DatakitPluginNodesConfig8Type) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1075,6 +1166,13 @@ const (
 func (e DatakitPluginNodesConfig7Type) ToPointer() *DatakitPluginNodesConfig7Type {
 	return &e
 }
+
+// DatakitPluginNodesConfig7TypeValues returns every known DatakitPluginNodesConfig7Type value in schema order.
+func DatakitPluginNodesConfig7TypeValues() []DatakitPluginNodesConfig7Type {
+	return []DatakitPluginNodesConfig7Type{
+		DatakitPluginNodesConfig7TypeJwtDecode,
+	}
+}
 func (e *DatakitPluginNodesConfig7Type) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1156,6 +1254,13 @@ const (
 
 func (e DatakitPluginNodesConfig6Type) ToPointer() *DatakitPluginNodesConfig6Type {
 	return &e
+}
+
+// DatakitPluginNodesConfig6TypeValues returns every known DatakitPluginNodesConfig6Type value in schema order.
+func DatakitPluginNodesConfig6TypeValues() []DatakitPluginNodesConfig6Type {
+	return []DatakitPluginNodesConfig6Type{
+		DatakitPluginNodesConfig6TypeJSONToXML,
+	}
 }
 func (e *DatakitPluginNodesConfig6Type) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1271,6 +1376,13 @@ const (
 
 func (e DatakitPluginNodesConfig5Type) ToPointer() *DatakitPluginNodesConfig5Type {
 	return &e
+}
+
+// DatakitPluginNodesConfig5TypeValues returns every known DatakitPluginNodesConfig5Type value in schema order.
+func DatakitPluginNodesConfig5TypeValues() []DatakitPluginNodesConfig5Type {
+	return []DatakitPluginNodesConfig5Type{
+		DatakitPluginNodesConfig5TypeJq,
+	}
 }
 func (e *DatakitPluginNodesConfig5Type) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1395,6 +1507,13 @@ const (
 
 func (e DatakitPluginNodesConfig4Type) ToPointer() *DatakitPluginNodesConfig4Type {
 	return &e
+}
+
+// DatakitPluginNodesConfig4TypeValues returns every known DatakitPluginNodesConfig4Type value in schema order.
+func DatakitPluginNodesConfig4TypeValues() []DatakitPluginNodesConfig4Type {
+	return []DatakitPluginNodesConfig4Type{
+		DatakitPluginNodesConfig4TypeExit,
+	}
 }
 func (e *DatakitPluginNodesConfig4Type) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1568,6 +1687,8 @@ func (n *NodesInputs) GetURL() *string {
 type DatakitPluginNodesOutputs struct {
 	// HTTP response body
 	Body *string `json:"body,omitempty"`
+	// The reason the call failed. `nil` on a normal response. Keys: `kind` (either `"transport"` or `"decode"`) and `message` (a human-readable, redacted reason).
+	Error *string `json:"error,omitempty"`
 	// HTTP response headers
 	Headers *string `json:"headers,omitempty"`
 	// The raw, non-decoded HTTP response body
@@ -1594,6 +1715,13 @@ func (d *DatakitPluginNodesOutputs) GetBody() *string {
 	return d.Body
 }
 
+func (d *DatakitPluginNodesOutputs) GetError() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Error
+}
+
 func (d *DatakitPluginNodesOutputs) GetHeaders() *string {
 	if d == nil {
 		return nil
@@ -1615,6 +1743,48 @@ func (d *DatakitPluginNodesOutputs) GetStatus() *string {
 	return d.Status
 }
 
+// Retry - Retries for a failed call. Every transport failure retries when `count` is above 0. A transport failure can happen after the upstream already processed the request, so a retry repeats it and can duplicate its side effects. Do not enable retries for a call that is not safe to repeat.
+type Retry struct {
+	// The number of extra attempts to make after the first attempt.
+	Count *int64 `json:"count,omitempty"`
+	// The wait, in seconds, before each extra attempt.
+	Interval *float64 `json:"interval,omitempty"`
+	// Response status codes that trigger a retry. Transport failures always retry when `count` is above 0, whatever this lists.
+	StatusCodes []string `json:"status_codes,omitempty"`
+}
+
+func (r Retry) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *Retry) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *Retry) GetCount() *int64 {
+	if r == nil {
+		return nil
+	}
+	return r.Count
+}
+
+func (r *Retry) GetInterval() *float64 {
+	if r == nil {
+		return nil
+	}
+	return r.Interval
+}
+
+func (r *Retry) GetStatusCodes() []string {
+	if r == nil {
+		return nil
+	}
+	return r.StatusCodes
+}
+
 type DatakitPluginNodesConfigType string
 
 const (
@@ -1623,6 +1793,13 @@ const (
 
 func (e DatakitPluginNodesConfigType) ToPointer() *DatakitPluginNodesConfigType {
 	return &e
+}
+
+// DatakitPluginNodesConfigTypeValues returns every known DatakitPluginNodesConfigType value in schema order.
+func DatakitPluginNodesConfigTypeValues() []DatakitPluginNodesConfigType {
+	return []DatakitPluginNodesConfigType{
+		DatakitPluginNodesConfigTypeCall,
+	}
 }
 func (e *DatakitPluginNodesConfigType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1640,6 +1817,8 @@ func (e *DatakitPluginNodesConfigType) UnmarshalJSON(data []byte) error {
 
 // Call - Make an external HTTP request
 type Call struct {
+	// Whether the node completes and continues the flow after a failed call, instead of stopping the flow with an error.
+	ContinueOnError *bool `json:"continue_on_error,omitempty"`
 	// call node input
 	Input *string `json:"input,omitempty"`
 	// call node inputs
@@ -1652,6 +1831,8 @@ type Call struct {
 	Output *string `json:"output,omitempty"`
 	// call node outputs
 	Outputs *DatakitPluginNodesOutputs `json:"outputs,omitempty"`
+	// Retries for a failed call. Every transport failure retries when `count` is above 0. A transport failure can happen after the upstream already processed the request, so a retry repeats it and can duplicate its side effects. Do not enable retries for a call that is not safe to repeat.
+	Retry *Retry `json:"retry,omitempty"`
 	// A string representing an SNI (server name indication) value for TLS.
 	SslServerName *string `json:"ssl_server_name,omitempty"`
 	// Whether to verify the TLS certificate when making HTTPS requests.
@@ -1672,6 +1853,13 @@ func (c *Call) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (c *Call) GetContinueOnError() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ContinueOnError
 }
 
 func (c *Call) GetInput() *string {
@@ -1714,6 +1902,13 @@ func (c *Call) GetOutputs() *DatakitPluginNodesOutputs {
 		return nil
 	}
 	return c.Outputs
+}
+
+func (c *Call) GetRetry() *Retry {
+	if c == nil {
+		return nil
+	}
+	return c.Retry
 }
 
 func (c *Call) GetSslServerName() *string {
@@ -1852,6 +2047,13 @@ const (
 
 func (e DatakitPluginNodesType) ToPointer() *DatakitPluginNodesType {
 	return &e
+}
+
+// DatakitPluginNodesTypeValues returns every known DatakitPluginNodesType value in schema order.
+func DatakitPluginNodesTypeValues() []DatakitPluginNodesType {
+	return []DatakitPluginNodesType{
+		DatakitPluginNodesTypeCache,
+	}
 }
 func (e *DatakitPluginNodesType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1992,6 +2194,13 @@ const (
 
 func (e NodesType) ToPointer() *NodesType {
 	return &e
+}
+
+// NodesTypeValues returns every known NodesType value in schema order.
+func NodesTypeValues() []NodesType {
+	return []NodesType{
+		NodesTypeBranch,
+	}
 }
 func (e *NodesType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2476,6 +2685,16 @@ const (
 func (e DatakitPluginAuthProvider) ToPointer() *DatakitPluginAuthProvider {
 	return &e
 }
+
+// DatakitPluginAuthProviderValues returns every known DatakitPluginAuthProvider value in schema order.
+func DatakitPluginAuthProviderValues() []DatakitPluginAuthProvider {
+	return []DatakitPluginAuthProvider{
+		DatakitPluginAuthProviderAws,
+		DatakitPluginAuthProviderAzure,
+		DatakitPluginAuthProviderGcp,
+		DatakitPluginAuthProviderOauth,
+	}
+}
 func (e *DatakitPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2508,6 +2727,15 @@ const (
 func (e DatakitPluginAuthMethod) ToPointer() *DatakitPluginAuthMethod {
 	return &e
 }
+
+// DatakitPluginAuthMethodValues returns every known DatakitPluginAuthMethod value in schema order.
+func DatakitPluginAuthMethodValues() []DatakitPluginAuthMethod {
+	return []DatakitPluginAuthMethod{
+		DatakitPluginAuthMethodClientSecretBasic,
+		DatakitPluginAuthMethodClientSecretJwt,
+		DatakitPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *DatakitPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2537,6 +2765,14 @@ const (
 func (e DatakitPluginClientSecretJwtAlg) ToPointer() *DatakitPluginClientSecretJwtAlg {
 	return &e
 }
+
+// DatakitPluginClientSecretJwtAlgValues returns every known DatakitPluginClientSecretJwtAlg value in schema order.
+func DatakitPluginClientSecretJwtAlgValues() []DatakitPluginClientSecretJwtAlg {
+	return []DatakitPluginClientSecretJwtAlg{
+		DatakitPluginClientSecretJwtAlgHs256,
+		DatakitPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *DatakitPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -2563,6 +2799,14 @@ const (
 
 func (e DatakitPluginGrantType) ToPointer() *DatakitPluginGrantType {
 	return &e
+}
+
+// DatakitPluginGrantTypeValues returns every known DatakitPluginGrantType value in schema order.
+func DatakitPluginGrantTypeValues() []DatakitPluginGrantType {
+	return []DatakitPluginGrantType{
+		DatakitPluginGrantTypeClientCredentials,
+		DatakitPluginGrantTypePassword,
+	}
 }
 func (e *DatakitPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2938,6 +3182,15 @@ const (
 func (e DatakitPluginSentinelRole) ToPointer() *DatakitPluginSentinelRole {
 	return &e
 }
+
+// DatakitPluginSentinelRoleValues returns every known DatakitPluginSentinelRole value in schema order.
+func DatakitPluginSentinelRoleValues() []DatakitPluginSentinelRole {
+	return []DatakitPluginSentinelRole{
+		DatakitPluginSentinelRoleAny,
+		DatakitPluginSentinelRoleMaster,
+		DatakitPluginSentinelRoleSlave,
+	}
+}
 func (e *DatakitPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3179,6 +3432,14 @@ const (
 func (e DatakitPluginStrategy) ToPointer() *DatakitPluginStrategy {
 	return &e
 }
+
+// DatakitPluginStrategyValues returns every known DatakitPluginStrategy value in schema order.
+func DatakitPluginStrategyValues() []DatakitPluginStrategy {
+	return []DatakitPluginStrategy{
+		DatakitPluginStrategyMemory,
+		DatakitPluginStrategyRedis,
+	}
+}
 func (e *DatakitPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3368,6 +3629,16 @@ const (
 
 func (e DatakitPluginProtocols) ToPointer() *DatakitPluginProtocols {
 	return &e
+}
+
+// DatakitPluginProtocolsValues returns every known DatakitPluginProtocols value in schema order.
+func DatakitPluginProtocolsValues() []DatakitPluginProtocols {
+	return []DatakitPluginProtocols{
+		DatakitPluginProtocolsGrpc,
+		DatakitPluginProtocolsGrpcs,
+		DatakitPluginProtocolsHTTP,
+		DatakitPluginProtocolsHTTPS,
+	}
 }
 func (e *DatakitPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

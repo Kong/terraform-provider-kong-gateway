@@ -156,6 +156,14 @@ const (
 func (e ContentType) ToPointer() *ContentType {
 	return &e
 }
+
+// ContentTypeValues returns every known ContentType value in schema order.
+func ContentTypeValues() []ContentType {
+	return []ContentType{
+		ContentTypeApplicationJSON,
+		ContentTypeApplicationJSONCharsetEqualUTF8,
+	}
+}
 func (e *ContentType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -183,6 +191,15 @@ const (
 
 func (e Method) ToPointer() *Method {
 	return &e
+}
+
+// MethodValues returns every known Method value in schema order.
+func MethodValues() []Method {
+	return []Method{
+		MethodPatch,
+		MethodPost,
+		MethodPut,
+	}
 }
 func (e *Method) UnmarshalJSON(data []byte) error {
 	var v string
@@ -212,6 +229,14 @@ const (
 
 func (e HTTPLogPluginConcurrencyLimit) ToPointer() *HTTPLogPluginConcurrencyLimit {
 	return &e
+}
+
+// HTTPLogPluginConcurrencyLimitValues returns every known HTTPLogPluginConcurrencyLimit value in schema order.
+func HTTPLogPluginConcurrencyLimitValues() []HTTPLogPluginConcurrencyLimit {
+	return []HTTPLogPluginConcurrencyLimit{
+		HTTPLogPluginConcurrencyLimitMinus1,
+		HTTPLogPluginConcurrencyLimitOne,
+	}
 }
 func (e *HTTPLogPluginConcurrencyLimit) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -504,6 +529,22 @@ const (
 
 func (e HTTPLogPluginProtocols) ToPointer() *HTTPLogPluginProtocols {
 	return &e
+}
+
+// HTTPLogPluginProtocolsValues returns every known HTTPLogPluginProtocols value in schema order.
+func HTTPLogPluginProtocolsValues() []HTTPLogPluginProtocols {
+	return []HTTPLogPluginProtocols{
+		HTTPLogPluginProtocolsGrpc,
+		HTTPLogPluginProtocolsGrpcs,
+		HTTPLogPluginProtocolsHTTP,
+		HTTPLogPluginProtocolsHTTPS,
+		HTTPLogPluginProtocolsTCP,
+		HTTPLogPluginProtocolsTLS,
+		HTTPLogPluginProtocolsTLSPassthrough,
+		HTTPLogPluginProtocolsUDP,
+		HTTPLogPluginProtocolsWs,
+		HTTPLogPluginProtocolsWss,
+	}
 }
 func (e *HTTPLogPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

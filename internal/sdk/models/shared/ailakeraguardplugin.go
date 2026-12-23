@@ -122,7 +122,7 @@ func (a *AiLakeraGuardPluginPartials) GetPath() *string {
 	return a.Path
 }
 
-// AiLakeraGuardPluginGuardingMode - The guardrail mode to use for the request
+// AiLakeraGuardPluginGuardingMode - The guardrail mode to use for the request.
 type AiLakeraGuardPluginGuardingMode string
 
 const (
@@ -133,6 +133,15 @@ const (
 
 func (e AiLakeraGuardPluginGuardingMode) ToPointer() *AiLakeraGuardPluginGuardingMode {
 	return &e
+}
+
+// AiLakeraGuardPluginGuardingModeValues returns every known AiLakeraGuardPluginGuardingMode value in schema order.
+func AiLakeraGuardPluginGuardingModeValues() []AiLakeraGuardPluginGuardingMode {
+	return []AiLakeraGuardPluginGuardingMode{
+		AiLakeraGuardPluginGuardingModeBoth,
+		AiLakeraGuardPluginGuardingModeInput,
+		AiLakeraGuardPluginGuardingModeOutput,
+	}
 }
 func (e *AiLakeraGuardPluginGuardingMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -152,6 +161,45 @@ func (e *AiLakeraGuardPluginGuardingMode) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// AiLakeraGuardPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiLakeraGuardPluginRejectionMode string
+
+const (
+	AiLakeraGuardPluginRejectionModeNone    AiLakeraGuardPluginRejectionMode = "none"
+	AiLakeraGuardPluginRejectionModeStealth AiLakeraGuardPluginRejectionMode = "stealth"
+	AiLakeraGuardPluginRejectionModeVerbose AiLakeraGuardPluginRejectionMode = "verbose"
+)
+
+func (e AiLakeraGuardPluginRejectionMode) ToPointer() *AiLakeraGuardPluginRejectionMode {
+	return &e
+}
+
+// AiLakeraGuardPluginRejectionModeValues returns every known AiLakeraGuardPluginRejectionMode value in schema order.
+func AiLakeraGuardPluginRejectionModeValues() []AiLakeraGuardPluginRejectionMode {
+	return []AiLakeraGuardPluginRejectionMode{
+		AiLakeraGuardPluginRejectionModeNone,
+		AiLakeraGuardPluginRejectionModeStealth,
+		AiLakeraGuardPluginRejectionModeVerbose,
+	}
+}
+func (e *AiLakeraGuardPluginRejectionMode) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "none":
+		fallthrough
+	case "stealth":
+		fallthrough
+	case "verbose":
+		*e = AiLakeraGuardPluginRejectionMode(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AiLakeraGuardPluginRejectionMode: %v", v)
+	}
+}
+
 // AiLakeraGuardPluginTextSource - Select where to pick the 'text' for the Lakera Guard request (when text/generation is selected).
 type AiLakeraGuardPluginTextSource string
 
@@ -163,6 +211,15 @@ const (
 
 func (e AiLakeraGuardPluginTextSource) ToPointer() *AiLakeraGuardPluginTextSource {
 	return &e
+}
+
+// AiLakeraGuardPluginTextSourceValues returns every known AiLakeraGuardPluginTextSource value in schema order.
+func AiLakeraGuardPluginTextSourceValues() []AiLakeraGuardPluginTextSource {
+	return []AiLakeraGuardPluginTextSource{
+		AiLakeraGuardPluginTextSourceConcatenateAllContent,
+		AiLakeraGuardPluginTextSourceConcatenateUserContent,
+		AiLakeraGuardPluginTextSourceLastMessage,
+	}
 }
 func (e *AiLakeraGuardPluginTextSource) UnmarshalJSON(data []byte) error {
 	var v string
@@ -185,7 +242,9 @@ func (e *AiLakeraGuardPluginTextSource) UnmarshalJSON(data []byte) error {
 type AiLakeraGuardPluginConfig struct {
 	// API key for the Lakera Guard subscription.
 	APIKey *string `json:"api_key,omitempty"`
-	// The guardrail mode to use for the request
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool `json:"continue_on_detection,omitempty"`
+	// The guardrail mode to use for the request.
 	GuardingMode *AiLakeraGuardPluginGuardingMode `json:"guarding_mode,omitempty"`
 	// The guard-operation URL of the Lakera Guard service. Defaults to the SaaS /v2/guard endpoint. It can be set to a locally hosted instance of Lakera Guard.
 	LakeraServiceURL *string `json:"lakera_service_url,omitempty"`
@@ -193,21 +252,23 @@ type AiLakeraGuardPluginConfig struct {
 	LogBlockedContent *bool `json:"log_blocked_content,omitempty"`
 	// Project ID to apply filters from. If null, it will use the subscription's default project.
 	ProjectID *string `json:"project_id,omitempty"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiLakeraGuardPluginRejectionMode `json:"rejection_mode,omitempty"`
 	// The message to return when a failure occurs on the request phase.
 	RequestFailureMessage *string `json:"request_failure_message,omitempty"`
-	// The amount of bytes receiving from upstream to be buffered before sending to the Lakera Guard service. This only applies to the response content guard.
+	// The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
 	ResponseBufferSize *float64 `json:"response_buffer_size,omitempty"`
 	// The message to return when a failure occurs on the response phase.
 	ResponseFailureMessage *string `json:"response_failure_message,omitempty"`
-	// Whether to reveal failure categories in the response to the caller. They will always be written to the gateway logs, even if set to false.
+	// Whether to reveal failure categories in the response to the caller.
 	RevealFailureCategories *bool `json:"reveal_failure_categories,omitempty"`
 	// Stop processing if an error occurs.
 	StopOnError *bool `json:"stop_on_error,omitempty"`
 	// Select where to pick the 'text' for the Lakera Guard request (when text/generation is selected).
 	TextSource *AiLakeraGuardPluginTextSource `json:"text_source,omitempty"`
-	// Connection timeout with the Lakera Guard service
+	// Connection timeout with the guardrail service.
 	Timeout *float64 `json:"timeout,omitempty"`
-	// Whether to verify the SSL certificate of the configured Lakera Guard endpoint.
+	// Whether to verify the SSL certificate of the guardrail service endpoint.
 	VerifySsl *bool `json:"verify_ssl,omitempty"`
 }
 
@@ -227,6 +288,13 @@ func (a *AiLakeraGuardPluginConfig) GetAPIKey() *string {
 		return nil
 	}
 	return a.APIKey
+}
+
+func (a *AiLakeraGuardPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiLakeraGuardPluginConfig) GetGuardingMode() *AiLakeraGuardPluginGuardingMode {
@@ -255,6 +323,13 @@ func (a *AiLakeraGuardPluginConfig) GetProjectID() *string {
 		return nil
 	}
 	return a.ProjectID
+}
+
+func (a *AiLakeraGuardPluginConfig) GetRejectionMode() *AiLakeraGuardPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiLakeraGuardPluginConfig) GetRequestFailureMessage() *string {
@@ -370,6 +445,16 @@ const (
 
 func (e AiLakeraGuardPluginProtocols) ToPointer() *AiLakeraGuardPluginProtocols {
 	return &e
+}
+
+// AiLakeraGuardPluginProtocolsValues returns every known AiLakeraGuardPluginProtocols value in schema order.
+func AiLakeraGuardPluginProtocolsValues() []AiLakeraGuardPluginProtocols {
+	return []AiLakeraGuardPluginProtocols{
+		AiLakeraGuardPluginProtocolsGrpc,
+		AiLakeraGuardPluginProtocolsGrpcs,
+		AiLakeraGuardPluginProtocolsHTTP,
+		AiLakeraGuardPluginProtocolsHTTPS,
+	}
 }
 func (e *AiLakeraGuardPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

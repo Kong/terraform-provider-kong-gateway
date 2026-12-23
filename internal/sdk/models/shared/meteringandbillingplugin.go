@@ -133,6 +133,14 @@ const (
 func (e Source) ToPointer() *Source {
 	return &e
 }
+
+// SourceValues returns every known Source value in schema order.
+func SourceValues() []Source {
+	return []Source{
+		SourceHeader,
+		SourceQuery,
+	}
+}
 func (e *Source) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -200,6 +208,14 @@ const (
 
 func (e MeteringAndBillingPluginConcurrencyLimit) ToPointer() *MeteringAndBillingPluginConcurrencyLimit {
 	return &e
+}
+
+// MeteringAndBillingPluginConcurrencyLimitValues returns every known MeteringAndBillingPluginConcurrencyLimit value in schema order.
+func MeteringAndBillingPluginConcurrencyLimitValues() []MeteringAndBillingPluginConcurrencyLimit {
+	return []MeteringAndBillingPluginConcurrencyLimit{
+		MeteringAndBillingPluginConcurrencyLimitMinus1,
+		MeteringAndBillingPluginConcurrencyLimitOne,
+	}
 }
 func (e *MeteringAndBillingPluginConcurrencyLimit) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -334,6 +350,16 @@ const (
 func (e MeteringAndBillingPluginLookUpValueIn) ToPointer() *MeteringAndBillingPluginLookUpValueIn {
 	return &e
 }
+
+// MeteringAndBillingPluginLookUpValueInValues returns every known MeteringAndBillingPluginLookUpValueIn value in schema order.
+func MeteringAndBillingPluginLookUpValueInValues() []MeteringAndBillingPluginLookUpValueIn {
+	return []MeteringAndBillingPluginLookUpValueIn{
+		MeteringAndBillingPluginLookUpValueInApplication,
+		MeteringAndBillingPluginLookUpValueInConsumer,
+		MeteringAndBillingPluginLookUpValueInHeader,
+		MeteringAndBillingPluginLookUpValueInQuery,
+	}
+}
 func (e *MeteringAndBillingPluginLookUpValueIn) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -407,8 +433,12 @@ type MeteringAndBillingPluginConfig struct {
 	SslVerify *bool `json:"ssl_verify,omitempty"`
 	// The subject identifies who gets billed for each request. Choose where the plugin should look for the customer identifier.
 	Subject *Subject `json:"subject,omitempty"`
+	// Overrides the billing subject computed from `subject` with a literal value for this request.
+	SubjectAdvanced *string `json:"subject_advanced,omitempty"`
 	// Maximum time in milliseconds to wait for a response from the ingest endpoint.
 	Timeout *float64 `json:"timeout,omitempty"`
+	// Send usage events through the data plane's `proxy_server` when `cluster_use_proxy` is enabled. Only an `http://` `proxy_server` is supported.
+	UseClusterProxy *bool `json:"use_cluster_proxy,omitempty"`
 }
 
 func (m MeteringAndBillingPluginConfig) MarshalJSON() ([]byte, error) {
@@ -492,11 +522,25 @@ func (m *MeteringAndBillingPluginConfig) GetSubject() *Subject {
 	return m.Subject
 }
 
+func (m *MeteringAndBillingPluginConfig) GetSubjectAdvanced() *string {
+	if m == nil {
+		return nil
+	}
+	return m.SubjectAdvanced
+}
+
 func (m *MeteringAndBillingPluginConfig) GetTimeout() *float64 {
 	if m == nil {
 		return nil
 	}
 	return m.Timeout
+}
+
+func (m *MeteringAndBillingPluginConfig) GetUseClusterProxy() *bool {
+	if m == nil {
+		return nil
+	}
+	return m.UseClusterProxy
 }
 
 // MeteringAndBillingPluginConsumer - If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.
@@ -522,6 +566,28 @@ func (m *MeteringAndBillingPluginConsumer) GetID() *string {
 	return m.ID
 }
 
+type MeteringAndBillingPluginExpressions struct {
+	SubjectAdvanced *string `json:"subject_advanced,omitempty"`
+}
+
+func (m MeteringAndBillingPluginExpressions) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MeteringAndBillingPluginExpressions) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *MeteringAndBillingPluginExpressions) GetSubjectAdvanced() *string {
+	if m == nil {
+		return nil
+	}
+	return m.SubjectAdvanced
+}
+
 // MeteringAndBillingPluginProtocols - A string representing a protocol, such as HTTP or HTTPS.
 type MeteringAndBillingPluginProtocols string
 
@@ -540,6 +606,22 @@ const (
 
 func (e MeteringAndBillingPluginProtocols) ToPointer() *MeteringAndBillingPluginProtocols {
 	return &e
+}
+
+// MeteringAndBillingPluginProtocolsValues returns every known MeteringAndBillingPluginProtocols value in schema order.
+func MeteringAndBillingPluginProtocolsValues() []MeteringAndBillingPluginProtocols {
+	return []MeteringAndBillingPluginProtocols{
+		MeteringAndBillingPluginProtocolsGrpc,
+		MeteringAndBillingPluginProtocolsGrpcs,
+		MeteringAndBillingPluginProtocolsHTTP,
+		MeteringAndBillingPluginProtocolsHTTPS,
+		MeteringAndBillingPluginProtocolsTCP,
+		MeteringAndBillingPluginProtocolsTLS,
+		MeteringAndBillingPluginProtocolsTLSPassthrough,
+		MeteringAndBillingPluginProtocolsUDP,
+		MeteringAndBillingPluginProtocolsWs,
+		MeteringAndBillingPluginProtocolsWss,
+	}
 }
 func (e *MeteringAndBillingPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
@@ -642,7 +724,8 @@ type MeteringAndBillingPlugin struct {
 	UpdatedAt *int64                         `json:"updated_at,omitempty"`
 	Config    MeteringAndBillingPluginConfig `json:"config"`
 	// If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.
-	Consumer *MeteringAndBillingPluginConsumer `json:"consumer,omitempty"`
+	Consumer    *MeteringAndBillingPluginConsumer    `json:"consumer,omitempty"`
+	Expressions *MeteringAndBillingPluginExpressions `json:"expressions,omitempty"`
 	// A set of strings representing protocols.
 	Protocols []MeteringAndBillingPluginProtocols `json:"protocols,omitempty"`
 	// If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.
@@ -741,6 +824,13 @@ func (m *MeteringAndBillingPlugin) GetConsumer() *MeteringAndBillingPluginConsum
 		return nil
 	}
 	return m.Consumer
+}
+
+func (m *MeteringAndBillingPlugin) GetExpressions() *MeteringAndBillingPluginExpressions {
+	if m == nil {
+		return nil
+	}
+	return m.Expressions
 }
 
 func (m *MeteringAndBillingPlugin) GetProtocols() []MeteringAndBillingPluginProtocols {

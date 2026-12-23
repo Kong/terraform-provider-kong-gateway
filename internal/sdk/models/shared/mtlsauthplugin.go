@@ -133,6 +133,14 @@ const (
 func (e MtlsAuthPluginAuthenticatedGroupBy) ToPointer() *MtlsAuthPluginAuthenticatedGroupBy {
 	return &e
 }
+
+// MtlsAuthPluginAuthenticatedGroupByValues returns every known MtlsAuthPluginAuthenticatedGroupBy value in schema order.
+func MtlsAuthPluginAuthenticatedGroupByValues() []MtlsAuthPluginAuthenticatedGroupBy {
+	return []MtlsAuthPluginAuthenticatedGroupBy{
+		MtlsAuthPluginAuthenticatedGroupByCn,
+		MtlsAuthPluginAuthenticatedGroupByDn,
+	}
+}
 func (e *MtlsAuthPluginAuthenticatedGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -158,6 +166,14 @@ const (
 
 func (e MtlsAuthPluginConsumerBy) ToPointer() *MtlsAuthPluginConsumerBy {
 	return &e
+}
+
+// MtlsAuthPluginConsumerByValues returns every known MtlsAuthPluginConsumerBy value in schema order.
+func MtlsAuthPluginConsumerByValues() []MtlsAuthPluginConsumerBy {
+	return []MtlsAuthPluginConsumerBy{
+		MtlsAuthPluginConsumerByCustomID,
+		MtlsAuthPluginConsumerByUsername,
+	}
 }
 func (e *MtlsAuthPluginConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -186,6 +202,15 @@ const (
 
 func (e MtlsAuthPluginRevocationCheckMode) ToPointer() *MtlsAuthPluginRevocationCheckMode {
 	return &e
+}
+
+// MtlsAuthPluginRevocationCheckModeValues returns every known MtlsAuthPluginRevocationCheckMode value in schema order.
+func MtlsAuthPluginRevocationCheckModeValues() []MtlsAuthPluginRevocationCheckMode {
+	return []MtlsAuthPluginRevocationCheckMode{
+		MtlsAuthPluginRevocationCheckModeIgnoreCaError,
+		MtlsAuthPluginRevocationCheckModeSkip,
+		MtlsAuthPluginRevocationCheckModeStrict,
+	}
 }
 func (e *MtlsAuthPluginRevocationCheckMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -394,6 +419,18 @@ const (
 
 func (e MtlsAuthPluginProtocols) ToPointer() *MtlsAuthPluginProtocols {
 	return &e
+}
+
+// MtlsAuthPluginProtocolsValues returns every known MtlsAuthPluginProtocols value in schema order.
+func MtlsAuthPluginProtocolsValues() []MtlsAuthPluginProtocols {
+	return []MtlsAuthPluginProtocols{
+		MtlsAuthPluginProtocolsGrpc,
+		MtlsAuthPluginProtocolsGrpcs,
+		MtlsAuthPluginProtocolsHTTP,
+		MtlsAuthPluginProtocolsHTTPS,
+		MtlsAuthPluginProtocolsWs,
+		MtlsAuthPluginProtocolsWss,
+	}
 }
 func (e *MtlsAuthPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -27,3 +27,14 @@ actions:
   - target: $["security"]
     update:
       - {}
+  # Openid Connect plugin config
+  - target: $["components"]["schemas"]["OpenidConnectPluginConfig"]["properties"]["config"]["properties"]
+    update:
+      credential_claim:
+        x-speakeasy-param-computed: true
+        description: 'The claim used to derive virtual credentials (e.g. to be consumed by the rate-limiting plugin), in case the consumer mapping is not used. If multiple values are set, it means the claim is inside a nested object of the token payload.'
+        type: array
+        items:
+          type: string
+        default:
+          - sub

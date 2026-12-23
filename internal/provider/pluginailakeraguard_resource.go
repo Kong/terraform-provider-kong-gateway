@@ -11,7 +11,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -79,6 +81,11 @@ func (r *PluginAiLakeraGuardResource) Schema(ctx context.Context, req resource.S
 						Optional:    true,
 						Description: `API key for the Lakera Guard subscription.`,
 					},
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `guarding_mode` + "`" + ` parameter.`,
+					},
 					"guarding_mode": schema.StringAttribute{
 						Computed:    true,
 						Optional:    true,
@@ -106,6 +113,18 @@ func (r *PluginAiLakeraGuardResource) Schema(ctx context.Context, req resource.S
 						Optional:    true,
 						Description: `Project ID to apply filters from. If null, it will use the subscription's default project.`,
 					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. must be one of ["none", "stealth", "verbose"]`,
+						Validators: []validator.String{
+							stringvalidator.OneOf(
+								"none",
+								"stealth",
+								"verbose",
+							),
+						},
+					},
 					"request_failure_message": schema.StringAttribute{
 						Computed:    true,
 						Optional:    true,
@@ -114,7 +133,7 @@ func (r *PluginAiLakeraGuardResource) Schema(ctx context.Context, req resource.S
 					"response_buffer_size": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `The amount of bytes receiving from upstream to be buffered before sending to the Lakera Guard service. This only applies to the response content guard.`,
+						Description: `The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.`,
 					},
 					"response_failure_message": schema.StringAttribute{
 						Computed:    true,
@@ -124,7 +143,7 @@ func (r *PluginAiLakeraGuardResource) Schema(ctx context.Context, req resource.S
 					"reveal_failure_categories": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Whether to reveal failure categories in the response to the caller. They will always be written to the gateway logs, even if set to false.`,
+						Description: `Whether to reveal failure categories in the response to the caller.`,
 					},
 					"stop_on_error": schema.BoolAttribute{
 						Computed:    true,
@@ -146,12 +165,12 @@ func (r *PluginAiLakeraGuardResource) Schema(ctx context.Context, req resource.S
 					"timeout": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Connection timeout with the Lakera Guard service`,
+						Description: `Connection timeout with the guardrail service.`,
 					},
 					"verify_ssl": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Whether to verify the SSL certificate of the configured Lakera Guard endpoint.`,
+						Description: `Whether to verify the SSL certificate of the guardrail service endpoint.`,
 					},
 				},
 			},
@@ -297,10 +316,13 @@ func (r *PluginAiLakeraGuardResource) Schema(ctx context.Context, req resource.S
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

@@ -19,9 +19,21 @@ resource "kong-gateway_plugin_tcp_log" "my_plugintcplog" {
     custom_fields_by_lua = {
       key = "value"
     }
-    host       = "...my_host..."
-    keepalive  = 5.51
-    port       = 64594
+    host      = "...my_host..."
+    keepalive = 5.51
+    port      = 64594
+    queue = {
+      breaker_cooldown     = 329558.56
+      concurrency_limit    = 1
+      failure_threshold    = 763013
+      initial_retry_delay  = 826390.2
+      max_batch_size       = 923504
+      max_bytes            = 3
+      max_coalescing_delay = 2514.22
+      max_entries          = 867982
+      max_retry_delay      = 747743.99
+      max_retry_time       = 7.29
+    }
     ssl_verify = false
     timeout    = 6.84
     tls        = false
@@ -92,7 +104,7 @@ resource "kong-gateway_plugin_tcp_log" "my_plugintcplog" {
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -106,10 +118,28 @@ Optional:
 
 - `custom_fields_by_lua` (Map of String) A list of key-value pairs, where the key is the name of a log field and the value is a chunk of Lua code, whose return value sets or replaces the log field value.
 - `keepalive` (Number) An optional value in milliseconds that defines how long an idle connection lives before being closed.
+- `queue` (Attributes) (see [below for nested schema](#nestedatt--config--queue))
 - `ssl_verify` (Boolean) When using TLS, this option enables verification of the certificate presented by the server.
 - `timeout` (Number) An optional timeout in milliseconds when sending data to the upstream server.
 - `tls` (Boolean) Indicates whether to perform a TLS handshake against the remote server.
 - `tls_sni` (String) An optional string that defines the SNI (Server Name Indication) hostname to send in the TLS handshake.
+
+<a id="nestedatt--config--queue"></a>
+### Nested Schema for `config.queue`
+
+Optional:
+
+- `breaker_cooldown` (Number) Time in seconds the circuit breaker stays open (fast-shedding entries) before it allows a single batch through to probe whether the destination has recovered.
+- `concurrency_limit` (Number) The number of of queue delivery timers. -1 indicates unlimited. must be one of [-1, 1]
+- `failure_threshold` (Number) Number of consecutive failed batches after which the queue opens its circuit breaker and drops entries instead of retrying. 0 disables the circuit breaker.
+- `initial_retry_delay` (Number) Time in seconds before the initial retry is made for a failing batch.
+- `max_batch_size` (Number) Maximum number of entries that can be processed at a time.
+- `max_bytes` (Number) Maximum number of bytes that can be waiting on a queue, requires string content.
+- `max_coalescing_delay` (Number) Maximum number of (fractional) seconds to elapse after the first entry was queued before the queue starts calling the handler.
+- `max_entries` (Number) Maximum number of entries that can be waiting on the queue.
+- `max_retry_delay` (Number) Maximum time in seconds between retries, caps exponential backoff.
+- `max_retry_time` (Number) Time in seconds before the queue gives up calling a failed handler for a batch.
+
 
 
 <a id="nestedatt--consumer"></a>

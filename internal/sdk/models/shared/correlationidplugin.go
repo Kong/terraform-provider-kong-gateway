@@ -134,6 +134,15 @@ const (
 func (e Generator) ToPointer() *Generator {
 	return &e
 }
+
+// GeneratorValues returns every known Generator value in schema order.
+func GeneratorValues() []Generator {
+	return []Generator{
+		GeneratorTracker,
+		GeneratorUUID,
+		GeneratorUUIDNumberCounter,
+	}
+}
 func (e *Generator) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -227,6 +236,16 @@ const (
 
 func (e CorrelationIDPluginProtocols) ToPointer() *CorrelationIDPluginProtocols {
 	return &e
+}
+
+// CorrelationIDPluginProtocolsValues returns every known CorrelationIDPluginProtocols value in schema order.
+func CorrelationIDPluginProtocolsValues() []CorrelationIDPluginProtocols {
+	return []CorrelationIDPluginProtocols{
+		CorrelationIDPluginProtocolsGrpc,
+		CorrelationIDPluginProtocolsGrpcs,
+		CorrelationIDPluginProtocolsHTTP,
+		CorrelationIDPluginProtocolsHTTPS,
+	}
 }
 func (e *CorrelationIDPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

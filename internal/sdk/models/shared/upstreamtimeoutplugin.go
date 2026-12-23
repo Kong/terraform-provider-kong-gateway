@@ -198,6 +198,16 @@ const (
 func (e UpstreamTimeoutPluginProtocols) ToPointer() *UpstreamTimeoutPluginProtocols {
 	return &e
 }
+
+// UpstreamTimeoutPluginProtocolsValues returns every known UpstreamTimeoutPluginProtocols value in schema order.
+func UpstreamTimeoutPluginProtocolsValues() []UpstreamTimeoutPluginProtocols {
+	return []UpstreamTimeoutPluginProtocols{
+		UpstreamTimeoutPluginProtocolsGrpc,
+		UpstreamTimeoutPluginProtocolsGrpcs,
+		UpstreamTimeoutPluginProtocolsHTTP,
+		UpstreamTimeoutPluginProtocolsHTTPS,
+	}
+}
 func (e *UpstreamTimeoutPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

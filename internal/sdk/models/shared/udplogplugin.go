@@ -214,6 +214,22 @@ const (
 func (e UDPLogPluginProtocols) ToPointer() *UDPLogPluginProtocols {
 	return &e
 }
+
+// UDPLogPluginProtocolsValues returns every known UDPLogPluginProtocols value in schema order.
+func UDPLogPluginProtocolsValues() []UDPLogPluginProtocols {
+	return []UDPLogPluginProtocols{
+		UDPLogPluginProtocolsGrpc,
+		UDPLogPluginProtocolsGrpcs,
+		UDPLogPluginProtocolsHTTP,
+		UDPLogPluginProtocolsHTTPS,
+		UDPLogPluginProtocolsTCP,
+		UDPLogPluginProtocolsTLS,
+		UDPLogPluginProtocolsTLSPassthrough,
+		UDPLogPluginProtocolsUDP,
+		UDPLogPluginProtocolsWs,
+		UDPLogPluginProtocolsWss,
+	}
+}
 func (e *UDPLogPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

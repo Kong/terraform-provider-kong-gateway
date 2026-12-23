@@ -132,6 +132,14 @@ const (
 func (e ClaimsToVerify) ToPointer() *ClaimsToVerify {
 	return &e
 }
+
+// ClaimsToVerifyValues returns every known ClaimsToVerify value in schema order.
+func ClaimsToVerifyValues() []ClaimsToVerify {
+	return []ClaimsToVerify{
+		ClaimsToVerifyExp,
+		ClaimsToVerifyNbf,
+	}
+}
 func (e *ClaimsToVerify) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -263,6 +271,16 @@ const (
 
 func (e JwtPluginProtocols) ToPointer() *JwtPluginProtocols {
 	return &e
+}
+
+// JwtPluginProtocolsValues returns every known JwtPluginProtocols value in schema order.
+func JwtPluginProtocolsValues() []JwtPluginProtocols {
+	return []JwtPluginProtocols{
+		JwtPluginProtocolsGrpc,
+		JwtPluginProtocolsGrpcs,
+		JwtPluginProtocolsHTTP,
+		JwtPluginProtocolsHTTPS,
+	}
 }
 func (e *JwtPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

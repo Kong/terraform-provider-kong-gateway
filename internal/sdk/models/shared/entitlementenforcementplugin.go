@@ -135,6 +135,16 @@ const (
 func (e LookUpValueIn) ToPointer() *LookUpValueIn {
 	return &e
 }
+
+// LookUpValueInValues returns every known LookUpValueIn value in schema order.
+func LookUpValueInValues() []LookUpValueIn {
+	return []LookUpValueIn{
+		LookUpValueInApplication,
+		LookUpValueInConsumer,
+		LookUpValueInHeader,
+		LookUpValueInQuery,
+	}
+}
 func (e *LookUpValueIn) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -199,6 +209,14 @@ const (
 func (e FailPolicy) ToPointer() *FailPolicy {
 	return &e
 }
+
+// FailPolicyValues returns every known FailPolicy value in schema order.
+func FailPolicyValues() []FailPolicy {
+	return []FailPolicy{
+		FailPolicyAllow,
+		FailPolicyBlock,
+	}
+}
 func (e *FailPolicy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -252,6 +270,16 @@ const (
 func (e EntitlementEnforcementPluginAuthProvider) ToPointer() *EntitlementEnforcementPluginAuthProvider {
 	return &e
 }
+
+// EntitlementEnforcementPluginAuthProviderValues returns every known EntitlementEnforcementPluginAuthProvider value in schema order.
+func EntitlementEnforcementPluginAuthProviderValues() []EntitlementEnforcementPluginAuthProvider {
+	return []EntitlementEnforcementPluginAuthProvider{
+		EntitlementEnforcementPluginAuthProviderAws,
+		EntitlementEnforcementPluginAuthProviderAzure,
+		EntitlementEnforcementPluginAuthProviderGcp,
+		EntitlementEnforcementPluginAuthProviderOauth,
+	}
+}
 func (e *EntitlementEnforcementPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -284,6 +312,15 @@ const (
 func (e EntitlementEnforcementPluginAuthMethod) ToPointer() *EntitlementEnforcementPluginAuthMethod {
 	return &e
 }
+
+// EntitlementEnforcementPluginAuthMethodValues returns every known EntitlementEnforcementPluginAuthMethod value in schema order.
+func EntitlementEnforcementPluginAuthMethodValues() []EntitlementEnforcementPluginAuthMethod {
+	return []EntitlementEnforcementPluginAuthMethod{
+		EntitlementEnforcementPluginAuthMethodClientSecretBasic,
+		EntitlementEnforcementPluginAuthMethodClientSecretJwt,
+		EntitlementEnforcementPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *EntitlementEnforcementPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -313,6 +350,14 @@ const (
 func (e EntitlementEnforcementPluginClientSecretJwtAlg) ToPointer() *EntitlementEnforcementPluginClientSecretJwtAlg {
 	return &e
 }
+
+// EntitlementEnforcementPluginClientSecretJwtAlgValues returns every known EntitlementEnforcementPluginClientSecretJwtAlg value in schema order.
+func EntitlementEnforcementPluginClientSecretJwtAlgValues() []EntitlementEnforcementPluginClientSecretJwtAlg {
+	return []EntitlementEnforcementPluginClientSecretJwtAlg{
+		EntitlementEnforcementPluginClientSecretJwtAlgHs256,
+		EntitlementEnforcementPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *EntitlementEnforcementPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -339,6 +384,14 @@ const (
 
 func (e EntitlementEnforcementPluginGrantType) ToPointer() *EntitlementEnforcementPluginGrantType {
 	return &e
+}
+
+// EntitlementEnforcementPluginGrantTypeValues returns every known EntitlementEnforcementPluginGrantType value in schema order.
+func EntitlementEnforcementPluginGrantTypeValues() []EntitlementEnforcementPluginGrantType {
+	return []EntitlementEnforcementPluginGrantType{
+		EntitlementEnforcementPluginGrantTypeClientCredentials,
+		EntitlementEnforcementPluginGrantTypePassword,
+	}
 }
 func (e *EntitlementEnforcementPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -713,6 +766,15 @@ const (
 
 func (e EntitlementEnforcementPluginSentinelRole) ToPointer() *EntitlementEnforcementPluginSentinelRole {
 	return &e
+}
+
+// EntitlementEnforcementPluginSentinelRoleValues returns every known EntitlementEnforcementPluginSentinelRole value in schema order.
+func EntitlementEnforcementPluginSentinelRoleValues() []EntitlementEnforcementPluginSentinelRole {
+	return []EntitlementEnforcementPluginSentinelRole{
+		EntitlementEnforcementPluginSentinelRoleAny,
+		EntitlementEnforcementPluginSentinelRoleMaster,
+		EntitlementEnforcementPluginSentinelRoleSlave,
+	}
 }
 func (e *EntitlementEnforcementPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1357,6 +1419,16 @@ const (
 
 func (e EntitlementEnforcementPluginProtocols) ToPointer() *EntitlementEnforcementPluginProtocols {
 	return &e
+}
+
+// EntitlementEnforcementPluginProtocolsValues returns every known EntitlementEnforcementPluginProtocols value in schema order.
+func EntitlementEnforcementPluginProtocolsValues() []EntitlementEnforcementPluginProtocols {
+	return []EntitlementEnforcementPluginProtocols{
+		EntitlementEnforcementPluginProtocolsGrpc,
+		EntitlementEnforcementPluginProtocolsGrpcs,
+		EntitlementEnforcementPluginProtocolsHTTP,
+		EntitlementEnforcementPluginProtocolsHTTPS,
+	}
 }
 func (e *EntitlementEnforcementPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

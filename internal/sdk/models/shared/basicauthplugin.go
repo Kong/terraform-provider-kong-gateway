@@ -135,6 +135,16 @@ const (
 func (e BasicAuthPluginAuthProvider) ToPointer() *BasicAuthPluginAuthProvider {
 	return &e
 }
+
+// BasicAuthPluginAuthProviderValues returns every known BasicAuthPluginAuthProvider value in schema order.
+func BasicAuthPluginAuthProviderValues() []BasicAuthPluginAuthProvider {
+	return []BasicAuthPluginAuthProvider{
+		BasicAuthPluginAuthProviderAws,
+		BasicAuthPluginAuthProviderAzure,
+		BasicAuthPluginAuthProviderGcp,
+		BasicAuthPluginAuthProviderOauth,
+	}
+}
 func (e *BasicAuthPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -167,6 +177,15 @@ const (
 func (e BasicAuthPluginAuthMethod) ToPointer() *BasicAuthPluginAuthMethod {
 	return &e
 }
+
+// BasicAuthPluginAuthMethodValues returns every known BasicAuthPluginAuthMethod value in schema order.
+func BasicAuthPluginAuthMethodValues() []BasicAuthPluginAuthMethod {
+	return []BasicAuthPluginAuthMethod{
+		BasicAuthPluginAuthMethodClientSecretBasic,
+		BasicAuthPluginAuthMethodClientSecretJwt,
+		BasicAuthPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *BasicAuthPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -196,6 +215,14 @@ const (
 func (e BasicAuthPluginClientSecretJwtAlg) ToPointer() *BasicAuthPluginClientSecretJwtAlg {
 	return &e
 }
+
+// BasicAuthPluginClientSecretJwtAlgValues returns every known BasicAuthPluginClientSecretJwtAlg value in schema order.
+func BasicAuthPluginClientSecretJwtAlgValues() []BasicAuthPluginClientSecretJwtAlg {
+	return []BasicAuthPluginClientSecretJwtAlg{
+		BasicAuthPluginClientSecretJwtAlgHs256,
+		BasicAuthPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *BasicAuthPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -222,6 +249,14 @@ const (
 
 func (e BasicAuthPluginGrantType) ToPointer() *BasicAuthPluginGrantType {
 	return &e
+}
+
+// BasicAuthPluginGrantTypeValues returns every known BasicAuthPluginGrantType value in schema order.
+func BasicAuthPluginGrantTypeValues() []BasicAuthPluginGrantType {
+	return []BasicAuthPluginGrantType{
+		BasicAuthPluginGrantTypeClientCredentials,
+		BasicAuthPluginGrantTypePassword,
+	}
 }
 func (e *BasicAuthPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -639,6 +674,16 @@ const (
 func (e BasicAuthPluginStrategy) ToPointer() *BasicAuthPluginStrategy {
 	return &e
 }
+
+// BasicAuthPluginStrategyValues returns every known BasicAuthPluginStrategy value in schema order.
+func BasicAuthPluginStrategyValues() []BasicAuthPluginStrategy {
+	return []BasicAuthPluginStrategy{
+		BasicAuthPluginStrategyCluster,
+		BasicAuthPluginStrategyMemory,
+		BasicAuthPluginStrategyOff,
+		BasicAuthPluginStrategyRedis,
+	}
+}
 func (e *BasicAuthPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -732,6 +777,789 @@ func (p *Principals) GetErrorOnMiss() *bool {
 	return p.ErrorOnMiss
 }
 
+// BasicAuthPluginConfigAuthProvider - Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+type BasicAuthPluginConfigAuthProvider string
+
+const (
+	BasicAuthPluginConfigAuthProviderAws   BasicAuthPluginConfigAuthProvider = "aws"
+	BasicAuthPluginConfigAuthProviderAzure BasicAuthPluginConfigAuthProvider = "azure"
+	BasicAuthPluginConfigAuthProviderGcp   BasicAuthPluginConfigAuthProvider = "gcp"
+	BasicAuthPluginConfigAuthProviderOauth BasicAuthPluginConfigAuthProvider = "oauth"
+)
+
+func (e BasicAuthPluginConfigAuthProvider) ToPointer() *BasicAuthPluginConfigAuthProvider {
+	return &e
+}
+
+// BasicAuthPluginConfigAuthProviderValues returns every known BasicAuthPluginConfigAuthProvider value in schema order.
+func BasicAuthPluginConfigAuthProviderValues() []BasicAuthPluginConfigAuthProvider {
+	return []BasicAuthPluginConfigAuthProvider{
+		BasicAuthPluginConfigAuthProviderAws,
+		BasicAuthPluginConfigAuthProviderAzure,
+		BasicAuthPluginConfigAuthProviderGcp,
+		BasicAuthPluginConfigAuthProviderOauth,
+	}
+}
+func (e *BasicAuthPluginConfigAuthProvider) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "aws":
+		fallthrough
+	case "azure":
+		fallthrough
+	case "gcp":
+		fallthrough
+	case "oauth":
+		*e = BasicAuthPluginConfigAuthProvider(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for BasicAuthPluginConfigAuthProvider: %v", v)
+	}
+}
+
+// BasicAuthPluginConfigAuthMethod - Client authentication method used against the token endpoint.
+type BasicAuthPluginConfigAuthMethod string
+
+const (
+	BasicAuthPluginConfigAuthMethodClientSecretBasic BasicAuthPluginConfigAuthMethod = "client_secret_basic"
+	BasicAuthPluginConfigAuthMethodClientSecretJwt   BasicAuthPluginConfigAuthMethod = "client_secret_jwt"
+	BasicAuthPluginConfigAuthMethodClientSecretPost  BasicAuthPluginConfigAuthMethod = "client_secret_post"
+)
+
+func (e BasicAuthPluginConfigAuthMethod) ToPointer() *BasicAuthPluginConfigAuthMethod {
+	return &e
+}
+
+// BasicAuthPluginConfigAuthMethodValues returns every known BasicAuthPluginConfigAuthMethod value in schema order.
+func BasicAuthPluginConfigAuthMethodValues() []BasicAuthPluginConfigAuthMethod {
+	return []BasicAuthPluginConfigAuthMethod{
+		BasicAuthPluginConfigAuthMethodClientSecretBasic,
+		BasicAuthPluginConfigAuthMethodClientSecretJwt,
+		BasicAuthPluginConfigAuthMethodClientSecretPost,
+	}
+}
+func (e *BasicAuthPluginConfigAuthMethod) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "client_secret_basic":
+		fallthrough
+	case "client_secret_jwt":
+		fallthrough
+	case "client_secret_post":
+		*e = BasicAuthPluginConfigAuthMethod(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for BasicAuthPluginConfigAuthMethod: %v", v)
+	}
+}
+
+// BasicAuthPluginConfigClientSecretJwtAlg - Signing algorithm used for `client_secret_jwt` client authentication.
+type BasicAuthPluginConfigClientSecretJwtAlg string
+
+const (
+	BasicAuthPluginConfigClientSecretJwtAlgHs256 BasicAuthPluginConfigClientSecretJwtAlg = "HS256"
+	BasicAuthPluginConfigClientSecretJwtAlgHs512 BasicAuthPluginConfigClientSecretJwtAlg = "HS512"
+)
+
+func (e BasicAuthPluginConfigClientSecretJwtAlg) ToPointer() *BasicAuthPluginConfigClientSecretJwtAlg {
+	return &e
+}
+
+// BasicAuthPluginConfigClientSecretJwtAlgValues returns every known BasicAuthPluginConfigClientSecretJwtAlg value in schema order.
+func BasicAuthPluginConfigClientSecretJwtAlgValues() []BasicAuthPluginConfigClientSecretJwtAlg {
+	return []BasicAuthPluginConfigClientSecretJwtAlg{
+		BasicAuthPluginConfigClientSecretJwtAlgHs256,
+		BasicAuthPluginConfigClientSecretJwtAlgHs512,
+	}
+}
+func (e *BasicAuthPluginConfigClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "HS256":
+		fallthrough
+	case "HS512":
+		*e = BasicAuthPluginConfigClientSecretJwtAlg(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for BasicAuthPluginConfigClientSecretJwtAlg: %v", v)
+	}
+}
+
+// BasicAuthPluginConfigGrantType - OAuth 2.0 grant type used to request access tokens.
+type BasicAuthPluginConfigGrantType string
+
+const (
+	BasicAuthPluginConfigGrantTypeClientCredentials BasicAuthPluginConfigGrantType = "client_credentials"
+	BasicAuthPluginConfigGrantTypePassword          BasicAuthPluginConfigGrantType = "password"
+)
+
+func (e BasicAuthPluginConfigGrantType) ToPointer() *BasicAuthPluginConfigGrantType {
+	return &e
+}
+
+// BasicAuthPluginConfigGrantTypeValues returns every known BasicAuthPluginConfigGrantType value in schema order.
+func BasicAuthPluginConfigGrantTypeValues() []BasicAuthPluginConfigGrantType {
+	return []BasicAuthPluginConfigGrantType{
+		BasicAuthPluginConfigGrantTypeClientCredentials,
+		BasicAuthPluginConfigGrantTypePassword,
+	}
+}
+func (e *BasicAuthPluginConfigGrantType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "client_credentials":
+		fallthrough
+	case "password":
+		*e = BasicAuthPluginConfigGrantType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for BasicAuthPluginConfigGrantType: %v", v)
+	}
+}
+
+// BasicAuthPluginConfigOauth - OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`.
+type BasicAuthPluginConfigOauth struct {
+	// Client authentication method used against the token endpoint.
+	AuthMethod *BasicAuthPluginConfigAuthMethod `json:"auth_method,omitempty"`
+	// OAuth 2.0 client ID.
+	ClientID *string `json:"client_id,omitempty"`
+	// OAuth 2.0 client secret.
+	ClientSecret *string `json:"client_secret,omitempty"`
+	// Signing algorithm used for `client_secret_jwt` client authentication.
+	ClientSecretJwtAlg *BasicAuthPluginConfigClientSecretJwtAlg `json:"client_secret_jwt_alg,omitempty"`
+	// OAuth 2.0 grant type used to request access tokens.
+	GrantType *BasicAuthPluginConfigGrantType `json:"grant_type,omitempty"`
+	// Resource owner password, used with the `password` grant type.
+	Password *string `json:"password,omitempty"`
+	// Static Redis ACL username sent with `AUTH <username> <token>`.
+	RedisUsername *string `json:"redis_username,omitempty"`
+	// JWT claim in the access token used to derive the Redis ACL username (for example, `oid` for Microsoft Entra ID).
+	RedisUsernameClaim *string `json:"redis_username_claim,omitempty"`
+	// OAuth 2.0 scopes to request.
+	Scopes []string `json:"scopes,omitempty"`
+	// Whether to verify the TLS certificate of the token endpoint.
+	SslVerify *bool `json:"ssl_verify,omitempty"`
+	// Timeout, in milliseconds, for requests to the token endpoint.
+	Timeout *int64 `json:"timeout,omitempty"`
+	// OAuth 2.0 token endpoint URL used to request access tokens.
+	TokenEndpoint *string `json:"token_endpoint,omitempty"`
+	// Additional HTTP headers to send with the token request.
+	TokenHeaders map[string]string `json:"token_headers,omitempty"`
+	// Additional POST body arguments to send with the token request.
+	TokenPostArgs map[string]string `json:"token_post_args,omitempty"`
+	// Resource owner username, used with the `password` grant type.
+	Username *string `json:"username,omitempty"`
+}
+
+func (b BasicAuthPluginConfigOauth) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BasicAuthPluginConfigOauth) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BasicAuthPluginConfigOauth) GetAuthMethod() *BasicAuthPluginConfigAuthMethod {
+	if b == nil {
+		return nil
+	}
+	return b.AuthMethod
+}
+
+func (b *BasicAuthPluginConfigOauth) GetClientID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ClientID
+}
+
+func (b *BasicAuthPluginConfigOauth) GetClientSecret() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ClientSecret
+}
+
+func (b *BasicAuthPluginConfigOauth) GetClientSecretJwtAlg() *BasicAuthPluginConfigClientSecretJwtAlg {
+	if b == nil {
+		return nil
+	}
+	return b.ClientSecretJwtAlg
+}
+
+func (b *BasicAuthPluginConfigOauth) GetGrantType() *BasicAuthPluginConfigGrantType {
+	if b == nil {
+		return nil
+	}
+	return b.GrantType
+}
+
+func (b *BasicAuthPluginConfigOauth) GetPassword() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Password
+}
+
+func (b *BasicAuthPluginConfigOauth) GetRedisUsername() *string {
+	if b == nil {
+		return nil
+	}
+	return b.RedisUsername
+}
+
+func (b *BasicAuthPluginConfigOauth) GetRedisUsernameClaim() *string {
+	if b == nil {
+		return nil
+	}
+	return b.RedisUsernameClaim
+}
+
+func (b *BasicAuthPluginConfigOauth) GetScopes() []string {
+	if b == nil {
+		return nil
+	}
+	return b.Scopes
+}
+
+func (b *BasicAuthPluginConfigOauth) GetSslVerify() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.SslVerify
+}
+
+func (b *BasicAuthPluginConfigOauth) GetTimeout() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.Timeout
+}
+
+func (b *BasicAuthPluginConfigOauth) GetTokenEndpoint() *string {
+	if b == nil {
+		return nil
+	}
+	return b.TokenEndpoint
+}
+
+func (b *BasicAuthPluginConfigOauth) GetTokenHeaders() map[string]string {
+	if b == nil {
+		return nil
+	}
+	return b.TokenHeaders
+}
+
+func (b *BasicAuthPluginConfigOauth) GetTokenPostArgs() map[string]string {
+	if b == nil {
+		return nil
+	}
+	return b.TokenPostArgs
+}
+
+func (b *BasicAuthPluginConfigOauth) GetUsername() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Username
+}
+
+// BasicAuthPluginConfigCloudAuthentication - Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+type BasicAuthPluginConfigCloudAuthentication struct {
+	// Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
+	AuthProvider *BasicAuthPluginConfigAuthProvider `json:"auth_provider,omitempty"`
+	// AWS Access Key ID to be used for authentication when `auth_provider` is set to `aws`.
+	AwsAccessKeyID *string `json:"aws_access_key_id,omitempty"`
+	// The ARN of the IAM role to assume for generating ElastiCache IAM authentication tokens.
+	AwsAssumeRoleArn *string `json:"aws_assume_role_arn,omitempty"`
+	// The name of the AWS Elasticache cluster when `auth_provider` is set to `aws`.
+	AwsCacheName *string `json:"aws_cache_name,omitempty"`
+	// This flag specifies whether the cluster is serverless when auth_provider is set to `aws`.
+	AwsIsServerless *bool `json:"aws_is_serverless,omitempty"`
+	// The region of the AWS ElastiCache cluster when `auth_provider` is set to `aws`.
+	AwsRegion *string `json:"aws_region,omitempty"`
+	// The session name for the temporary credentials when assuming the IAM role.
+	AwsRoleSessionName *string `json:"aws_role_session_name,omitempty"`
+	// AWS Secret Access Key to be used for authentication when `auth_provider` is set to `aws`.
+	AwsSecretAccessKey *string `json:"aws_secret_access_key,omitempty"`
+	// Azure Client ID to be used for authentication when `auth_provider` is set to `azure`.
+	AzureClientID *string `json:"azure_client_id,omitempty"`
+	// Azure Client Secret to be used for authentication when `auth_provider` is set to `azure`.
+	AzureClientSecret *string `json:"azure_client_secret,omitempty"`
+	// Azure Tenant ID to be used for authentication when `auth_provider` is set to `azure`.
+	AzureTenantID *string `json:"azure_tenant_id,omitempty"`
+	// GCP Service Account JSON to be used for authentication when `auth_provider` is set to `gcp`.
+	GcpServiceAccountJSON *string `json:"gcp_service_account_json,omitempty"`
+	// OAuth 2.0 client configuration used to authenticate to Redis when `auth_provider` is set to `oauth`.
+	Oauth *BasicAuthPluginConfigOauth `json:"oauth,omitempty"`
+}
+
+func (b BasicAuthPluginConfigCloudAuthentication) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAuthProvider() *BasicAuthPluginConfigAuthProvider {
+	if b == nil {
+		return nil
+	}
+	return b.AuthProvider
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAwsAccessKeyID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AwsAccessKeyID
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAwsAssumeRoleArn() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AwsAssumeRoleArn
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAwsCacheName() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AwsCacheName
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAwsIsServerless() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.AwsIsServerless
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAwsRegion() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AwsRegion
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAwsRoleSessionName() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AwsRoleSessionName
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAwsSecretAccessKey() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AwsSecretAccessKey
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAzureClientID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AzureClientID
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAzureClientSecret() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AzureClientSecret
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetAzureTenantID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AzureTenantID
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetGcpServiceAccountJSON() *string {
+	if b == nil {
+		return nil
+	}
+	return b.GcpServiceAccountJSON
+}
+
+func (b *BasicAuthPluginConfigCloudAuthentication) GetOauth() *BasicAuthPluginConfigOauth {
+	if b == nil {
+		return nil
+	}
+	return b.Oauth
+}
+
+type BasicAuthPluginClusterNodes struct {
+	// A string representing a host name, such as example.com.
+	IP *string `json:"ip,omitempty"`
+	// An integer representing a port number between 0 and 65535, inclusive.
+	Port *int64 `json:"port,omitempty"`
+}
+
+func (b BasicAuthPluginClusterNodes) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BasicAuthPluginClusterNodes) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BasicAuthPluginClusterNodes) GetIP() *string {
+	if b == nil {
+		return nil
+	}
+	return b.IP
+}
+
+func (b *BasicAuthPluginClusterNodes) GetPort() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.Port
+}
+
+type BasicAuthPluginSentinelNodes struct {
+	// A string representing a host name, such as example.com.
+	Host *string `json:"host,omitempty"`
+	// An integer representing a port number between 0 and 65535, inclusive.
+	Port *int64 `json:"port,omitempty"`
+}
+
+func (b BasicAuthPluginSentinelNodes) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BasicAuthPluginSentinelNodes) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BasicAuthPluginSentinelNodes) GetHost() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Host
+}
+
+func (b *BasicAuthPluginSentinelNodes) GetPort() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.Port
+}
+
+// BasicAuthPluginSentinelRole - Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+type BasicAuthPluginSentinelRole string
+
+const (
+	BasicAuthPluginSentinelRoleAny    BasicAuthPluginSentinelRole = "any"
+	BasicAuthPluginSentinelRoleMaster BasicAuthPluginSentinelRole = "master"
+	BasicAuthPluginSentinelRoleSlave  BasicAuthPluginSentinelRole = "slave"
+)
+
+func (e BasicAuthPluginSentinelRole) ToPointer() *BasicAuthPluginSentinelRole {
+	return &e
+}
+
+// BasicAuthPluginSentinelRoleValues returns every known BasicAuthPluginSentinelRole value in schema order.
+func BasicAuthPluginSentinelRoleValues() []BasicAuthPluginSentinelRole {
+	return []BasicAuthPluginSentinelRole{
+		BasicAuthPluginSentinelRoleAny,
+		BasicAuthPluginSentinelRoleMaster,
+		BasicAuthPluginSentinelRoleSlave,
+	}
+}
+func (e *BasicAuthPluginSentinelRole) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "any":
+		fallthrough
+	case "master":
+		fallthrough
+	case "slave":
+		*e = BasicAuthPluginSentinelRole(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for BasicAuthPluginSentinelRole: %v", v)
+	}
+}
+
+// BasicAuthPluginConfigRedis - The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.
+type BasicAuthPluginConfigRedis struct {
+	// Cloud auth related configs for connecting to a Cloud Provider's Redis instance.
+	CloudAuthentication *BasicAuthPluginConfigCloudAuthentication `json:"cloud_authentication,omitempty"`
+	// Maximum retry attempts for redirection.
+	ClusterMaxRedirections *int64 `json:"cluster_max_redirections,omitempty"`
+	// Cluster addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.
+	ClusterNodes []BasicAuthPluginClusterNodes `json:"cluster_nodes,omitempty"`
+	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+	ConnectTimeout *int64 `json:"connect_timeout,omitempty"`
+	// If the connection to Redis is proxied (e.g. Envoy), set it `true`. Set the `host` and `port` to point to the proxy address.
+	ConnectionIsProxied *bool `json:"connection_is_proxied,omitempty"`
+	// Database to use for the Redis connection when using the `redis` strategy
+	Database *int64 `json:"database,omitempty"`
+	// A string representing a host name, such as example.com.
+	Host *string `json:"host,omitempty"`
+	// Limits the total number of opened connections for a pool. If the connection pool is full, connection queues above the limit go into the backlog queue. If the backlog queue is full, subsequent connect operations fail and return `nil`. Queued operations (subject to set timeouts) resume once the number of connections in the pool is less than `keepalive_pool_size`. If latency is high or throughput is low, try increasing this value. Empirically, this value is larger than `keepalive_pool_size`.
+	KeepaliveBacklog *int64 `json:"keepalive_backlog,omitempty"`
+	// The size limit for every cosocket connection pool associated with every remote server, per worker process. If neither `keepalive_pool_size` nor `keepalive_backlog` is specified, no pool is created. If `keepalive_pool_size` isn't specified but `keepalive_backlog` is specified, then the pool uses the default value. Try to increase (e.g. 512) this value if latency is high or throughput is low.
+	KeepalivePoolSize *int64 `json:"keepalive_pool_size,omitempty"`
+	// Password to use for Redis connections. If undefined, no AUTH commands are sent to Redis.
+	Password *string `json:"password,omitempty"`
+	// An integer representing a port number between 0 and 65535, inclusive.
+	Port *int64 `json:"port,omitempty"`
+	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+	ReadTimeout *int64 `json:"read_timeout,omitempty"`
+	// An integer representing a timeout in milliseconds. Must be between 0 and 2^31-2.
+	SendTimeout *int64 `json:"send_timeout,omitempty"`
+	// Sentinel master to use for Redis connections. Defining this value implies using Redis Sentinel.
+	SentinelMaster *string `json:"sentinel_master,omitempty"`
+	// Sentinel node addresses to use for Redis connections when the `redis` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.
+	SentinelNodes []BasicAuthPluginSentinelNodes `json:"sentinel_nodes,omitempty"`
+	// Sentinel password to authenticate with a Redis Sentinel instance. If undefined, no AUTH commands are sent to Redis Sentinels.
+	SentinelPassword *string `json:"sentinel_password,omitempty"`
+	// Sentinel role to use for Redis connections when the `redis` strategy is defined. Defining this value implies using Redis Sentinel.
+	SentinelRole *BasicAuthPluginSentinelRole `json:"sentinel_role,omitempty"`
+	// Sentinel username to authenticate with a Redis Sentinel instance. If undefined, ACL authentication won't be performed. This requires Redis v6.2.0+.
+	SentinelUsername *string `json:"sentinel_username,omitempty"`
+	// A string representing an SNI (server name indication) value for TLS.
+	ServerName *string `json:"server_name,omitempty"`
+	// If set to true, uses SSL to connect to Redis.
+	Ssl *bool `json:"ssl,omitempty"`
+	// If set to true, verifies the validity of the server SSL certificate. If setting this parameter, also configure `lua_ssl_trusted_certificate` in `kong.conf` to specify the CA (or server) certificate used by your Redis server. You may also need to configure `lua_ssl_verify_depth` accordingly.
+	SslVerify *bool `json:"ssl_verify,omitempty"`
+	// Username to use for Redis connections. If undefined, ACL authentication won't be performed. This requires Redis v6.0.0+. To be compatible with Redis v5.x.y, you can set it to `default`.
+	Username *string `json:"username,omitempty"`
+}
+
+func (b BasicAuthPluginConfigRedis) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BasicAuthPluginConfigRedis) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BasicAuthPluginConfigRedis) GetCloudAuthentication() *BasicAuthPluginConfigCloudAuthentication {
+	if b == nil {
+		return nil
+	}
+	return b.CloudAuthentication
+}
+
+func (b *BasicAuthPluginConfigRedis) GetClusterMaxRedirections() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.ClusterMaxRedirections
+}
+
+func (b *BasicAuthPluginConfigRedis) GetClusterNodes() []BasicAuthPluginClusterNodes {
+	if b == nil {
+		return nil
+	}
+	return b.ClusterNodes
+}
+
+func (b *BasicAuthPluginConfigRedis) GetConnectTimeout() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.ConnectTimeout
+}
+
+func (b *BasicAuthPluginConfigRedis) GetConnectionIsProxied() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.ConnectionIsProxied
+}
+
+func (b *BasicAuthPluginConfigRedis) GetDatabase() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.Database
+}
+
+func (b *BasicAuthPluginConfigRedis) GetHost() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Host
+}
+
+func (b *BasicAuthPluginConfigRedis) GetKeepaliveBacklog() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.KeepaliveBacklog
+}
+
+func (b *BasicAuthPluginConfigRedis) GetKeepalivePoolSize() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.KeepalivePoolSize
+}
+
+func (b *BasicAuthPluginConfigRedis) GetPassword() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Password
+}
+
+func (b *BasicAuthPluginConfigRedis) GetPort() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.Port
+}
+
+func (b *BasicAuthPluginConfigRedis) GetReadTimeout() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.ReadTimeout
+}
+
+func (b *BasicAuthPluginConfigRedis) GetSendTimeout() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.SendTimeout
+}
+
+func (b *BasicAuthPluginConfigRedis) GetSentinelMaster() *string {
+	if b == nil {
+		return nil
+	}
+	return b.SentinelMaster
+}
+
+func (b *BasicAuthPluginConfigRedis) GetSentinelNodes() []BasicAuthPluginSentinelNodes {
+	if b == nil {
+		return nil
+	}
+	return b.SentinelNodes
+}
+
+func (b *BasicAuthPluginConfigRedis) GetSentinelPassword() *string {
+	if b == nil {
+		return nil
+	}
+	return b.SentinelPassword
+}
+
+func (b *BasicAuthPluginConfigRedis) GetSentinelRole() *BasicAuthPluginSentinelRole {
+	if b == nil {
+		return nil
+	}
+	return b.SentinelRole
+}
+
+func (b *BasicAuthPluginConfigRedis) GetSentinelUsername() *string {
+	if b == nil {
+		return nil
+	}
+	return b.SentinelUsername
+}
+
+func (b *BasicAuthPluginConfigRedis) GetServerName() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ServerName
+}
+
+func (b *BasicAuthPluginConfigRedis) GetSsl() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.Ssl
+}
+
+func (b *BasicAuthPluginConfigRedis) GetSslVerify() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.SslVerify
+}
+
+func (b *BasicAuthPluginConfigRedis) GetUsername() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Username
+}
+
+// PrincipalsCache - Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
+type PrincipalsCache struct {
+	// The secret key for the HMAC-SHA256 that names the entries in the shared principal cache. Use the same value on all plugin instances that share the cache. A Redis dump cannot be read back to credentials without this value. If you change the value, the shared cache starts empty.
+	Pepper *string `json:"pepper,omitempty"`
+	// The Redis connection for the shared principal cache. If you do not set it, each node uses only its own cache.
+	Redis *BasicAuthPluginConfigRedis `json:"redis,omitempty"`
+}
+
+func (p PrincipalsCache) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PrincipalsCache) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (p *PrincipalsCache) GetPepper() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Pepper
+}
+
+func (p *PrincipalsCache) GetRedis() *BasicAuthPluginConfigRedis {
+	if p == nil {
+		return nil
+	}
+	return p.Redis
+}
+
 type BasicAuthPluginConfig struct {
 	// An optional string (Consumer UUID or username) value to use as an "anonymous" consumer if authentication fails. If empty (default null), the request will fail with an authentication failure `4xx`. Please note that this value must refer to the Consumer `id` or `username` attribute, and **not** its `custom_id`.
 	Anonymous            *string               `json:"anonymous,omitempty"`
@@ -739,6 +1567,8 @@ type BasicAuthPluginConfig struct {
 	// An optional boolean value telling the plugin to show or hide the credential from the upstream service. If `true`, the plugin will strip the credential from the request (i.e. the `Authorization` header) before proxying it.
 	HideCredentials *bool       `json:"hide_credentials,omitempty"`
 	Principals      *Principals `json:"principals,omitempty"`
+	// Configuration for the shared Kong Identity principal cache. The shared cache lets gateway nodes use each other's Kong Identity answers.
+	PrincipalsCache *PrincipalsCache `json:"principals_cache,omitempty"`
 	// When authentication fails the plugin sends `WWW-Authenticate` header with `realm` attribute value.
 	Realm *string `json:"realm,omitempty"`
 }
@@ -782,6 +1612,13 @@ func (b *BasicAuthPluginConfig) GetPrincipals() *Principals {
 	return b.Principals
 }
 
+func (b *BasicAuthPluginConfig) GetPrincipalsCache() *PrincipalsCache {
+	if b == nil {
+		return nil
+	}
+	return b.PrincipalsCache
+}
+
 func (b *BasicAuthPluginConfig) GetRealm() *string {
 	if b == nil {
 		return nil
@@ -802,6 +1639,18 @@ const (
 
 func (e BasicAuthPluginProtocols) ToPointer() *BasicAuthPluginProtocols {
 	return &e
+}
+
+// BasicAuthPluginProtocolsValues returns every known BasicAuthPluginProtocols value in schema order.
+func BasicAuthPluginProtocolsValues() []BasicAuthPluginProtocols {
+	return []BasicAuthPluginProtocols{
+		BasicAuthPluginProtocolsGrpc,
+		BasicAuthPluginProtocolsGrpcs,
+		BasicAuthPluginProtocolsHTTP,
+		BasicAuthPluginProtocolsHTTPS,
+		BasicAuthPluginProtocolsWs,
+		BasicAuthPluginProtocolsWss,
+	}
 }
 func (e *BasicAuthPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

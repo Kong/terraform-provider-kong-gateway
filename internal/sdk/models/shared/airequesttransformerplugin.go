@@ -133,6 +133,14 @@ const (
 func (e AiRequestTransformerPluginParamLocation) ToPointer() *AiRequestTransformerPluginParamLocation {
 	return &e
 }
+
+// AiRequestTransformerPluginParamLocationValues returns every known AiRequestTransformerPluginParamLocation value in schema order.
+func AiRequestTransformerPluginParamLocationValues() []AiRequestTransformerPluginParamLocation {
+	return []AiRequestTransformerPluginParamLocation{
+		AiRequestTransformerPluginParamLocationBody,
+		AiRequestTransformerPluginParamLocationQuery,
+	}
+}
 func (e *AiRequestTransformerPluginParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -152,9 +160,9 @@ func (e *AiRequestTransformerPluginParamLocation) UnmarshalJSON(data []byte) err
 type AiRequestTransformerPluginAuth struct {
 	// If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
 	AllowOverride *bool `json:"allow_override,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
 	AwsAccessKeyID *string `json:"aws_access_key_id,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 	AwsSecretAccessKey *string `json:"aws_secret_access_key,omitempty"`
 	// If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 	AzureClientID *string `json:"azure_client_id,omitempty"`
@@ -478,6 +486,17 @@ const (
 func (e AiRequestTransformerPluginEmbeddingInputType) ToPointer() *AiRequestTransformerPluginEmbeddingInputType {
 	return &e
 }
+
+// AiRequestTransformerPluginEmbeddingInputTypeValues returns every known AiRequestTransformerPluginEmbeddingInputType value in schema order.
+func AiRequestTransformerPluginEmbeddingInputTypeValues() []AiRequestTransformerPluginEmbeddingInputType {
+	return []AiRequestTransformerPluginEmbeddingInputType{
+		AiRequestTransformerPluginEmbeddingInputTypeClassification,
+		AiRequestTransformerPluginEmbeddingInputTypeClustering,
+		AiRequestTransformerPluginEmbeddingInputTypeImage,
+		AiRequestTransformerPluginEmbeddingInputTypeSearchDocument,
+		AiRequestTransformerPluginEmbeddingInputTypeSearchQuery,
+	}
+}
 func (e *AiRequestTransformerPluginEmbeddingInputType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -712,6 +731,15 @@ const (
 func (e AiRequestTransformerPluginLlama2Format) ToPointer() *AiRequestTransformerPluginLlama2Format {
 	return &e
 }
+
+// AiRequestTransformerPluginLlama2FormatValues returns every known AiRequestTransformerPluginLlama2Format value in schema order.
+func AiRequestTransformerPluginLlama2FormatValues() []AiRequestTransformerPluginLlama2Format {
+	return []AiRequestTransformerPluginLlama2Format{
+		AiRequestTransformerPluginLlama2FormatOllama,
+		AiRequestTransformerPluginLlama2FormatOpenai,
+		AiRequestTransformerPluginLlama2FormatRaw,
+	}
+}
 func (e *AiRequestTransformerPluginLlama2Format) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -740,6 +768,14 @@ const (
 
 func (e AiRequestTransformerPluginMistralFormat) ToPointer() *AiRequestTransformerPluginMistralFormat {
 	return &e
+}
+
+// AiRequestTransformerPluginMistralFormatValues returns every known AiRequestTransformerPluginMistralFormat value in schema order.
+func AiRequestTransformerPluginMistralFormatValues() []AiRequestTransformerPluginMistralFormat {
+	return []AiRequestTransformerPluginMistralFormat{
+		AiRequestTransformerPluginMistralFormatOllama,
+		AiRequestTransformerPluginMistralFormatOpenai,
+	}
 }
 func (e *AiRequestTransformerPluginMistralFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1056,6 +1092,28 @@ const (
 func (e AiRequestTransformerPluginProvider) ToPointer() *AiRequestTransformerPluginProvider {
 	return &e
 }
+
+// AiRequestTransformerPluginProviderValues returns every known AiRequestTransformerPluginProvider value in schema order.
+func AiRequestTransformerPluginProviderValues() []AiRequestTransformerPluginProvider {
+	return []AiRequestTransformerPluginProvider{
+		AiRequestTransformerPluginProviderAnthropic,
+		AiRequestTransformerPluginProviderAzure,
+		AiRequestTransformerPluginProviderBedrock,
+		AiRequestTransformerPluginProviderCerebras,
+		AiRequestTransformerPluginProviderCohere,
+		AiRequestTransformerPluginProviderDashscope,
+		AiRequestTransformerPluginProviderDatabricks,
+		AiRequestTransformerPluginProviderDeepseek,
+		AiRequestTransformerPluginProviderGemini,
+		AiRequestTransformerPluginProviderHuggingface,
+		AiRequestTransformerPluginProviderLlama2,
+		AiRequestTransformerPluginProviderMistral,
+		AiRequestTransformerPluginProviderOllama,
+		AiRequestTransformerPluginProviderOpenai,
+		AiRequestTransformerPluginProviderVllm,
+		AiRequestTransformerPluginProviderXai,
+	}
+}
 func (e *AiRequestTransformerPluginProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1173,6 +1231,27 @@ const (
 
 func (e AiRequestTransformerPluginRouteType) ToPointer() *AiRequestTransformerPluginRouteType {
 	return &e
+}
+
+// AiRequestTransformerPluginRouteTypeValues returns every known AiRequestTransformerPluginRouteType value in schema order.
+func AiRequestTransformerPluginRouteTypeValues() []AiRequestTransformerPluginRouteType {
+	return []AiRequestTransformerPluginRouteType{
+		AiRequestTransformerPluginRouteTypeAudioV1AudioSpeech,
+		AiRequestTransformerPluginRouteTypeAudioV1AudioTranscriptions,
+		AiRequestTransformerPluginRouteTypeAudioV1AudioTranslations,
+		AiRequestTransformerPluginRouteTypeImageV1ImagesEdits,
+		AiRequestTransformerPluginRouteTypeImageV1ImagesGenerations,
+		AiRequestTransformerPluginRouteTypeLlmV1Assistants,
+		AiRequestTransformerPluginRouteTypeLlmV1Batches,
+		AiRequestTransformerPluginRouteTypeLlmV1Chat,
+		AiRequestTransformerPluginRouteTypeLlmV1Completions,
+		AiRequestTransformerPluginRouteTypeLlmV1Embeddings,
+		AiRequestTransformerPluginRouteTypeLlmV1Files,
+		AiRequestTransformerPluginRouteTypeLlmV1Responses,
+		AiRequestTransformerPluginRouteTypePreserve,
+		AiRequestTransformerPluginRouteTypeRealtimeV1Realtime,
+		AiRequestTransformerPluginRouteTypeVideoV1VideosGenerations,
+	}
 }
 func (e *AiRequestTransformerPluginRouteType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1427,6 +1506,16 @@ const (
 
 func (e AiRequestTransformerPluginProtocols) ToPointer() *AiRequestTransformerPluginProtocols {
 	return &e
+}
+
+// AiRequestTransformerPluginProtocolsValues returns every known AiRequestTransformerPluginProtocols value in schema order.
+func AiRequestTransformerPluginProtocolsValues() []AiRequestTransformerPluginProtocols {
+	return []AiRequestTransformerPluginProtocols{
+		AiRequestTransformerPluginProtocolsGrpc,
+		AiRequestTransformerPluginProtocolsGrpcs,
+		AiRequestTransformerPluginProtocolsHTTP,
+		AiRequestTransformerPluginProtocolsHTTPS,
+	}
 }
 func (e *AiRequestTransformerPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

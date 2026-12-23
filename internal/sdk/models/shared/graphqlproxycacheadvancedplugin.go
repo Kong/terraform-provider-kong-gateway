@@ -158,6 +158,16 @@ const (
 func (e GraphqlProxyCacheAdvancedPluginAuthProvider) ToPointer() *GraphqlProxyCacheAdvancedPluginAuthProvider {
 	return &e
 }
+
+// GraphqlProxyCacheAdvancedPluginAuthProviderValues returns every known GraphqlProxyCacheAdvancedPluginAuthProvider value in schema order.
+func GraphqlProxyCacheAdvancedPluginAuthProviderValues() []GraphqlProxyCacheAdvancedPluginAuthProvider {
+	return []GraphqlProxyCacheAdvancedPluginAuthProvider{
+		GraphqlProxyCacheAdvancedPluginAuthProviderAws,
+		GraphqlProxyCacheAdvancedPluginAuthProviderAzure,
+		GraphqlProxyCacheAdvancedPluginAuthProviderGcp,
+		GraphqlProxyCacheAdvancedPluginAuthProviderOauth,
+	}
+}
 func (e *GraphqlProxyCacheAdvancedPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -190,6 +200,15 @@ const (
 func (e GraphqlProxyCacheAdvancedPluginAuthMethod) ToPointer() *GraphqlProxyCacheAdvancedPluginAuthMethod {
 	return &e
 }
+
+// GraphqlProxyCacheAdvancedPluginAuthMethodValues returns every known GraphqlProxyCacheAdvancedPluginAuthMethod value in schema order.
+func GraphqlProxyCacheAdvancedPluginAuthMethodValues() []GraphqlProxyCacheAdvancedPluginAuthMethod {
+	return []GraphqlProxyCacheAdvancedPluginAuthMethod{
+		GraphqlProxyCacheAdvancedPluginAuthMethodClientSecretBasic,
+		GraphqlProxyCacheAdvancedPluginAuthMethodClientSecretJwt,
+		GraphqlProxyCacheAdvancedPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *GraphqlProxyCacheAdvancedPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -219,6 +238,14 @@ const (
 func (e GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg) ToPointer() *GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg {
 	return &e
 }
+
+// GraphqlProxyCacheAdvancedPluginClientSecretJwtAlgValues returns every known GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg value in schema order.
+func GraphqlProxyCacheAdvancedPluginClientSecretJwtAlgValues() []GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg {
+	return []GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg{
+		GraphqlProxyCacheAdvancedPluginClientSecretJwtAlgHs256,
+		GraphqlProxyCacheAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *GraphqlProxyCacheAdvancedPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -245,6 +272,14 @@ const (
 
 func (e GraphqlProxyCacheAdvancedPluginGrantType) ToPointer() *GraphqlProxyCacheAdvancedPluginGrantType {
 	return &e
+}
+
+// GraphqlProxyCacheAdvancedPluginGrantTypeValues returns every known GraphqlProxyCacheAdvancedPluginGrantType value in schema order.
+func GraphqlProxyCacheAdvancedPluginGrantTypeValues() []GraphqlProxyCacheAdvancedPluginGrantType {
+	return []GraphqlProxyCacheAdvancedPluginGrantType{
+		GraphqlProxyCacheAdvancedPluginGrantTypeClientCredentials,
+		GraphqlProxyCacheAdvancedPluginGrantTypePassword,
+	}
 }
 func (e *GraphqlProxyCacheAdvancedPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -620,6 +655,15 @@ const (
 func (e GraphqlProxyCacheAdvancedPluginSentinelRole) ToPointer() *GraphqlProxyCacheAdvancedPluginSentinelRole {
 	return &e
 }
+
+// GraphqlProxyCacheAdvancedPluginSentinelRoleValues returns every known GraphqlProxyCacheAdvancedPluginSentinelRole value in schema order.
+func GraphqlProxyCacheAdvancedPluginSentinelRoleValues() []GraphqlProxyCacheAdvancedPluginSentinelRole {
+	return []GraphqlProxyCacheAdvancedPluginSentinelRole{
+		GraphqlProxyCacheAdvancedPluginSentinelRoleAny,
+		GraphqlProxyCacheAdvancedPluginSentinelRoleMaster,
+		GraphqlProxyCacheAdvancedPluginSentinelRoleSlave,
+	}
+}
 func (e *GraphqlProxyCacheAdvancedPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -861,6 +905,14 @@ const (
 func (e GraphqlProxyCacheAdvancedPluginStrategy) ToPointer() *GraphqlProxyCacheAdvancedPluginStrategy {
 	return &e
 }
+
+// GraphqlProxyCacheAdvancedPluginStrategyValues returns every known GraphqlProxyCacheAdvancedPluginStrategy value in schema order.
+func GraphqlProxyCacheAdvancedPluginStrategyValues() []GraphqlProxyCacheAdvancedPluginStrategy {
+	return []GraphqlProxyCacheAdvancedPluginStrategy{
+		GraphqlProxyCacheAdvancedPluginStrategyMemory,
+		GraphqlProxyCacheAdvancedPluginStrategyRedis,
+	}
+}
 func (e *GraphqlProxyCacheAdvancedPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -880,10 +932,16 @@ func (e *GraphqlProxyCacheAdvancedPluginStrategy) UnmarshalJSON(data []byte) err
 type GraphqlProxyCacheAdvancedPluginConfig struct {
 	// Unhandled errors while trying to retrieve a cache entry (such as redis down) are resolved with `Bypass`, with the request going upstream.
 	BypassOnErr *bool `json:"bypass_on_err,omitempty"`
+	// When enabled, respect the Cache-Control behaviors defined in RFC7234.
+	CacheControl *bool `json:"cache_control,omitempty"`
 	// TTL in seconds of cache entities. Must be a value greater than 0.
-	CacheTTL *int64                                `json:"cache_ttl,omitempty"`
-	Memory   *Memory                               `json:"memory,omitempty"`
-	Redis    *GraphqlProxyCacheAdvancedPluginRedis `json:"redis,omitempty"`
+	CacheTTL *int64 `json:"cache_ttl,omitempty"`
+	// Upstream response content types considered cacheable. The plugin matches each specified value's type, subtype, and parameters exactly.
+	ContentType []string                              `json:"content_type,omitempty"`
+	Memory      *Memory                               `json:"memory,omitempty"`
+	Redis       *GraphqlProxyCacheAdvancedPluginRedis `json:"redis,omitempty"`
+	// Upstream response status code considered cacheable.
+	ResponseCode []int64 `json:"response_code,omitempty"`
 	// The backing data store in which to hold cached entities. Accepted value is `memory`.
 	Strategy *GraphqlProxyCacheAdvancedPluginStrategy `json:"strategy,omitempty"`
 	// Relevant headers considered for the cache key. If undefined, none of the headers are taken into consideration.
@@ -908,11 +966,25 @@ func (g *GraphqlProxyCacheAdvancedPluginConfig) GetBypassOnErr() *bool {
 	return g.BypassOnErr
 }
 
+func (g *GraphqlProxyCacheAdvancedPluginConfig) GetCacheControl() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.CacheControl
+}
+
 func (g *GraphqlProxyCacheAdvancedPluginConfig) GetCacheTTL() *int64 {
 	if g == nil {
 		return nil
 	}
 	return g.CacheTTL
+}
+
+func (g *GraphqlProxyCacheAdvancedPluginConfig) GetContentType() []string {
+	if g == nil {
+		return nil
+	}
+	return g.ContentType
 }
 
 func (g *GraphqlProxyCacheAdvancedPluginConfig) GetMemory() *Memory {
@@ -927,6 +999,13 @@ func (g *GraphqlProxyCacheAdvancedPluginConfig) GetRedis() *GraphqlProxyCacheAdv
 		return nil
 	}
 	return g.Redis
+}
+
+func (g *GraphqlProxyCacheAdvancedPluginConfig) GetResponseCode() []int64 {
+	if g == nil {
+		return nil
+	}
+	return g.ResponseCode
 }
 
 func (g *GraphqlProxyCacheAdvancedPluginConfig) GetStrategy() *GraphqlProxyCacheAdvancedPluginStrategy {
@@ -977,6 +1056,16 @@ const (
 
 func (e GraphqlProxyCacheAdvancedPluginProtocols) ToPointer() *GraphqlProxyCacheAdvancedPluginProtocols {
 	return &e
+}
+
+// GraphqlProxyCacheAdvancedPluginProtocolsValues returns every known GraphqlProxyCacheAdvancedPluginProtocols value in schema order.
+func GraphqlProxyCacheAdvancedPluginProtocolsValues() []GraphqlProxyCacheAdvancedPluginProtocols {
+	return []GraphqlProxyCacheAdvancedPluginProtocols{
+		GraphqlProxyCacheAdvancedPluginProtocolsGrpc,
+		GraphqlProxyCacheAdvancedPluginProtocolsGrpcs,
+		GraphqlProxyCacheAdvancedPluginProtocolsHTTP,
+		GraphqlProxyCacheAdvancedPluginProtocolsHTTPS,
+	}
 }
 func (e *GraphqlProxyCacheAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

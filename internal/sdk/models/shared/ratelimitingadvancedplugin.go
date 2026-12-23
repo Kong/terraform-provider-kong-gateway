@@ -139,6 +139,21 @@ const (
 func (e CompoundIdentifier) ToPointer() *CompoundIdentifier {
 	return &e
 }
+
+// CompoundIdentifierValues returns every known CompoundIdentifier value in schema order.
+func CompoundIdentifierValues() []CompoundIdentifier {
+	return []CompoundIdentifier{
+		CompoundIdentifierConsumer,
+		CompoundIdentifierConsumerGroup,
+		CompoundIdentifierCredential,
+		CompoundIdentifierHeader,
+		CompoundIdentifierIP,
+		CompoundIdentifierPath,
+		CompoundIdentifierPrincipal,
+		CompoundIdentifierRoute,
+		CompoundIdentifierService,
+	}
+}
 func (e *CompoundIdentifier) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -181,6 +196,15 @@ const (
 func (e CounterKey) ToPointer() *CounterKey {
 	return &e
 }
+
+// CounterKeyValues returns every known CounterKey value in schema order.
+func CounterKeyValues() []CounterKey {
+	return []CounterKey{
+		CounterKeyConsumerCustomID,
+		CounterKeyConsumerID,
+		CounterKeyConsumerUsername,
+	}
+}
 func (e *CounterKey) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -217,6 +241,21 @@ const (
 func (e RateLimitingAdvancedPluginIdentifier) ToPointer() *RateLimitingAdvancedPluginIdentifier {
 	return &e
 }
+
+// RateLimitingAdvancedPluginIdentifierValues returns every known RateLimitingAdvancedPluginIdentifier value in schema order.
+func RateLimitingAdvancedPluginIdentifierValues() []RateLimitingAdvancedPluginIdentifier {
+	return []RateLimitingAdvancedPluginIdentifier{
+		RateLimitingAdvancedPluginIdentifierConsumer,
+		RateLimitingAdvancedPluginIdentifierConsumerGroup,
+		RateLimitingAdvancedPluginIdentifierCredential,
+		RateLimitingAdvancedPluginIdentifierHeader,
+		RateLimitingAdvancedPluginIdentifierIP,
+		RateLimitingAdvancedPluginIdentifierPath,
+		RateLimitingAdvancedPluginIdentifierPrincipal,
+		RateLimitingAdvancedPluginIdentifierRoute,
+		RateLimitingAdvancedPluginIdentifierService,
+	}
+}
 func (e *RateLimitingAdvancedPluginIdentifier) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -247,6 +286,49 @@ func (e *RateLimitingAdvancedPluginIdentifier) UnmarshalJSON(data []byte) error 
 	}
 }
 
+// MissingIdentifierBehavior - What to do when `identifier` cannot resolve a value for the request. `ip` falls back to the client IP address. `reject` responds with `403 Forbidden` and does not count the request. `skip` lets the request through without counting it. `fixed_key` counts the request under one shared, fixed key.
+type MissingIdentifierBehavior string
+
+const (
+	MissingIdentifierBehaviorFixedKey MissingIdentifierBehavior = "fixed_key"
+	MissingIdentifierBehaviorIP       MissingIdentifierBehavior = "ip"
+	MissingIdentifierBehaviorReject   MissingIdentifierBehavior = "reject"
+	MissingIdentifierBehaviorSkip     MissingIdentifierBehavior = "skip"
+)
+
+func (e MissingIdentifierBehavior) ToPointer() *MissingIdentifierBehavior {
+	return &e
+}
+
+// MissingIdentifierBehaviorValues returns every known MissingIdentifierBehavior value in schema order.
+func MissingIdentifierBehaviorValues() []MissingIdentifierBehavior {
+	return []MissingIdentifierBehavior{
+		MissingIdentifierBehaviorFixedKey,
+		MissingIdentifierBehaviorIP,
+		MissingIdentifierBehaviorReject,
+		MissingIdentifierBehaviorSkip,
+	}
+}
+func (e *MissingIdentifierBehavior) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "fixed_key":
+		fallthrough
+	case "ip":
+		fallthrough
+	case "reject":
+		fallthrough
+	case "skip":
+		*e = MissingIdentifierBehavior(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for MissingIdentifierBehavior: %v", v)
+	}
+}
+
 // RateLimitingAdvancedPluginAuthProvider - Auth providers to be used to authenticate to a Cloud Provider's Redis instance.
 type RateLimitingAdvancedPluginAuthProvider string
 
@@ -259,6 +341,16 @@ const (
 
 func (e RateLimitingAdvancedPluginAuthProvider) ToPointer() *RateLimitingAdvancedPluginAuthProvider {
 	return &e
+}
+
+// RateLimitingAdvancedPluginAuthProviderValues returns every known RateLimitingAdvancedPluginAuthProvider value in schema order.
+func RateLimitingAdvancedPluginAuthProviderValues() []RateLimitingAdvancedPluginAuthProvider {
+	return []RateLimitingAdvancedPluginAuthProvider{
+		RateLimitingAdvancedPluginAuthProviderAws,
+		RateLimitingAdvancedPluginAuthProviderAzure,
+		RateLimitingAdvancedPluginAuthProviderGcp,
+		RateLimitingAdvancedPluginAuthProviderOauth,
+	}
 }
 func (e *RateLimitingAdvancedPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
@@ -292,6 +384,15 @@ const (
 func (e RateLimitingAdvancedPluginAuthMethod) ToPointer() *RateLimitingAdvancedPluginAuthMethod {
 	return &e
 }
+
+// RateLimitingAdvancedPluginAuthMethodValues returns every known RateLimitingAdvancedPluginAuthMethod value in schema order.
+func RateLimitingAdvancedPluginAuthMethodValues() []RateLimitingAdvancedPluginAuthMethod {
+	return []RateLimitingAdvancedPluginAuthMethod{
+		RateLimitingAdvancedPluginAuthMethodClientSecretBasic,
+		RateLimitingAdvancedPluginAuthMethodClientSecretJwt,
+		RateLimitingAdvancedPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *RateLimitingAdvancedPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -321,6 +422,14 @@ const (
 func (e RateLimitingAdvancedPluginClientSecretJwtAlg) ToPointer() *RateLimitingAdvancedPluginClientSecretJwtAlg {
 	return &e
 }
+
+// RateLimitingAdvancedPluginClientSecretJwtAlgValues returns every known RateLimitingAdvancedPluginClientSecretJwtAlg value in schema order.
+func RateLimitingAdvancedPluginClientSecretJwtAlgValues() []RateLimitingAdvancedPluginClientSecretJwtAlg {
+	return []RateLimitingAdvancedPluginClientSecretJwtAlg{
+		RateLimitingAdvancedPluginClientSecretJwtAlgHs256,
+		RateLimitingAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *RateLimitingAdvancedPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -347,6 +456,14 @@ const (
 
 func (e RateLimitingAdvancedPluginGrantType) ToPointer() *RateLimitingAdvancedPluginGrantType {
 	return &e
+}
+
+// RateLimitingAdvancedPluginGrantTypeValues returns every known RateLimitingAdvancedPluginGrantType value in schema order.
+func RateLimitingAdvancedPluginGrantTypeValues() []RateLimitingAdvancedPluginGrantType {
+	return []RateLimitingAdvancedPluginGrantType{
+		RateLimitingAdvancedPluginGrantTypeClientCredentials,
+		RateLimitingAdvancedPluginGrantTypePassword,
+	}
 }
 func (e *RateLimitingAdvancedPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -688,6 +805,13 @@ const (
 func (e RedisProxyType) ToPointer() *RedisProxyType {
 	return &e
 }
+
+// RedisProxyTypeValues returns every known RedisProxyType value in schema order.
+func RedisProxyTypeValues() []RedisProxyType {
+	return []RedisProxyType{
+		RedisProxyTypeEnvoyV131,
+	}
+}
 func (e *RedisProxyType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -745,6 +869,15 @@ const (
 
 func (e RateLimitingAdvancedPluginSentinelRole) ToPointer() *RateLimitingAdvancedPluginSentinelRole {
 	return &e
+}
+
+// RateLimitingAdvancedPluginSentinelRoleValues returns every known RateLimitingAdvancedPluginSentinelRole value in schema order.
+func RateLimitingAdvancedPluginSentinelRoleValues() []RateLimitingAdvancedPluginSentinelRole {
+	return []RateLimitingAdvancedPluginSentinelRole{
+		RateLimitingAdvancedPluginSentinelRoleAny,
+		RateLimitingAdvancedPluginSentinelRoleMaster,
+		RateLimitingAdvancedPluginSentinelRoleSlave,
+	}
 }
 func (e *RateLimitingAdvancedPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
@@ -997,6 +1130,15 @@ const (
 func (e RateLimitingAdvancedPluginStrategy) ToPointer() *RateLimitingAdvancedPluginStrategy {
 	return &e
 }
+
+// RateLimitingAdvancedPluginStrategyValues returns every known RateLimitingAdvancedPluginStrategy value in schema order.
+func RateLimitingAdvancedPluginStrategyValues() []RateLimitingAdvancedPluginStrategy {
+	return []RateLimitingAdvancedPluginStrategy{
+		RateLimitingAdvancedPluginStrategyCluster,
+		RateLimitingAdvancedPluginStrategyLocal,
+		RateLimitingAdvancedPluginStrategyRedis,
+	}
+}
 func (e *RateLimitingAdvancedPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1076,6 +1218,14 @@ const (
 func (e RateLimitingAdvancedPluginWindowType) ToPointer() *RateLimitingAdvancedPluginWindowType {
 	return &e
 }
+
+// RateLimitingAdvancedPluginWindowTypeValues returns every known RateLimitingAdvancedPluginWindowType value in schema order.
+func RateLimitingAdvancedPluginWindowTypeValues() []RateLimitingAdvancedPluginWindowType {
+	return []RateLimitingAdvancedPluginWindowType{
+		RateLimitingAdvancedPluginWindowTypeFixed,
+		RateLimitingAdvancedPluginWindowTypeSliding,
+	}
+}
 func (e *RateLimitingAdvancedPluginWindowType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1103,7 +1253,7 @@ type RateLimitingAdvancedPluginConfig struct {
 	CustomKey *string `json:"custom_key,omitempty"`
 	// The shared dictionary where counters are stored. When the plugin is configured to synchronize counter data externally (that is `config.strategy` is `cluster` or `redis` and `config.sync_rate` isn't `-1`), this dictionary serves as a buffer to populate counters in the data store on each synchronization cycle.
 	DictionaryName *string `json:"dictionary_name,omitempty"`
-	// If set to `true`, this doesn't count denied requests (status = `429`). If set to `false`, all requests, including denied ones, are counted. This parameter only affects the `sliding` window_type.
+	// If set to `true`, the counters incremented by this instance are rolled back if the request ends up with being denied (by itself or by another instance). If set to `false`, the counters incremented by this instance are not rolled back on denial.
 	DisablePenalty *bool `json:"disable_penalty,omitempty"`
 	// Determines if consumer groups are allowed to override the rate limiting settings for the given Route or Service. Flipping `enforce_consumer_groups` from `true` to `false` disables the group override, but does not clear the list of consumer groups. You can then flip `enforce_consumer_groups` to `true` to re-enforce the groups.
 	EnforceConsumerGroups *bool `json:"enforce_consumer_groups,omitempty"`
@@ -1121,6 +1271,8 @@ type RateLimitingAdvancedPluginConfig struct {
 	Limit []float64 `json:"limit"`
 	// The shared dictionary where concurrency control locks are stored. The default shared dictionary is `kong_locks`. The shared dictionary should be declare in nginx-kong.conf.
 	LockDictionaryName *string `json:"lock_dictionary_name,omitempty"`
+	// What to do when `identifier` cannot resolve a value for the request. `ip` falls back to the client IP address. `reject` responds with `403 Forbidden` and does not count the request. `skip` lets the request through without counting it. `fixed_key` counts the request under one shared, fixed key.
+	MissingIdentifierBehavior *MissingIdentifierBehavior `json:"missing_identifier_behavior,omitempty"`
 	// Specifies the rate-limiting namespace for this plugin instance. A namespace acts as a logical grouping for configuration and counter data used by the rate-limiting algorithm. Namespaces define how and where counter data is stored and synchronized. When multiple plugin instances share the same namespace, they also share the same rate-limiting counters and synchronization configuration. Conversely, using different namespaces ensures that each plugin instance maintains its own independent counters.
 	Namespace *string `json:"namespace,omitempty"`
 	// A string representing a URL path, such as /path/to/resource. Must start with a forward slash (/) and must not contain empty segments (i.e., two consecutive forward slashes).
@@ -1246,6 +1398,13 @@ func (r *RateLimitingAdvancedPluginConfig) GetLockDictionaryName() *string {
 		return nil
 	}
 	return r.LockDictionaryName
+}
+
+func (r *RateLimitingAdvancedPluginConfig) GetMissingIdentifierBehavior() *MissingIdentifierBehavior {
+	if r == nil {
+		return nil
+	}
+	return r.MissingIdentifierBehavior
 }
 
 func (r *RateLimitingAdvancedPluginConfig) GetNamespace() *string {
@@ -1398,6 +1557,16 @@ const (
 
 func (e RateLimitingAdvancedPluginProtocols) ToPointer() *RateLimitingAdvancedPluginProtocols {
 	return &e
+}
+
+// RateLimitingAdvancedPluginProtocolsValues returns every known RateLimitingAdvancedPluginProtocols value in schema order.
+func RateLimitingAdvancedPluginProtocolsValues() []RateLimitingAdvancedPluginProtocols {
+	return []RateLimitingAdvancedPluginProtocols{
+		RateLimitingAdvancedPluginProtocolsGrpc,
+		RateLimitingAdvancedPluginProtocolsGrpcs,
+		RateLimitingAdvancedPluginProtocolsHTTP,
+		RateLimitingAdvancedPluginProtocolsHTTPS,
+	}
 }
 func (e *RateLimitingAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

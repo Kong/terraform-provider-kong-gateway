@@ -8,11 +8,14 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -322,6 +325,9 @@ func (r *PluginSamlResource) Schema(ctx context.Context, req resource.SchemaRequ
 									},
 								},
 								Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 							"connect_timeout": schema.Int64Attribute{
 								Computed:    true,
@@ -425,6 +431,9 @@ func (r *PluginSamlResource) Schema(ctx context.Context, req resource.SchemaRequ
 									},
 								},
 								Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 							"sentinel_password": schema.StringAttribute{
 								Computed:    true,
@@ -507,6 +516,11 @@ func (r *PluginSamlResource) Schema(ctx context.Context, req resource.SchemaRequ
 						Computed:    true,
 						Optional:    true,
 						Description: `The private key for signing requests.  If this parameter is set, requests sent to the IdP are signed.  The ` + "`" + `request_signing_certificate` + "`" + ` parameter must be set as well.`,
+					},
+					"require_audience_restriction": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Controls whether the assertion's audience must always be verified against the configured ` + "`" + `issuer` + "`" + `. When disabled (the default), an assertion whose ` + "`" + `saml:Conditions` + "`" + ` has no ` + "`" + `saml:AudienceRestriction` + "`" + `, or an ` + "`" + `AudienceRestriction` + "`" + ` with no ` + "`" + `saml:Audience` + "`" + ` values, is still accepted and a warning is logged. When enabled, such an assertion is rejected instead.`,
 					},
 					"response_digest_algorithm": schema.StringAttribute{
 						Computed:    true,
@@ -814,10 +828,13 @@ func (r *PluginSamlResource) Schema(ctx context.Context, req resource.SchemaRequ
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

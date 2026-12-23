@@ -17,6 +17,7 @@ resource "kong-gateway_plugin_graphql_rate_limiting_advanced" "my_plugingraphqlr
   condition = "...my_condition..."
   config = {
     cost_strategy       = "node_quantifier"
+    custom_key          = "...my_custom_key..."
     dictionary_name     = "...my_dictionary_name..."
     hide_client_headers = true
     identifier          = "credential"
@@ -107,8 +108,14 @@ resource "kong-gateway_plugin_graphql_rate_limiting_advanced" "my_plugingraphqlr
   consumer = {
     id = "...my_id..."
   }
-  created_at    = 0
-  enabled       = true
+  created_at = 0
+  enabled    = true
+  expressions = {
+    custom_key = "...my_custom_key..."
+    limit = [
+      "..."
+    ]
+  }
   id            = "...my_id..."
   instance_name = "...my_instance_name..."
   ordering = {
@@ -160,6 +167,7 @@ resource "kong-gateway_plugin_graphql_rate_limiting_advanced" "my_plugingraphqlr
 - `consumer` (Attributes) If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer. (see [below for nested schema](#nestedatt--consumer))
 - `created_at` (Number) Unix epoch when the resource was created.
 - `enabled` (Boolean) Whether the plugin is applied.
+- `expressions` (Attributes) (see [below for nested schema](#nestedatt--expressions))
 - `id` (String) A string representing a UUID (universally unique identifier).
 - `instance_name` (String) A unique string representing a UTF-8 encoded name.
 - `ordering` (Attributes) (see [below for nested schema](#nestedatt--ordering))
@@ -169,7 +177,7 @@ resource "kong-gateway_plugin_graphql_rate_limiting_advanced" "my_plugingraphqlr
 - `service` (Attributes) If set, the plugin will only activate when receiving requests via one of the routes belonging to the specified Service. Leave unset for the plugin to activate regardless of the Service being matched. (see [below for nested schema](#nestedatt--service))
 - `tags` (List of String) An optional set of strings associated with the Plugin for grouping and filtering.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 
 <a id="nestedatt--config"></a>
 ### Nested Schema for `config`
@@ -183,6 +191,7 @@ Required:
 Optional:
 
 - `cost_strategy` (String) Strategy to use to evaluate query costs. Either `default` or `node_quantifier`. must be one of ["default", "node_quantifier"]
+- `custom_key` (String) Overrides the computed rate-limiting key with a literal value for this request, regardless of `identifier`.
 - `dictionary_name` (String) The shared dictionary where counters will be stored until the next sync cycle.
 - `hide_client_headers` (Boolean) Optionally hide informative response headers. Available options: `true` or `false`.
 - `identifier` (String) How to define the rate limit key. Can be `ip`, `credential`, `consumer`. must be one of ["consumer", "credential", "ip"]
@@ -290,6 +299,15 @@ Optional:
 Optional:
 
 - `id` (String)
+
+
+<a id="nestedatt--expressions"></a>
+### Nested Schema for `expressions`
+
+Optional:
+
+- `custom_key` (String)
+- `limit` (List of String)
 
 
 <a id="nestedatt--ordering"></a>

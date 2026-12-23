@@ -135,6 +135,16 @@ const (
 func (e KafkaUpstreamPluginMechanism) ToPointer() *KafkaUpstreamPluginMechanism {
 	return &e
 }
+
+// KafkaUpstreamPluginMechanismValues returns every known KafkaUpstreamPluginMechanism value in schema order.
+func KafkaUpstreamPluginMechanismValues() []KafkaUpstreamPluginMechanism {
+	return []KafkaUpstreamPluginMechanism{
+		KafkaUpstreamPluginMechanismOauthbearer,
+		KafkaUpstreamPluginMechanismPlain,
+		KafkaUpstreamPluginMechanismScramSha256,
+		KafkaUpstreamPluginMechanismScramSha512,
+	}
+}
 func (e *KafkaUpstreamPluginMechanism) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -233,6 +243,13 @@ const (
 
 func (e KafkaUpstreamPluginStrategy) ToPointer() *KafkaUpstreamPluginStrategy {
 	return &e
+}
+
+// KafkaUpstreamPluginStrategyValues returns every known KafkaUpstreamPluginStrategy value in schema order.
+func KafkaUpstreamPluginStrategyValues() []KafkaUpstreamPluginStrategy {
+	return []KafkaUpstreamPluginStrategy{
+		KafkaUpstreamPluginStrategySasl,
+	}
 }
 func (e *KafkaUpstreamPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -361,6 +378,16 @@ const (
 func (e KafkaUpstreamPluginCompressionType) ToPointer() *KafkaUpstreamPluginCompressionType {
 	return &e
 }
+
+// KafkaUpstreamPluginCompressionTypeValues returns every known KafkaUpstreamPluginCompressionType value in schema order.
+func KafkaUpstreamPluginCompressionTypeValues() []KafkaUpstreamPluginCompressionType {
+	return []KafkaUpstreamPluginCompressionType{
+		KafkaUpstreamPluginCompressionTypeGzip,
+		KafkaUpstreamPluginCompressionTypeLz4,
+		KafkaUpstreamPluginCompressionTypeNone,
+		KafkaUpstreamPluginCompressionTypeSnappy,
+	}
+}
 func (e *KafkaUpstreamPluginCompressionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -415,6 +442,15 @@ const (
 
 func (e KafkaUpstreamPluginRepeatedHeadersBehavior) ToPointer() *KafkaUpstreamPluginRepeatedHeadersBehavior {
 	return &e
+}
+
+// KafkaUpstreamPluginRepeatedHeadersBehaviorValues returns every known KafkaUpstreamPluginRepeatedHeadersBehavior value in schema order.
+func KafkaUpstreamPluginRepeatedHeadersBehaviorValues() []KafkaUpstreamPluginRepeatedHeadersBehavior {
+	return []KafkaUpstreamPluginRepeatedHeadersBehavior{
+		KafkaUpstreamPluginRepeatedHeadersBehaviorConcatenateByComma,
+		KafkaUpstreamPluginRepeatedHeadersBehaviorRetainDuplicates,
+		KafkaUpstreamPluginRepeatedHeadersBehaviorTakeFirst,
+	}
 }
 func (e *KafkaUpstreamPluginRepeatedHeadersBehavior) UnmarshalJSON(data []byte) error {
 	var v string
@@ -515,6 +551,15 @@ const (
 func (e KafkaUpstreamPluginProducerRequestAcks) ToPointer() *KafkaUpstreamPluginProducerRequestAcks {
 	return &e
 }
+
+// KafkaUpstreamPluginProducerRequestAcksValues returns every known KafkaUpstreamPluginProducerRequestAcks value in schema order.
+func KafkaUpstreamPluginProducerRequestAcksValues() []KafkaUpstreamPluginProducerRequestAcks {
+	return []KafkaUpstreamPluginProducerRequestAcks{
+		KafkaUpstreamPluginProducerRequestAcksMinus1,
+		KafkaUpstreamPluginProducerRequestAcksZero,
+		KafkaUpstreamPluginProducerRequestAcksOne,
+	}
+}
 func (e *KafkaUpstreamPluginProducerRequestAcks) UnmarshalJSON(data []byte) error {
 	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -575,6 +620,15 @@ const (
 func (e KafkaUpstreamPluginMode) ToPointer() *KafkaUpstreamPluginMode {
 	return &e
 }
+
+// KafkaUpstreamPluginModeValues returns every known KafkaUpstreamPluginMode value in schema order.
+func KafkaUpstreamPluginModeValues() []KafkaUpstreamPluginMode {
+	return []KafkaUpstreamPluginMode{
+		KafkaUpstreamPluginModeBasic,
+		KafkaUpstreamPluginModeNone,
+		KafkaUpstreamPluginModeOauth2,
+	}
+}
 func (e *KafkaUpstreamPluginMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -603,6 +657,14 @@ const (
 
 func (e KafkaUpstreamPluginGrantType) ToPointer() *KafkaUpstreamPluginGrantType {
 	return &e
+}
+
+// KafkaUpstreamPluginGrantTypeValues returns every known KafkaUpstreamPluginGrantType value in schema order.
+func KafkaUpstreamPluginGrantTypeValues() []KafkaUpstreamPluginGrantType {
+	return []KafkaUpstreamPluginGrantType{
+		KafkaUpstreamPluginGrantTypeClientCredentials,
+		KafkaUpstreamPluginGrantTypePassword,
+	}
 }
 func (e *KafkaUpstreamPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -740,6 +802,16 @@ const (
 func (e KafkaUpstreamPluginAuthMethod) ToPointer() *KafkaUpstreamPluginAuthMethod {
 	return &e
 }
+
+// KafkaUpstreamPluginAuthMethodValues returns every known KafkaUpstreamPluginAuthMethod value in schema order.
+func KafkaUpstreamPluginAuthMethodValues() []KafkaUpstreamPluginAuthMethod {
+	return []KafkaUpstreamPluginAuthMethod{
+		KafkaUpstreamPluginAuthMethodClientSecretBasic,
+		KafkaUpstreamPluginAuthMethodClientSecretJwt,
+		KafkaUpstreamPluginAuthMethodClientSecretPost,
+		KafkaUpstreamPluginAuthMethodNone,
+	}
+}
 func (e *KafkaUpstreamPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -770,6 +842,14 @@ const (
 
 func (e KafkaUpstreamPluginClientSecretJwtAlg) ToPointer() *KafkaUpstreamPluginClientSecretJwtAlg {
 	return &e
+}
+
+// KafkaUpstreamPluginClientSecretJwtAlgValues returns every known KafkaUpstreamPluginClientSecretJwtAlg value in schema order.
+func KafkaUpstreamPluginClientSecretJwtAlgValues() []KafkaUpstreamPluginClientSecretJwtAlg {
+	return []KafkaUpstreamPluginClientSecretJwtAlg{
+		KafkaUpstreamPluginClientSecretJwtAlgHs256,
+		KafkaUpstreamPluginClientSecretJwtAlgHs512,
+	}
 }
 func (e *KafkaUpstreamPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
@@ -979,6 +1059,14 @@ const (
 func (e KafkaUpstreamPluginPayloadEncoding) ToPointer() *KafkaUpstreamPluginPayloadEncoding {
 	return &e
 }
+
+// KafkaUpstreamPluginPayloadEncodingValues returns every known KafkaUpstreamPluginPayloadEncoding value in schema order.
+func KafkaUpstreamPluginPayloadEncodingValues() []KafkaUpstreamPluginPayloadEncoding {
+	return []KafkaUpstreamPluginPayloadEncoding{
+		KafkaUpstreamPluginPayloadEncodingAvroJSON,
+		KafkaUpstreamPluginPayloadEncodingSimpleJSON,
+	}
+}
 func (e *KafkaUpstreamPluginPayloadEncoding) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1046,6 +1134,14 @@ const (
 
 func (e KafkaUpstreamPluginConfigPayloadEncoding) ToPointer() *KafkaUpstreamPluginConfigPayloadEncoding {
 	return &e
+}
+
+// KafkaUpstreamPluginConfigPayloadEncodingValues returns every known KafkaUpstreamPluginConfigPayloadEncoding value in schema order.
+func KafkaUpstreamPluginConfigPayloadEncodingValues() []KafkaUpstreamPluginConfigPayloadEncoding {
+	return []KafkaUpstreamPluginConfigPayloadEncoding{
+		KafkaUpstreamPluginConfigPayloadEncodingAvroJSON,
+		KafkaUpstreamPluginConfigPayloadEncodingSimpleJSON,
+	}
 }
 func (e *KafkaUpstreamPluginConfigPayloadEncoding) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1277,6 +1373,8 @@ type KafkaUpstreamPluginConfig struct {
 	ProducerAsyncHealthProbeInterval *int64 `json:"producer_async_health_probe_interval,omitempty"`
 	// Number of consecutive successful recovery probes required before the producer resumes accepting async requests.
 	ProducerAsyncHealthRecoveryThreshold *int64 `json:"producer_async_health_recovery_threshold,omitempty"`
+	// Prevent duplicate messages when the plugin retries a request to Kafka. Requires `producer_request_acks` to be `-1`.
+	ProducerIdempotent *bool `json:"producer_idempotent,omitempty"`
 	// The number of acknowledgments the producer requires the leader to have received before considering a request complete. Allowed values: 0 for no acknowledgments; 1 for only the leader; and -1 for the full ISR (In-Sync Replica set).
 	ProducerRequestAcks *KafkaUpstreamPluginProducerRequestAcks `json:"producer_request_acks,omitempty"`
 	// Maximum size of a Produce request in bytes.
@@ -1289,6 +1387,12 @@ type KafkaUpstreamPluginConfig struct {
 	ProducerRequestRetriesMaxAttempts *int64 `json:"producer_request_retries_max_attempts,omitempty"`
 	// Time to wait for a Produce response in milliseconds.
 	ProducerRequestTimeout *int64 `json:"producer_request_timeout,omitempty"`
+	// The maximum time in milliseconds that a transaction can stay open. After this time, Kafka aborts it. Must be greater than `producer_request_timeout`, and cannot be greater than the `transaction.max.timeout.ms` setting of the Kafka broker (900000 by default).
+	ProducerTransactionTimeout *int64 `json:"producer_transaction_timeout,omitempty"`
+	// Write the message to all topics of a request in one transaction, so that either all topics get the message or none does. Requests of one plugin instance in one worker run one after the other, and a request that waits longer than `producer_request_timeout` gets 503. Consumers must use `isolation.level=read_committed` to see only committed messages. Requires `producer_idempotent`, `topics_query_arg` and `producer_async` set to `false`.
+	ProducerTransactional *bool `json:"producer_transactional,omitempty"`
+	// The prefix of the transactional ID that the plugin uses for Kafka transactions.
+	ProducerTransactionalIDPrefix *string `json:"producer_transactional_id_prefix,omitempty"`
 	// The plugin-global schema registry configuration. This can be overwritten by the topic configuration.
 	SchemaRegistry *KafkaUpstreamPluginSchemaRegistry `json:"schema_registry,omitempty"`
 	Security       *KafkaUpstreamPluginSecurity       `json:"security,omitempty"`
@@ -1472,6 +1576,13 @@ func (k *KafkaUpstreamPluginConfig) GetProducerAsyncHealthRecoveryThreshold() *i
 	return k.ProducerAsyncHealthRecoveryThreshold
 }
 
+func (k *KafkaUpstreamPluginConfig) GetProducerIdempotent() *bool {
+	if k == nil {
+		return nil
+	}
+	return k.ProducerIdempotent
+}
+
 func (k *KafkaUpstreamPluginConfig) GetProducerRequestAcks() *KafkaUpstreamPluginProducerRequestAcks {
 	if k == nil {
 		return nil
@@ -1512,6 +1623,27 @@ func (k *KafkaUpstreamPluginConfig) GetProducerRequestTimeout() *int64 {
 		return nil
 	}
 	return k.ProducerRequestTimeout
+}
+
+func (k *KafkaUpstreamPluginConfig) GetProducerTransactionTimeout() *int64 {
+	if k == nil {
+		return nil
+	}
+	return k.ProducerTransactionTimeout
+}
+
+func (k *KafkaUpstreamPluginConfig) GetProducerTransactional() *bool {
+	if k == nil {
+		return nil
+	}
+	return k.ProducerTransactional
+}
+
+func (k *KafkaUpstreamPluginConfig) GetProducerTransactionalIDPrefix() *string {
+	if k == nil {
+		return nil
+	}
+	return k.ProducerTransactionalIDPrefix
 }
 
 func (k *KafkaUpstreamPluginConfig) GetSchemaRegistry() *KafkaUpstreamPluginSchemaRegistry {
@@ -1583,6 +1715,16 @@ const (
 
 func (e KafkaUpstreamPluginProtocols) ToPointer() *KafkaUpstreamPluginProtocols {
 	return &e
+}
+
+// KafkaUpstreamPluginProtocolsValues returns every known KafkaUpstreamPluginProtocols value in schema order.
+func KafkaUpstreamPluginProtocolsValues() []KafkaUpstreamPluginProtocols {
+	return []KafkaUpstreamPluginProtocols{
+		KafkaUpstreamPluginProtocolsGrpc,
+		KafkaUpstreamPluginProtocolsGrpcs,
+		KafkaUpstreamPluginProtocolsHTTP,
+		KafkaUpstreamPluginProtocolsHTTPS,
+	}
 }
 func (e *KafkaUpstreamPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

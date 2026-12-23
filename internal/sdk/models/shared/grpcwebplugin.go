@@ -205,6 +205,22 @@ const (
 func (e GrpcWebPluginProtocols) ToPointer() *GrpcWebPluginProtocols {
 	return &e
 }
+
+// GrpcWebPluginProtocolsValues returns every known GrpcWebPluginProtocols value in schema order.
+func GrpcWebPluginProtocolsValues() []GrpcWebPluginProtocols {
+	return []GrpcWebPluginProtocols{
+		GrpcWebPluginProtocolsGrpc,
+		GrpcWebPluginProtocolsGrpcs,
+		GrpcWebPluginProtocolsHTTP,
+		GrpcWebPluginProtocolsHTTPS,
+		GrpcWebPluginProtocolsTCP,
+		GrpcWebPluginProtocolsTLS,
+		GrpcWebPluginProtocolsTLSPassthrough,
+		GrpcWebPluginProtocolsUDP,
+		GrpcWebPluginProtocolsWs,
+		GrpcWebPluginProtocolsWss,
+	}
+}
 func (e *GrpcWebPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

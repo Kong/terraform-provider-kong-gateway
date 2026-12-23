@@ -133,6 +133,14 @@ const (
 func (e AwsImdsProtocolVersion) ToPointer() *AwsImdsProtocolVersion {
 	return &e
 }
+
+// AwsImdsProtocolVersionValues returns every known AwsImdsProtocolVersion value in schema order.
+func AwsImdsProtocolVersionValues() []AwsImdsProtocolVersion {
+	return []AwsImdsProtocolVersion{
+		AwsImdsProtocolVersionV1,
+		AwsImdsProtocolVersionV2,
+	}
+}
 func (e *AwsImdsProtocolVersion) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -160,6 +168,14 @@ const (
 func (e AwsgatewayCompatiblePayloadVersion) ToPointer() *AwsgatewayCompatiblePayloadVersion {
 	return &e
 }
+
+// AwsgatewayCompatiblePayloadVersionValues returns every known AwsgatewayCompatiblePayloadVersion value in schema order.
+func AwsgatewayCompatiblePayloadVersionValues() []AwsgatewayCompatiblePayloadVersion {
+	return []AwsgatewayCompatiblePayloadVersion{
+		AwsgatewayCompatiblePayloadVersionOneDot0,
+		AwsgatewayCompatiblePayloadVersionTwoDot0,
+	}
+}
 func (e *AwsgatewayCompatiblePayloadVersion) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -186,6 +202,14 @@ const (
 
 func (e EmptyArraysMode) ToPointer() *EmptyArraysMode {
 	return &e
+}
+
+// EmptyArraysModeValues returns every known EmptyArraysMode value in schema order.
+func EmptyArraysModeValues() []EmptyArraysMode {
+	return []EmptyArraysMode{
+		EmptyArraysModeCorrect,
+		EmptyArraysModeLegacy,
+	}
 }
 func (e *EmptyArraysMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -215,6 +239,15 @@ const (
 func (e InvocationType) ToPointer() *InvocationType {
 	return &e
 }
+
+// InvocationTypeValues returns every known InvocationType value in schema order.
+func InvocationTypeValues() []InvocationType {
+	return []InvocationType{
+		InvocationTypeDryRun,
+		InvocationTypeEvent,
+		InvocationTypeRequestResponse,
+	}
+}
 func (e *InvocationType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -243,6 +276,14 @@ const (
 
 func (e LogType) ToPointer() *LogType {
 	return &e
+}
+
+// LogTypeValues returns every known LogType value in schema order.
+func LogTypeValues() []LogType {
+	return []LogType{
+		LogTypeNone,
+		LogTypeTail,
+	}
 }
 func (e *LogType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -577,6 +618,16 @@ const (
 
 func (e AwsLambdaPluginProtocols) ToPointer() *AwsLambdaPluginProtocols {
 	return &e
+}
+
+// AwsLambdaPluginProtocolsValues returns every known AwsLambdaPluginProtocols value in schema order.
+func AwsLambdaPluginProtocolsValues() []AwsLambdaPluginProtocols {
+	return []AwsLambdaPluginProtocols{
+		AwsLambdaPluginProtocolsGrpc,
+		AwsLambdaPluginProtocolsGrpcs,
+		AwsLambdaPluginProtocolsHTTP,
+		AwsLambdaPluginProtocolsHTTPS,
+	}
 }
 func (e *AwsLambdaPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

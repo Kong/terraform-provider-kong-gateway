@@ -132,6 +132,13 @@ const (
 func (e ProxyScheme) ToPointer() *ProxyScheme {
 	return &e
 }
+
+// ProxySchemeValues returns every known ProxyScheme value in schema order.
+func ProxySchemeValues() []ProxyScheme {
+	return []ProxyScheme{
+		ProxySchemeHTTP,
+	}
+}
 func (e *ProxyScheme) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -158,6 +165,15 @@ const (
 func (e XHeaders) ToPointer() *XHeaders {
 	return &e
 }
+
+// XHeadersValues returns every known XHeaders value in schema order.
+func XHeadersValues() []XHeaders {
+	return []XHeaders{
+		XHeadersAppend,
+		XHeadersDelete,
+		XHeadersTransparent,
+	}
+}
 func (e *XHeaders) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -177,6 +193,8 @@ func (e *XHeaders) UnmarshalJSON(data []byte) error {
 }
 
 type ForwardProxyPluginConfig struct {
+	// Whether to buffer the proxied response so that response-phase plugins and the PDK can read it. When unset or false, the plugin streams the response and the response phase does not run. When true and a plugin on the route needs the response body, Kong buffers the whole response in memory and runs the response phase over it. Event-stream responses are always streamed, because they never end. Do not turn this option on for an upstream that streams its responses.
+	AllowResponseBuffering *bool `json:"allow_response_buffering,omitempty"`
 	// The password to authenticate with, if the forward proxy is protected
 	// by basic authentication.
 	AuthPassword *string `json:"auth_password,omitempty"`
@@ -195,6 +213,10 @@ type ForwardProxyPluginConfig struct {
 	HTTPSProxyPort *int64 `json:"https_proxy_port,omitempty"`
 	// Whether the server certificate will be verified. When ca_certificates is configured, those certificates are used for verification. Otherwise, verification uses the CA certificates specified in lua_ssl_trusted_certificate.
 	HTTPSVerify *bool `json:"https_verify,omitempty"`
+	// The maximum time, in milliseconds, that an upstream connection stays in the connection pool. Set `0` to close the connection after each response, which stops connection reuse. Use a low value, or `0`, when a component on the path to the upstream server drops idle connections without a TCP close. When unset, the `lua_socket_keepalive_timeout` NGINX directive decides the value.
+	KeepaliveIdleTimeout *int64 `json:"keepalive_idle_timeout,omitempty"`
+	// The maximum number of upstream connections that the connection pool keeps. When unset, the `lua_socket_pool_size` NGINX directive decides the value.
+	KeepalivePoolSize *int64 `json:"keepalive_pool_size,omitempty"`
 	// The proxy scheme to use when connecting. Only `http` is supported.
 	ProxyScheme *ProxyScheme `json:"proxy_scheme,omitempty"`
 	// Determines how to handle headers when forwarding the request.
@@ -210,6 +232,13 @@ func (f *ForwardProxyPluginConfig) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (f *ForwardProxyPluginConfig) GetAllowResponseBuffering() *bool {
+	if f == nil {
+		return nil
+	}
+	return f.AllowResponseBuffering
 }
 
 func (f *ForwardProxyPluginConfig) GetAuthPassword() *string {
@@ -268,6 +297,20 @@ func (f *ForwardProxyPluginConfig) GetHTTPSVerify() *bool {
 	return f.HTTPSVerify
 }
 
+func (f *ForwardProxyPluginConfig) GetKeepaliveIdleTimeout() *int64 {
+	if f == nil {
+		return nil
+	}
+	return f.KeepaliveIdleTimeout
+}
+
+func (f *ForwardProxyPluginConfig) GetKeepalivePoolSize() *int64 {
+	if f == nil {
+		return nil
+	}
+	return f.KeepalivePoolSize
+}
+
 func (f *ForwardProxyPluginConfig) GetProxyScheme() *ProxyScheme {
 	if f == nil {
 		return nil
@@ -316,6 +359,16 @@ const (
 
 func (e ForwardProxyPluginProtocols) ToPointer() *ForwardProxyPluginProtocols {
 	return &e
+}
+
+// ForwardProxyPluginProtocolsValues returns every known ForwardProxyPluginProtocols value in schema order.
+func ForwardProxyPluginProtocolsValues() []ForwardProxyPluginProtocols {
+	return []ForwardProxyPluginProtocols{
+		ForwardProxyPluginProtocolsGrpc,
+		ForwardProxyPluginProtocolsGrpcs,
+		ForwardProxyPluginProtocolsHTTP,
+		ForwardProxyPluginProtocolsHTTPS,
+	}
 }
 func (e *ForwardProxyPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

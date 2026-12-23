@@ -133,6 +133,14 @@ const (
 func (e ParamLocation) ToPointer() *ParamLocation {
 	return &e
 }
+
+// ParamLocationValues returns every known ParamLocation value in schema order.
+func ParamLocationValues() []ParamLocation {
+	return []ParamLocation{
+		ParamLocationBody,
+		ParamLocationQuery,
+	}
+}
 func (e *ParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -152,9 +160,9 @@ func (e *ParamLocation) UnmarshalJSON(data []byte) error {
 type Auth struct {
 	// If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
 	AllowOverride *bool `json:"allow_override,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
 	AwsAccessKeyID *string `json:"aws_access_key_id,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 	AwsSecretAccessKey *string `json:"aws_secret_access_key,omitempty"`
 	// If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 	AzureClientID *string `json:"azure_client_id,omitempty"`
@@ -322,6 +330,18 @@ const (
 func (e AiProxyPluginGenaiCategory) ToPointer() *AiProxyPluginGenaiCategory {
 	return &e
 }
+
+// AiProxyPluginGenaiCategoryValues returns every known AiProxyPluginGenaiCategory value in schema order.
+func AiProxyPluginGenaiCategoryValues() []AiProxyPluginGenaiCategory {
+	return []AiProxyPluginGenaiCategory{
+		AiProxyPluginGenaiCategoryAudioSpeech,
+		AiProxyPluginGenaiCategoryAudioTranscription,
+		AiProxyPluginGenaiCategoryImageGeneration,
+		AiProxyPluginGenaiCategoryTextEmbeddings,
+		AiProxyPluginGenaiCategoryTextGeneration,
+		AiProxyPluginGenaiCategoryVideoGeneration,
+	}
+}
 func (e *AiProxyPluginGenaiCategory) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -360,6 +380,18 @@ const (
 
 func (e AiProxyPluginLlmFormat) ToPointer() *AiProxyPluginLlmFormat {
 	return &e
+}
+
+// AiProxyPluginLlmFormatValues returns every known AiProxyPluginLlmFormat value in schema order.
+func AiProxyPluginLlmFormatValues() []AiProxyPluginLlmFormat {
+	return []AiProxyPluginLlmFormat{
+		AiProxyPluginLlmFormatAnthropic,
+		AiProxyPluginLlmFormatBedrock,
+		AiProxyPluginLlmFormatCohere,
+		AiProxyPluginLlmFormatGemini,
+		AiProxyPluginLlmFormatHuggingface,
+		AiProxyPluginLlmFormatOpenai,
+	}
 }
 func (e *AiProxyPluginLlmFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -555,6 +587,17 @@ const (
 
 func (e EmbeddingInputType) ToPointer() *EmbeddingInputType {
 	return &e
+}
+
+// EmbeddingInputTypeValues returns every known EmbeddingInputType value in schema order.
+func EmbeddingInputTypeValues() []EmbeddingInputType {
+	return []EmbeddingInputType{
+		EmbeddingInputTypeClassification,
+		EmbeddingInputTypeClustering,
+		EmbeddingInputTypeImage,
+		EmbeddingInputTypeSearchDocument,
+		EmbeddingInputTypeSearchQuery,
+	}
 }
 func (e *EmbeddingInputType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -790,6 +833,15 @@ const (
 func (e Llama2Format) ToPointer() *Llama2Format {
 	return &e
 }
+
+// Llama2FormatValues returns every known Llama2Format value in schema order.
+func Llama2FormatValues() []Llama2Format {
+	return []Llama2Format{
+		Llama2FormatOllama,
+		Llama2FormatOpenai,
+		Llama2FormatRaw,
+	}
+}
 func (e *Llama2Format) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -818,6 +870,14 @@ const (
 
 func (e MistralFormat) ToPointer() *MistralFormat {
 	return &e
+}
+
+// MistralFormatValues returns every known MistralFormat value in schema order.
+func MistralFormatValues() []MistralFormat {
+	return []MistralFormat{
+		MistralFormatOllama,
+		MistralFormatOpenai,
+	}
 }
 func (e *MistralFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1134,6 +1194,28 @@ const (
 func (e Provider) ToPointer() *Provider {
 	return &e
 }
+
+// ProviderValues returns every known Provider value in schema order.
+func ProviderValues() []Provider {
+	return []Provider{
+		ProviderAnthropic,
+		ProviderAzure,
+		ProviderBedrock,
+		ProviderCerebras,
+		ProviderCohere,
+		ProviderDashscope,
+		ProviderDatabricks,
+		ProviderDeepseek,
+		ProviderGemini,
+		ProviderHuggingface,
+		ProviderLlama2,
+		ProviderMistral,
+		ProviderOllama,
+		ProviderOpenai,
+		ProviderVllm,
+		ProviderXai,
+	}
+}
 func (e *Provider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1240,6 +1322,15 @@ const (
 func (e ResponseStreaming) ToPointer() *ResponseStreaming {
 	return &e
 }
+
+// ResponseStreamingValues returns every known ResponseStreaming value in schema order.
+func ResponseStreamingValues() []ResponseStreaming {
+	return []ResponseStreaming{
+		ResponseStreamingAllow,
+		ResponseStreamingAlways,
+		ResponseStreamingDeny,
+	}
+}
 func (e *ResponseStreaming) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1281,6 +1372,27 @@ const (
 
 func (e RouteType) ToPointer() *RouteType {
 	return &e
+}
+
+// RouteTypeValues returns every known RouteType value in schema order.
+func RouteTypeValues() []RouteType {
+	return []RouteType{
+		RouteTypeAudioV1AudioSpeech,
+		RouteTypeAudioV1AudioTranscriptions,
+		RouteTypeAudioV1AudioTranslations,
+		RouteTypeImageV1ImagesEdits,
+		RouteTypeImageV1ImagesGenerations,
+		RouteTypeLlmV1Assistants,
+		RouteTypeLlmV1Batches,
+		RouteTypeLlmV1Chat,
+		RouteTypeLlmV1Completions,
+		RouteTypeLlmV1Embeddings,
+		RouteTypeLlmV1Files,
+		RouteTypeLlmV1Responses,
+		RouteTypePreserve,
+		RouteTypeRealtimeV1Realtime,
+		RouteTypeVideoV1VideosGenerations,
+	}
 }
 func (e *RouteType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1475,6 +1587,18 @@ const (
 
 func (e AiProxyPluginProtocols) ToPointer() *AiProxyPluginProtocols {
 	return &e
+}
+
+// AiProxyPluginProtocolsValues returns every known AiProxyPluginProtocols value in schema order.
+func AiProxyPluginProtocolsValues() []AiProxyPluginProtocols {
+	return []AiProxyPluginProtocols{
+		AiProxyPluginProtocolsGrpc,
+		AiProxyPluginProtocolsGrpcs,
+		AiProxyPluginProtocolsHTTP,
+		AiProxyPluginProtocolsHTTPS,
+		AiProxyPluginProtocolsWs,
+		AiProxyPluginProtocolsWss,
+	}
 }
 func (e *AiProxyPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

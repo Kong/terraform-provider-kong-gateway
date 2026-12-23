@@ -133,6 +133,14 @@ const (
 func (e JSONThreatProtectionPluginEnforcementMode) ToPointer() *JSONThreatProtectionPluginEnforcementMode {
 	return &e
 }
+
+// JSONThreatProtectionPluginEnforcementModeValues returns every known JSONThreatProtectionPluginEnforcementMode value in schema order.
+func JSONThreatProtectionPluginEnforcementModeValues() []JSONThreatProtectionPluginEnforcementMode {
+	return []JSONThreatProtectionPluginEnforcementMode{
+		JSONThreatProtectionPluginEnforcementModeBlock,
+		JSONThreatProtectionPluginEnforcementModeLogOnly,
+	}
+}
 func (e *JSONThreatProtectionPluginEnforcementMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -172,6 +180,8 @@ type JSONThreatProtectionPluginConfig struct {
 	MaxObjectEntryNameLength *int64 `json:"max_object_entry_name_length,omitempty"`
 	// Max string value length. -1 means unlimited.
 	MaxStringValueLength *int64 `json:"max_string_value_length,omitempty"`
+	// Inspect the JSON parts of multipart requests. When true, the plugin parses a multipart request body and validates each part that has a JSON content type, including the parts of nested multipart bodies and the parts that have no name. The plugin does not validate the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response in every enforcement mode.
+	ScanMultipartParts *bool `json:"scan_multipart_parts,omitempty"`
 }
 
 func (j JSONThreatProtectionPluginConfig) MarshalJSON() ([]byte, error) {
@@ -262,6 +272,13 @@ func (j *JSONThreatProtectionPluginConfig) GetMaxStringValueLength() *int64 {
 	return j.MaxStringValueLength
 }
 
+func (j *JSONThreatProtectionPluginConfig) GetScanMultipartParts() *bool {
+	if j == nil {
+		return nil
+	}
+	return j.ScanMultipartParts
+}
+
 type JSONThreatProtectionPluginProtocols string
 
 const (
@@ -273,6 +290,16 @@ const (
 
 func (e JSONThreatProtectionPluginProtocols) ToPointer() *JSONThreatProtectionPluginProtocols {
 	return &e
+}
+
+// JSONThreatProtectionPluginProtocolsValues returns every known JSONThreatProtectionPluginProtocols value in schema order.
+func JSONThreatProtectionPluginProtocolsValues() []JSONThreatProtectionPluginProtocols {
+	return []JSONThreatProtectionPluginProtocols{
+		JSONThreatProtectionPluginProtocolsGrpc,
+		JSONThreatProtectionPluginProtocolsGrpcs,
+		JSONThreatProtectionPluginProtocolsHTTP,
+		JSONThreatProtectionPluginProtocolsHTTPS,
+	}
 }
 func (e *JSONThreatProtectionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

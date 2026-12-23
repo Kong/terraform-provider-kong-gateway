@@ -22,6 +22,17 @@ const (
 func (e UpstreamAlgorithm) ToPointer() *UpstreamAlgorithm {
 	return &e
 }
+
+// UpstreamAlgorithmValues returns every known UpstreamAlgorithm value in schema order.
+func UpstreamAlgorithmValues() []UpstreamAlgorithm {
+	return []UpstreamAlgorithm{
+		UpstreamAlgorithmConsistentHashing,
+		UpstreamAlgorithmLatency,
+		UpstreamAlgorithmLeastConnections,
+		UpstreamAlgorithmRoundRobin,
+		UpstreamAlgorithmStickySessions,
+	}
+}
 func (e *UpstreamAlgorithm) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -84,6 +95,20 @@ const (
 func (e HashFallback) ToPointer() *HashFallback {
 	return &e
 }
+
+// HashFallbackValues returns every known HashFallback value in schema order.
+func HashFallbackValues() []HashFallback {
+	return []HashFallback{
+		HashFallbackConsumer,
+		HashFallbackCookie,
+		HashFallbackHeader,
+		HashFallbackIP,
+		HashFallbackNone,
+		HashFallbackPath,
+		HashFallbackQueryArg,
+		HashFallbackURICapture,
+	}
+}
 func (e *HashFallback) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -128,6 +153,20 @@ const (
 
 func (e HashOn) ToPointer() *HashOn {
 	return &e
+}
+
+// HashOnValues returns every known HashOn value in schema order.
+func HashOnValues() []HashOn {
+	return []HashOn{
+		HashOnConsumer,
+		HashOnCookie,
+		HashOnHeader,
+		HashOnIP,
+		HashOnNone,
+		HashOnPath,
+		HashOnQueryArg,
+		HashOnURICapture,
+	}
 }
 func (e *HashOn) UnmarshalJSON(data []byte) error {
 	var v string
@@ -207,6 +246,17 @@ const (
 
 func (e Type) ToPointer() *Type {
 	return &e
+}
+
+// TypeValues returns every known Type value in schema order.
+func TypeValues() []Type {
+	return []Type{
+		TypeGrpc,
+		TypeGrpcs,
+		TypeHTTP,
+		TypeHTTPS,
+		TypeTCP,
+	}
 }
 func (e *Type) UnmarshalJSON(data []byte) error {
 	var v string
@@ -415,6 +465,17 @@ const (
 
 func (e UpstreamType) ToPointer() *UpstreamType {
 	return &e
+}
+
+// UpstreamTypeValues returns every known UpstreamType value in schema order.
+func UpstreamTypeValues() []UpstreamType {
+	return []UpstreamType{
+		UpstreamTypeGrpc,
+		UpstreamTypeGrpcs,
+		UpstreamTypeHTTP,
+		UpstreamTypeHTTPS,
+		UpstreamTypeTCP,
+	}
 }
 func (e *UpstreamType) UnmarshalJSON(data []byte) error {
 	var v string

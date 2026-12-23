@@ -134,6 +134,15 @@ const (
 func (e DatadogPluginConsumerIdentifier) ToPointer() *DatadogPluginConsumerIdentifier {
 	return &e
 }
+
+// DatadogPluginConsumerIdentifierValues returns every known DatadogPluginConsumerIdentifier value in schema order.
+func DatadogPluginConsumerIdentifierValues() []DatadogPluginConsumerIdentifier {
+	return []DatadogPluginConsumerIdentifier{
+		DatadogPluginConsumerIdentifierConsumerID,
+		DatadogPluginConsumerIdentifierCustomID,
+		DatadogPluginConsumerIdentifierUsername,
+	}
+}
 func (e *DatadogPluginConsumerIdentifier) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -166,6 +175,18 @@ const (
 
 func (e DatadogPluginName) ToPointer() *DatadogPluginName {
 	return &e
+}
+
+// DatadogPluginNameValues returns every known DatadogPluginName value in schema order.
+func DatadogPluginNameValues() []DatadogPluginName {
+	return []DatadogPluginName{
+		DatadogPluginNameKongLatency,
+		DatadogPluginNameLatency,
+		DatadogPluginNameRequestCount,
+		DatadogPluginNameRequestSize,
+		DatadogPluginNameResponseSize,
+		DatadogPluginNameUpstreamLatency,
+	}
 }
 func (e *DatadogPluginName) UnmarshalJSON(data []byte) error {
 	var v string
@@ -206,6 +227,19 @@ const (
 
 func (e StatType) ToPointer() *StatType {
 	return &e
+}
+
+// StatTypeValues returns every known StatType value in schema order.
+func StatTypeValues() []StatType {
+	return []StatType{
+		StatTypeCounter,
+		StatTypeDistribution,
+		StatTypeGauge,
+		StatTypeHistogram,
+		StatTypeMeter,
+		StatTypeSet,
+		StatTypeTimer,
+	}
 }
 func (e *StatType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -302,6 +336,14 @@ const (
 
 func (e ConcurrencyLimit) ToPointer() *ConcurrencyLimit {
 	return &e
+}
+
+// ConcurrencyLimitValues returns every known ConcurrencyLimit value in schema order.
+func ConcurrencyLimitValues() []ConcurrencyLimit {
+	return []ConcurrencyLimit{
+		ConcurrencyLimitMinus1,
+		ConcurrencyLimitOne,
+	}
 }
 func (e *ConcurrencyLimit) UnmarshalJSON(data []byte) error {
 	var v int64
@@ -585,6 +627,22 @@ const (
 
 func (e DatadogPluginProtocols) ToPointer() *DatadogPluginProtocols {
 	return &e
+}
+
+// DatadogPluginProtocolsValues returns every known DatadogPluginProtocols value in schema order.
+func DatadogPluginProtocolsValues() []DatadogPluginProtocols {
+	return []DatadogPluginProtocols{
+		DatadogPluginProtocolsGrpc,
+		DatadogPluginProtocolsGrpcs,
+		DatadogPluginProtocolsHTTP,
+		DatadogPluginProtocolsHTTPS,
+		DatadogPluginProtocolsTCP,
+		DatadogPluginProtocolsTLS,
+		DatadogPluginProtocolsTLSPassthrough,
+		DatadogPluginProtocolsUDP,
+		DatadogPluginProtocolsWs,
+		DatadogPluginProtocolsWss,
+	}
 }
 func (e *DatadogPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

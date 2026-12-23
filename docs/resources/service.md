@@ -24,6 +24,7 @@ resource "kong-gateway_service" "my_service" {
   created_at      = 8
   enabled         = false
   host            = "...my_host..."
+  http_version    = "2"
   id              = "...my_id..."
   name            = "...my_name..."
   path            = "...my_path..."
@@ -65,6 +66,7 @@ resource "kong-gateway_service" "my_service" {
 - `connect_timeout` (Number) The timeout in milliseconds for establishing a connection to the upstream server.
 - `created_at` (Number) Unix epoch when the resource was created.
 - `enabled` (Boolean) Whether the Service is active. If set to `false`, the proxy behavior will be as if any routes attached to it do not exist (404). Default: `true`.
+- `http_version` (String) The HTTP version used to talk to the upstream server. `2` needs an upstream that accepts HTTP/2, in cleartext with prior knowledge when the protocol is `http`. If unset, Kong uses HTTP/1.1. must be one of ["1.1", "2"]
 - `id` (String) A string representing a UUID (universally unique identifier).
 - `name` (String) The Service name.
 - `path` (String) The path to be used in requests to the upstream server.
@@ -78,7 +80,7 @@ resource "kong-gateway_service" "my_service" {
 - `tls_verify_depth` (Number) Maximum depth of chain while verifying Upstream server's TLS certificate. If set to `null`, then the Nginx default is respected.
 - `updated_at` (Number) Unix epoch when the resource was last updated.
 - `url` (String) Helper field to set `protocol`, `host`, `port` and `path` using a URL. This field is write-only and is not returned in responses.
-- `workspace` (String) The name of the workspace. Default: "default"
+- `workspace` (String) The name of the workspace. Default: "default"; Requires replacement if changed.
 - `write_timeout` (Number) The timeout in milliseconds between two successive write operations for transmitting a request to the upstream server.
 
 <a id="nestedatt--client_certificate"></a>

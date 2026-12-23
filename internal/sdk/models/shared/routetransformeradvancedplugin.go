@@ -203,6 +203,16 @@ const (
 func (e RouteTransformerAdvancedPluginProtocols) ToPointer() *RouteTransformerAdvancedPluginProtocols {
 	return &e
 }
+
+// RouteTransformerAdvancedPluginProtocolsValues returns every known RouteTransformerAdvancedPluginProtocols value in schema order.
+func RouteTransformerAdvancedPluginProtocolsValues() []RouteTransformerAdvancedPluginProtocols {
+	return []RouteTransformerAdvancedPluginProtocols{
+		RouteTransformerAdvancedPluginProtocolsGrpc,
+		RouteTransformerAdvancedPluginProtocolsGrpcs,
+		RouteTransformerAdvancedPluginProtocolsHTTP,
+		RouteTransformerAdvancedPluginProtocolsHTTPS,
+	}
+}
 func (e *RouteTransformerAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -167,6 +167,16 @@ const (
 func (e AiRagInjectorPluginConsumerIdentifier) ToPointer() *AiRagInjectorPluginConsumerIdentifier {
 	return &e
 }
+
+// AiRagInjectorPluginConsumerIdentifierValues returns every known AiRagInjectorPluginConsumerIdentifier value in schema order.
+func AiRagInjectorPluginConsumerIdentifierValues() []AiRagInjectorPluginConsumerIdentifier {
+	return []AiRagInjectorPluginConsumerIdentifier{
+		AiRagInjectorPluginConsumerIdentifierConsumerGroup,
+		AiRagInjectorPluginConsumerIdentifierConsumerID,
+		AiRagInjectorPluginConsumerIdentifierCustomID,
+		AiRagInjectorPluginConsumerIdentifierUsername,
+	}
+}
 func (e *AiRagInjectorPluginConsumerIdentifier) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -198,6 +208,14 @@ const (
 func (e AiRagInjectorPluginParamLocation) ToPointer() *AiRagInjectorPluginParamLocation {
 	return &e
 }
+
+// AiRagInjectorPluginParamLocationValues returns every known AiRagInjectorPluginParamLocation value in schema order.
+func AiRagInjectorPluginParamLocationValues() []AiRagInjectorPluginParamLocation {
+	return []AiRagInjectorPluginParamLocation{
+		AiRagInjectorPluginParamLocationBody,
+		AiRagInjectorPluginParamLocationQuery,
+	}
+}
 func (e *AiRagInjectorPluginParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -217,9 +235,9 @@ func (e *AiRagInjectorPluginParamLocation) UnmarshalJSON(data []byte) error {
 type AiRagInjectorPluginAuth struct {
 	// If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
 	AllowOverride *bool `json:"allow_override,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
 	AwsAccessKeyID *string `json:"aws_access_key_id,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 	AwsSecretAccessKey *string `json:"aws_secret_access_key,omitempty"`
 	// If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 	AzureClientID *string `json:"azure_client_id,omitempty"`
@@ -653,6 +671,19 @@ const (
 func (e AiRagInjectorPluginProvider) ToPointer() *AiRagInjectorPluginProvider {
 	return &e
 }
+
+// AiRagInjectorPluginProviderValues returns every known AiRagInjectorPluginProvider value in schema order.
+func AiRagInjectorPluginProviderValues() []AiRagInjectorPluginProvider {
+	return []AiRagInjectorPluginProvider{
+		AiRagInjectorPluginProviderAzure,
+		AiRagInjectorPluginProviderBedrock,
+		AiRagInjectorPluginProviderGemini,
+		AiRagInjectorPluginProviderHuggingface,
+		AiRagInjectorPluginProviderMistral,
+		AiRagInjectorPluginProviderOllama,
+		AiRagInjectorPluginProviderOpenai,
+	}
+}
 func (e *AiRagInjectorPluginProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -761,6 +792,14 @@ const (
 func (e FilterMode) ToPointer() *FilterMode {
 	return &e
 }
+
+// FilterModeValues returns every known FilterMode value in schema order.
+func FilterModeValues() []FilterMode {
+	return []FilterMode{
+		FilterModeCompatible,
+		FilterModeStrict,
+	}
+}
 func (e *FilterMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -821,6 +860,15 @@ const (
 func (e InjectAsRole) ToPointer() *InjectAsRole {
 	return &e
 }
+
+// InjectAsRoleValues returns every known InjectAsRole value in schema order.
+func InjectAsRoleValues() []InjectAsRole {
+	return []InjectAsRole{
+		InjectAsRoleAssistant,
+		InjectAsRoleSystem,
+		InjectAsRoleUser,
+	}
+}
 func (e *InjectAsRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -850,6 +898,14 @@ const (
 func (e AiRagInjectorPluginDistanceMetric) ToPointer() *AiRagInjectorPluginDistanceMetric {
 	return &e
 }
+
+// AiRagInjectorPluginDistanceMetricValues returns every known AiRagInjectorPluginDistanceMetric value in schema order.
+func AiRagInjectorPluginDistanceMetricValues() []AiRagInjectorPluginDistanceMetric {
+	return []AiRagInjectorPluginDistanceMetric{
+		AiRagInjectorPluginDistanceMetricCosine,
+		AiRagInjectorPluginDistanceMetricEuclidean,
+	}
+}
 func (e *AiRagInjectorPluginDistanceMetric) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -877,6 +933,15 @@ const (
 
 func (e AiRagInjectorPluginSslVersion) ToPointer() *AiRagInjectorPluginSslVersion {
 	return &e
+}
+
+// AiRagInjectorPluginSslVersionValues returns every known AiRagInjectorPluginSslVersion value in schema order.
+func AiRagInjectorPluginSslVersionValues() []AiRagInjectorPluginSslVersion {
+	return []AiRagInjectorPluginSslVersion{
+		AiRagInjectorPluginSslVersionAny,
+		AiRagInjectorPluginSslVersionTlsv12,
+		AiRagInjectorPluginSslVersionTlsv13,
+	}
 }
 func (e *AiRagInjectorPluginSslVersion) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1031,6 +1096,16 @@ const (
 func (e AiRagInjectorPluginAuthProvider) ToPointer() *AiRagInjectorPluginAuthProvider {
 	return &e
 }
+
+// AiRagInjectorPluginAuthProviderValues returns every known AiRagInjectorPluginAuthProvider value in schema order.
+func AiRagInjectorPluginAuthProviderValues() []AiRagInjectorPluginAuthProvider {
+	return []AiRagInjectorPluginAuthProvider{
+		AiRagInjectorPluginAuthProviderAws,
+		AiRagInjectorPluginAuthProviderAzure,
+		AiRagInjectorPluginAuthProviderGcp,
+		AiRagInjectorPluginAuthProviderOauth,
+	}
+}
 func (e *AiRagInjectorPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1063,6 +1138,15 @@ const (
 func (e AiRagInjectorPluginAuthMethod) ToPointer() *AiRagInjectorPluginAuthMethod {
 	return &e
 }
+
+// AiRagInjectorPluginAuthMethodValues returns every known AiRagInjectorPluginAuthMethod value in schema order.
+func AiRagInjectorPluginAuthMethodValues() []AiRagInjectorPluginAuthMethod {
+	return []AiRagInjectorPluginAuthMethod{
+		AiRagInjectorPluginAuthMethodClientSecretBasic,
+		AiRagInjectorPluginAuthMethodClientSecretJwt,
+		AiRagInjectorPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *AiRagInjectorPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1092,6 +1176,14 @@ const (
 func (e AiRagInjectorPluginClientSecretJwtAlg) ToPointer() *AiRagInjectorPluginClientSecretJwtAlg {
 	return &e
 }
+
+// AiRagInjectorPluginClientSecretJwtAlgValues returns every known AiRagInjectorPluginClientSecretJwtAlg value in schema order.
+func AiRagInjectorPluginClientSecretJwtAlgValues() []AiRagInjectorPluginClientSecretJwtAlg {
+	return []AiRagInjectorPluginClientSecretJwtAlg{
+		AiRagInjectorPluginClientSecretJwtAlgHs256,
+		AiRagInjectorPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AiRagInjectorPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1118,6 +1210,14 @@ const (
 
 func (e AiRagInjectorPluginGrantType) ToPointer() *AiRagInjectorPluginGrantType {
 	return &e
+}
+
+// AiRagInjectorPluginGrantTypeValues returns every known AiRagInjectorPluginGrantType value in schema order.
+func AiRagInjectorPluginGrantTypeValues() []AiRagInjectorPluginGrantType {
+	return []AiRagInjectorPluginGrantType{
+		AiRagInjectorPluginGrantTypeClientCredentials,
+		AiRagInjectorPluginGrantTypePassword,
+	}
 }
 func (e *AiRagInjectorPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1493,6 +1593,15 @@ const (
 func (e AiRagInjectorPluginSentinelRole) ToPointer() *AiRagInjectorPluginSentinelRole {
 	return &e
 }
+
+// AiRagInjectorPluginSentinelRoleValues returns every known AiRagInjectorPluginSentinelRole value in schema order.
+func AiRagInjectorPluginSentinelRoleValues() []AiRagInjectorPluginSentinelRole {
+	return []AiRagInjectorPluginSentinelRole{
+		AiRagInjectorPluginSentinelRoleAny,
+		AiRagInjectorPluginSentinelRoleMaster,
+		AiRagInjectorPluginSentinelRoleSlave,
+	}
+}
 func (e *AiRagInjectorPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1733,6 +1842,14 @@ const (
 
 func (e AiRagInjectorPluginStrategy) ToPointer() *AiRagInjectorPluginStrategy {
 	return &e
+}
+
+// AiRagInjectorPluginStrategyValues returns every known AiRagInjectorPluginStrategy value in schema order.
+func AiRagInjectorPluginStrategyValues() []AiRagInjectorPluginStrategy {
+	return []AiRagInjectorPluginStrategy{
+		AiRagInjectorPluginStrategyPgvector,
+		AiRagInjectorPluginStrategyRedis,
+	}
 }
 func (e *AiRagInjectorPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2000,6 +2117,16 @@ const (
 
 func (e AiRagInjectorPluginProtocols) ToPointer() *AiRagInjectorPluginProtocols {
 	return &e
+}
+
+// AiRagInjectorPluginProtocolsValues returns every known AiRagInjectorPluginProtocols value in schema order.
+func AiRagInjectorPluginProtocolsValues() []AiRagInjectorPluginProtocols {
+	return []AiRagInjectorPluginProtocols{
+		AiRagInjectorPluginProtocolsGrpc,
+		AiRagInjectorPluginProtocolsGrpcs,
+		AiRagInjectorPluginProtocolsHTTP,
+		AiRagInjectorPluginProtocolsHTTPS,
+	}
 }
 func (e *AiRagInjectorPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

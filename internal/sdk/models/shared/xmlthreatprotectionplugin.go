@@ -167,6 +167,8 @@ type XMLThreatProtectionPluginConfig struct {
 	Pitarget *int64 `json:"pitarget,omitempty"`
 	// Maximum size of the prefix. This applies to tags and attributes. This value is required if parsing is namespace-aware.
 	Prefix *int64 `json:"prefix,omitempty"`
+	// Inspect the XML parts of multipart requests. When true, the plugin parses a multipart request body and validates each part whose content type matches `checked_content_types`, including the parts of nested multipart bodies and the parts that have no name. The plugin does not reject the other parts. The plugin rejects a multipart body that it cannot parse safely with a 400 response.
+	ScanMultipartParts *bool `json:"scan_multipart_parts,omitempty"`
 	// Maximum text inside tags (counted over all adjacent text/CDATA elements combined).
 	Text *int64 `json:"text,omitempty"`
 }
@@ -336,6 +338,13 @@ func (x *XMLThreatProtectionPluginConfig) GetPrefix() *int64 {
 	return x.Prefix
 }
 
+func (x *XMLThreatProtectionPluginConfig) GetScanMultipartParts() *bool {
+	if x == nil {
+		return nil
+	}
+	return x.ScanMultipartParts
+}
+
 func (x *XMLThreatProtectionPluginConfig) GetText() *int64 {
 	if x == nil {
 		return nil
@@ -377,6 +386,16 @@ const (
 
 func (e XMLThreatProtectionPluginProtocols) ToPointer() *XMLThreatProtectionPluginProtocols {
 	return &e
+}
+
+// XMLThreatProtectionPluginProtocolsValues returns every known XMLThreatProtectionPluginProtocols value in schema order.
+func XMLThreatProtectionPluginProtocolsValues() []XMLThreatProtectionPluginProtocols {
+	return []XMLThreatProtectionPluginProtocols{
+		XMLThreatProtectionPluginProtocolsGrpc,
+		XMLThreatProtectionPluginProtocolsGrpcs,
+		XMLThreatProtectionPluginProtocolsHTTP,
+		XMLThreatProtectionPluginProtocolsHTTPS,
+	}
 }
 func (e *XMLThreatProtectionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

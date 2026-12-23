@@ -138,6 +138,19 @@ const (
 func (e Identifier) ToPointer() *Identifier {
 	return &e
 }
+
+// IdentifierValues returns every known Identifier value in schema order.
+func IdentifierValues() []Identifier {
+	return []Identifier{
+		IdentifierConsumer,
+		IdentifierConsumerGroup,
+		IdentifierCredential,
+		IdentifierHeader,
+		IdentifierIP,
+		IdentifierPath,
+		IdentifierService,
+	}
+}
 func (e *Identifier) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -178,6 +191,18 @@ const (
 
 func (e AiRateLimitingAdvancedPluginLlmFormat) ToPointer() *AiRateLimitingAdvancedPluginLlmFormat {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginLlmFormatValues returns every known AiRateLimitingAdvancedPluginLlmFormat value in schema order.
+func AiRateLimitingAdvancedPluginLlmFormatValues() []AiRateLimitingAdvancedPluginLlmFormat {
+	return []AiRateLimitingAdvancedPluginLlmFormat{
+		AiRateLimitingAdvancedPluginLlmFormatAnthropic,
+		AiRateLimitingAdvancedPluginLlmFormatBedrock,
+		AiRateLimitingAdvancedPluginLlmFormatCohere,
+		AiRateLimitingAdvancedPluginLlmFormatGemini,
+		AiRateLimitingAdvancedPluginLlmFormatHuggingface,
+		AiRateLimitingAdvancedPluginLlmFormatOpenai,
+	}
 }
 func (e *AiRateLimitingAdvancedPluginLlmFormat) UnmarshalJSON(data []byte) error {
 	var v string
@@ -222,6 +247,23 @@ const (
 
 func (e Name) ToPointer() *Name {
 	return &e
+}
+
+// NameValues returns every known Name value in schema order.
+func NameValues() []Name {
+	return []Name{
+		NameAnthropic,
+		NameAzure,
+		NameBedrock,
+		NameCohere,
+		NameCustomCost,
+		NameGemini,
+		NameHuggingface,
+		NameLlama2,
+		NameMistral,
+		NameOpenai,
+		NameRequestPrompt,
+	}
 }
 func (e *Name) UnmarshalJSON(data []byte) error {
 	var v string
@@ -311,6 +353,16 @@ const (
 func (e AiRateLimitingAdvancedPluginTokensCountStrategy) ToPointer() *AiRateLimitingAdvancedPluginTokensCountStrategy {
 	return &e
 }
+
+// AiRateLimitingAdvancedPluginTokensCountStrategyValues returns every known AiRateLimitingAdvancedPluginTokensCountStrategy value in schema order.
+func AiRateLimitingAdvancedPluginTokensCountStrategyValues() []AiRateLimitingAdvancedPluginTokensCountStrategy {
+	return []AiRateLimitingAdvancedPluginTokensCountStrategy{
+		AiRateLimitingAdvancedPluginTokensCountStrategyCompletionTokens,
+		AiRateLimitingAdvancedPluginTokensCountStrategyCost,
+		AiRateLimitingAdvancedPluginTokensCountStrategyPromptTokens,
+		AiRateLimitingAdvancedPluginTokensCountStrategyTotalTokens,
+	}
+}
 func (e *AiRateLimitingAdvancedPluginTokensCountStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -387,6 +439,19 @@ const (
 
 func (e AiRateLimitingAdvancedPluginType) ToPointer() *AiRateLimitingAdvancedPluginType {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginTypeValues returns every known AiRateLimitingAdvancedPluginType value in schema order.
+func AiRateLimitingAdvancedPluginTypeValues() []AiRateLimitingAdvancedPluginType {
+	return []AiRateLimitingAdvancedPluginType{
+		AiRateLimitingAdvancedPluginTypeConsumer,
+		AiRateLimitingAdvancedPluginTypeConsumerGroup,
+		AiRateLimitingAdvancedPluginTypeHeader,
+		AiRateLimitingAdvancedPluginTypeIP,
+		AiRateLimitingAdvancedPluginTypeModel,
+		AiRateLimitingAdvancedPluginTypePath,
+		AiRateLimitingAdvancedPluginTypeProvider,
+	}
 }
 func (e *AiRateLimitingAdvancedPluginType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -475,6 +540,14 @@ const (
 func (e AiRateLimitingAdvancedPluginWindowType) ToPointer() *AiRateLimitingAdvancedPluginWindowType {
 	return &e
 }
+
+// AiRateLimitingAdvancedPluginWindowTypeValues returns every known AiRateLimitingAdvancedPluginWindowType value in schema order.
+func AiRateLimitingAdvancedPluginWindowTypeValues() []AiRateLimitingAdvancedPluginWindowType {
+	return []AiRateLimitingAdvancedPluginWindowType{
+		AiRateLimitingAdvancedPluginWindowTypeFixed,
+		AiRateLimitingAdvancedPluginWindowTypeSliding,
+	}
+}
 func (e *AiRateLimitingAdvancedPluginWindowType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -554,6 +627,16 @@ const (
 func (e AuthProvider) ToPointer() *AuthProvider {
 	return &e
 }
+
+// AuthProviderValues returns every known AuthProvider value in schema order.
+func AuthProviderValues() []AuthProvider {
+	return []AuthProvider{
+		AuthProviderAws,
+		AuthProviderAzure,
+		AuthProviderGcp,
+		AuthProviderOauth,
+	}
+}
 func (e *AuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -586,6 +669,15 @@ const (
 func (e AiRateLimitingAdvancedPluginAuthMethod) ToPointer() *AiRateLimitingAdvancedPluginAuthMethod {
 	return &e
 }
+
+// AiRateLimitingAdvancedPluginAuthMethodValues returns every known AiRateLimitingAdvancedPluginAuthMethod value in schema order.
+func AiRateLimitingAdvancedPluginAuthMethodValues() []AiRateLimitingAdvancedPluginAuthMethod {
+	return []AiRateLimitingAdvancedPluginAuthMethod{
+		AiRateLimitingAdvancedPluginAuthMethodClientSecretBasic,
+		AiRateLimitingAdvancedPluginAuthMethodClientSecretJwt,
+		AiRateLimitingAdvancedPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *AiRateLimitingAdvancedPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -615,6 +707,14 @@ const (
 func (e AiRateLimitingAdvancedPluginClientSecretJwtAlg) ToPointer() *AiRateLimitingAdvancedPluginClientSecretJwtAlg {
 	return &e
 }
+
+// AiRateLimitingAdvancedPluginClientSecretJwtAlgValues returns every known AiRateLimitingAdvancedPluginClientSecretJwtAlg value in schema order.
+func AiRateLimitingAdvancedPluginClientSecretJwtAlgValues() []AiRateLimitingAdvancedPluginClientSecretJwtAlg {
+	return []AiRateLimitingAdvancedPluginClientSecretJwtAlg{
+		AiRateLimitingAdvancedPluginClientSecretJwtAlgHs256,
+		AiRateLimitingAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AiRateLimitingAdvancedPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -641,6 +741,14 @@ const (
 
 func (e AiRateLimitingAdvancedPluginGrantType) ToPointer() *AiRateLimitingAdvancedPluginGrantType {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginGrantTypeValues returns every known AiRateLimitingAdvancedPluginGrantType value in schema order.
+func AiRateLimitingAdvancedPluginGrantTypeValues() []AiRateLimitingAdvancedPluginGrantType {
+	return []AiRateLimitingAdvancedPluginGrantType{
+		AiRateLimitingAdvancedPluginGrantTypeClientCredentials,
+		AiRateLimitingAdvancedPluginGrantTypePassword,
+	}
 }
 func (e *AiRateLimitingAdvancedPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1016,6 +1124,15 @@ const (
 func (e SentinelRole) ToPointer() *SentinelRole {
 	return &e
 }
+
+// SentinelRoleValues returns every known SentinelRole value in schema order.
+func SentinelRoleValues() []SentinelRole {
+	return []SentinelRole{
+		SentinelRoleAny,
+		SentinelRoleMaster,
+		SentinelRoleSlave,
+	}
+}
 func (e *SentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1258,6 +1375,15 @@ const (
 func (e Strategy) ToPointer() *Strategy {
 	return &e
 }
+
+// StrategyValues returns every known Strategy value in schema order.
+func StrategyValues() []Strategy {
+	return []Strategy{
+		StrategyCluster,
+		StrategyLocal,
+		StrategyRedis,
+	}
+}
 func (e *Strategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1289,6 +1415,16 @@ const (
 func (e TokensCountStrategy) ToPointer() *TokensCountStrategy {
 	return &e
 }
+
+// TokensCountStrategyValues returns every known TokensCountStrategy value in schema order.
+func TokensCountStrategyValues() []TokensCountStrategy {
+	return []TokensCountStrategy{
+		TokensCountStrategyCompletionTokens,
+		TokensCountStrategyCost,
+		TokensCountStrategyPromptTokens,
+		TokensCountStrategyTotalTokens,
+	}
+}
 func (e *TokensCountStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1319,6 +1455,14 @@ const (
 
 func (e WindowType) ToPointer() *WindowType {
 	return &e
+}
+
+// WindowTypeValues returns every known WindowType value in schema order.
+func WindowTypeValues() []WindowType {
+	return []WindowType{
+		WindowTypeFixed,
+		WindowTypeSliding,
+	}
 }
 func (e *WindowType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1604,6 +1748,16 @@ const (
 
 func (e AiRateLimitingAdvancedPluginProtocols) ToPointer() *AiRateLimitingAdvancedPluginProtocols {
 	return &e
+}
+
+// AiRateLimitingAdvancedPluginProtocolsValues returns every known AiRateLimitingAdvancedPluginProtocols value in schema order.
+func AiRateLimitingAdvancedPluginProtocolsValues() []AiRateLimitingAdvancedPluginProtocols {
+	return []AiRateLimitingAdvancedPluginProtocols{
+		AiRateLimitingAdvancedPluginProtocolsGrpc,
+		AiRateLimitingAdvancedPluginProtocolsGrpcs,
+		AiRateLimitingAdvancedPluginProtocolsHTTP,
+		AiRateLimitingAdvancedPluginProtocolsHTTPS,
+	}
 }
 func (e *AiRateLimitingAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

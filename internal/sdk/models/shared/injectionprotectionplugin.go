@@ -165,6 +165,14 @@ const (
 func (e EnforcementMode) ToPointer() *EnforcementMode {
 	return &e
 }
+
+// EnforcementModeValues returns every known EnforcementMode value in schema order.
+func EnforcementModeValues() []EnforcementMode {
+	return []EnforcementMode{
+		EnforcementModeBlock,
+		EnforcementModeLogOnly,
+	}
+}
 func (e *EnforcementMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -195,6 +203,19 @@ const (
 
 func (e InjectionTypes) ToPointer() *InjectionTypes {
 	return &e
+}
+
+// InjectionTypesValues returns every known InjectionTypes value in schema order.
+func InjectionTypesValues() []InjectionTypes {
+	return []InjectionTypes{
+		InjectionTypesJavaException,
+		InjectionTypesJs,
+		InjectionTypesSQL,
+		InjectionTypesSQLLowSensitivity,
+		InjectionTypesSsi,
+		InjectionTypesXpathAbbreviated,
+		InjectionTypesXpathExtended,
+	}
 }
 func (e *InjectionTypes) UnmarshalJSON(data []byte) error {
 	var v string
@@ -234,6 +255,17 @@ const (
 
 func (e Locations) ToPointer() *Locations {
 	return &e
+}
+
+// LocationsValues returns every known Locations value in schema order.
+func LocationsValues() []Locations {
+	return []Locations{
+		LocationsBody,
+		LocationsHeaders,
+		LocationsPath,
+		LocationsPathAndQuery,
+		LocationsQuery,
+	}
 }
 func (e *Locations) UnmarshalJSON(data []byte) error {
 	var v string
@@ -336,6 +368,16 @@ const (
 
 func (e InjectionProtectionPluginProtocols) ToPointer() *InjectionProtectionPluginProtocols {
 	return &e
+}
+
+// InjectionProtectionPluginProtocolsValues returns every known InjectionProtectionPluginProtocols value in schema order.
+func InjectionProtectionPluginProtocolsValues() []InjectionProtectionPluginProtocols {
+	return []InjectionProtectionPluginProtocols{
+		InjectionProtectionPluginProtocolsGrpc,
+		InjectionProtectionPluginProtocolsGrpcs,
+		InjectionProtectionPluginProtocolsHTTP,
+		InjectionProtectionPluginProtocolsHTTPS,
+	}
 }
 func (e *InjectionProtectionPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

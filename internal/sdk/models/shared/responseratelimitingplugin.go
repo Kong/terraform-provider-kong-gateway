@@ -134,6 +134,15 @@ const (
 func (e ResponseRatelimitingPluginLimitBy) ToPointer() *ResponseRatelimitingPluginLimitBy {
 	return &e
 }
+
+// ResponseRatelimitingPluginLimitByValues returns every known ResponseRatelimitingPluginLimitBy value in schema order.
+func ResponseRatelimitingPluginLimitByValues() []ResponseRatelimitingPluginLimitBy {
+	return []ResponseRatelimitingPluginLimitBy{
+		ResponseRatelimitingPluginLimitByConsumer,
+		ResponseRatelimitingPluginLimitByCredential,
+		ResponseRatelimitingPluginLimitByIP,
+	}
+}
 func (e *ResponseRatelimitingPluginLimitBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -226,6 +235,15 @@ const (
 func (e ResponseRatelimitingPluginPolicy) ToPointer() *ResponseRatelimitingPluginPolicy {
 	return &e
 }
+
+// ResponseRatelimitingPluginPolicyValues returns every known ResponseRatelimitingPluginPolicy value in schema order.
+func ResponseRatelimitingPluginPolicyValues() []ResponseRatelimitingPluginPolicy {
+	return []ResponseRatelimitingPluginPolicy{
+		ResponseRatelimitingPluginPolicyCluster,
+		ResponseRatelimitingPluginPolicyLocal,
+		ResponseRatelimitingPluginPolicyRedis,
+	}
+}
 func (e *ResponseRatelimitingPluginPolicy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -256,6 +274,16 @@ const (
 
 func (e ResponseRatelimitingPluginAuthProvider) ToPointer() *ResponseRatelimitingPluginAuthProvider {
 	return &e
+}
+
+// ResponseRatelimitingPluginAuthProviderValues returns every known ResponseRatelimitingPluginAuthProvider value in schema order.
+func ResponseRatelimitingPluginAuthProviderValues() []ResponseRatelimitingPluginAuthProvider {
+	return []ResponseRatelimitingPluginAuthProvider{
+		ResponseRatelimitingPluginAuthProviderAws,
+		ResponseRatelimitingPluginAuthProviderAzure,
+		ResponseRatelimitingPluginAuthProviderGcp,
+		ResponseRatelimitingPluginAuthProviderOauth,
+	}
 }
 func (e *ResponseRatelimitingPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
@@ -289,6 +317,15 @@ const (
 func (e ResponseRatelimitingPluginAuthMethod) ToPointer() *ResponseRatelimitingPluginAuthMethod {
 	return &e
 }
+
+// ResponseRatelimitingPluginAuthMethodValues returns every known ResponseRatelimitingPluginAuthMethod value in schema order.
+func ResponseRatelimitingPluginAuthMethodValues() []ResponseRatelimitingPluginAuthMethod {
+	return []ResponseRatelimitingPluginAuthMethod{
+		ResponseRatelimitingPluginAuthMethodClientSecretBasic,
+		ResponseRatelimitingPluginAuthMethodClientSecretJwt,
+		ResponseRatelimitingPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *ResponseRatelimitingPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -318,6 +355,14 @@ const (
 func (e ResponseRatelimitingPluginClientSecretJwtAlg) ToPointer() *ResponseRatelimitingPluginClientSecretJwtAlg {
 	return &e
 }
+
+// ResponseRatelimitingPluginClientSecretJwtAlgValues returns every known ResponseRatelimitingPluginClientSecretJwtAlg value in schema order.
+func ResponseRatelimitingPluginClientSecretJwtAlgValues() []ResponseRatelimitingPluginClientSecretJwtAlg {
+	return []ResponseRatelimitingPluginClientSecretJwtAlg{
+		ResponseRatelimitingPluginClientSecretJwtAlgHs256,
+		ResponseRatelimitingPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *ResponseRatelimitingPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -344,6 +389,14 @@ const (
 
 func (e ResponseRatelimitingPluginGrantType) ToPointer() *ResponseRatelimitingPluginGrantType {
 	return &e
+}
+
+// ResponseRatelimitingPluginGrantTypeValues returns every known ResponseRatelimitingPluginGrantType value in schema order.
+func ResponseRatelimitingPluginGrantTypeValues() []ResponseRatelimitingPluginGrantType {
+	return []ResponseRatelimitingPluginGrantType{
+		ResponseRatelimitingPluginGrantTypeClientCredentials,
+		ResponseRatelimitingPluginGrantTypePassword,
+	}
 }
 func (e *ResponseRatelimitingPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -751,6 +804,8 @@ func (r *ResponseRatelimitingPluginRedis) GetUsername() *string {
 type ResponseRatelimitingPluginConfig struct {
 	// A boolean value that determines if the requests should be blocked as soon as one limit is being exceeded. This will block requests that are supposed to consume other limits too.
 	BlockOnFirstViolation *bool `json:"block_on_first_violation,omitempty"`
+	// Overrides the computed rate-limiting key with a literal value for this request, regardless of `limit_by`.
+	CustomKey *string `json:"custom_key,omitempty"`
 	// A boolean value that determines if the requests should be proxied even if Kong has troubles connecting a third-party datastore. If `true`, requests will be proxied anyway, effectively disabling the rate-limiting function until the datastore is working again. If `false`, then the clients will see `500` errors.
 	FaultTolerant *bool `json:"fault_tolerant,omitempty"`
 	// The name of the response header used to increment the counters.
@@ -783,6 +838,13 @@ func (r *ResponseRatelimitingPluginConfig) GetBlockOnFirstViolation() *bool {
 		return nil
 	}
 	return r.BlockOnFirstViolation
+}
+
+func (r *ResponseRatelimitingPluginConfig) GetCustomKey() *string {
+	if r == nil {
+		return nil
+	}
+	return r.CustomKey
 }
 
 func (r *ResponseRatelimitingPluginConfig) GetFaultTolerant() *bool {
@@ -857,6 +919,28 @@ func (r *ResponseRatelimitingPluginConsumer) GetID() *string {
 	return r.ID
 }
 
+type ResponseRatelimitingPluginExpressions struct {
+	CustomKey *string `json:"custom_key,omitempty"`
+}
+
+func (r ResponseRatelimitingPluginExpressions) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *ResponseRatelimitingPluginExpressions) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *ResponseRatelimitingPluginExpressions) GetCustomKey() *string {
+	if r == nil {
+		return nil
+	}
+	return r.CustomKey
+}
+
 type ResponseRatelimitingPluginProtocols string
 
 const (
@@ -868,6 +952,16 @@ const (
 
 func (e ResponseRatelimitingPluginProtocols) ToPointer() *ResponseRatelimitingPluginProtocols {
 	return &e
+}
+
+// ResponseRatelimitingPluginProtocolsValues returns every known ResponseRatelimitingPluginProtocols value in schema order.
+func ResponseRatelimitingPluginProtocolsValues() []ResponseRatelimitingPluginProtocols {
+	return []ResponseRatelimitingPluginProtocols{
+		ResponseRatelimitingPluginProtocolsGrpc,
+		ResponseRatelimitingPluginProtocolsGrpcs,
+		ResponseRatelimitingPluginProtocolsHTTP,
+		ResponseRatelimitingPluginProtocolsHTTPS,
+	}
 }
 func (e *ResponseRatelimitingPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
@@ -958,7 +1052,8 @@ type ResponseRatelimitingPlugin struct {
 	UpdatedAt *int64                            `json:"updated_at,omitempty"`
 	Config    *ResponseRatelimitingPluginConfig `json:"config,omitempty"`
 	// If set, the plugin will activate only for requests where the specified has been authenticated. (Note that some plugins can not be restricted to consumers this way.). Leave unset for the plugin to activate regardless of the authenticated Consumer.
-	Consumer *ResponseRatelimitingPluginConsumer `json:"consumer,omitempty"`
+	Consumer    *ResponseRatelimitingPluginConsumer    `json:"consumer,omitempty"`
+	Expressions *ResponseRatelimitingPluginExpressions `json:"expressions,omitempty"`
 	// A set of strings representing HTTP protocols.
 	Protocols []ResponseRatelimitingPluginProtocols `json:"protocols,omitempty"`
 	// If set, the plugin will only activate when receiving requests via the specified route. Leave unset for the plugin to activate regardless of the route being used.
@@ -1057,6 +1152,13 @@ func (r *ResponseRatelimitingPlugin) GetConsumer() *ResponseRatelimitingPluginCo
 		return nil
 	}
 	return r.Consumer
+}
+
+func (r *ResponseRatelimitingPlugin) GetExpressions() *ResponseRatelimitingPluginExpressions {
+	if r == nil {
+		return nil
+	}
+	return r.Expressions
 }
 
 func (r *ResponseRatelimitingPlugin) GetProtocols() []ResponseRatelimitingPluginProtocols {

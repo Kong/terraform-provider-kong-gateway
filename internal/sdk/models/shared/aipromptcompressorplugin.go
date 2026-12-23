@@ -171,6 +171,14 @@ const (
 func (e CompressorType) ToPointer() *CompressorType {
 	return &e
 }
+
+// CompressorTypeValues returns every known CompressorType value in schema order.
+func CompressorTypeValues() []CompressorType {
+	return []CompressorType{
+		CompressorTypeRate,
+		CompressorTypeTargetToken,
+	}
+}
 func (e *CompressorType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -197,6 +205,15 @@ const (
 
 func (e MessageType) ToPointer() *MessageType {
 	return &e
+}
+
+// MessageTypeValues returns every known MessageType value in schema order.
+func MessageTypeValues() []MessageType {
+	return []MessageType{
+		MessageTypeAssistant,
+		MessageTypeSystem,
+		MessageTypeUser,
+	}
 }
 func (e *MessageType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -358,6 +375,16 @@ const (
 
 func (e AiPromptCompressorPluginProtocols) ToPointer() *AiPromptCompressorPluginProtocols {
 	return &e
+}
+
+// AiPromptCompressorPluginProtocolsValues returns every known AiPromptCompressorPluginProtocols value in schema order.
+func AiPromptCompressorPluginProtocolsValues() []AiPromptCompressorPluginProtocols {
+	return []AiPromptCompressorPluginProtocols{
+		AiPromptCompressorPluginProtocolsGrpc,
+		AiPromptCompressorPluginProtocolsGrpcs,
+		AiPromptCompressorPluginProtocolsHTTP,
+		AiPromptCompressorPluginProtocolsHTTPS,
+	}
 }
 func (e *AiPromptCompressorPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

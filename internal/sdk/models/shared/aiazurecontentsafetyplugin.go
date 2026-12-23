@@ -152,7 +152,7 @@ func (c *Categories) GetRejectionLevel() int64 {
 	return c.RejectionLevel
 }
 
-// AiAzureContentSafetyPluginGuardingMode - The guard mode to use for the request
+// AiAzureContentSafetyPluginGuardingMode - The guardrail mode to use for the request.
 type AiAzureContentSafetyPluginGuardingMode string
 
 const (
@@ -163,6 +163,15 @@ const (
 
 func (e AiAzureContentSafetyPluginGuardingMode) ToPointer() *AiAzureContentSafetyPluginGuardingMode {
 	return &e
+}
+
+// AiAzureContentSafetyPluginGuardingModeValues returns every known AiAzureContentSafetyPluginGuardingMode value in schema order.
+func AiAzureContentSafetyPluginGuardingModeValues() []AiAzureContentSafetyPluginGuardingMode {
+	return []AiAzureContentSafetyPluginGuardingMode{
+		AiAzureContentSafetyPluginGuardingModeBoth,
+		AiAzureContentSafetyPluginGuardingModeInput,
+		AiAzureContentSafetyPluginGuardingModeOutput,
+	}
 }
 func (e *AiAzureContentSafetyPluginGuardingMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -193,6 +202,14 @@ const (
 func (e OutputType) ToPointer() *OutputType {
 	return &e
 }
+
+// OutputTypeValues returns every known OutputType value in schema order.
+func OutputTypeValues() []OutputType {
+	return []OutputType{
+		OutputTypeEightSeverityLevels,
+		OutputTypeFourSeverityLevels,
+	}
+}
 func (e *OutputType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -209,6 +226,45 @@ func (e *OutputType) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// AiAzureContentSafetyPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiAzureContentSafetyPluginRejectionMode string
+
+const (
+	AiAzureContentSafetyPluginRejectionModeNone    AiAzureContentSafetyPluginRejectionMode = "none"
+	AiAzureContentSafetyPluginRejectionModeStealth AiAzureContentSafetyPluginRejectionMode = "stealth"
+	AiAzureContentSafetyPluginRejectionModeVerbose AiAzureContentSafetyPluginRejectionMode = "verbose"
+)
+
+func (e AiAzureContentSafetyPluginRejectionMode) ToPointer() *AiAzureContentSafetyPluginRejectionMode {
+	return &e
+}
+
+// AiAzureContentSafetyPluginRejectionModeValues returns every known AiAzureContentSafetyPluginRejectionMode value in schema order.
+func AiAzureContentSafetyPluginRejectionModeValues() []AiAzureContentSafetyPluginRejectionMode {
+	return []AiAzureContentSafetyPluginRejectionMode{
+		AiAzureContentSafetyPluginRejectionModeNone,
+		AiAzureContentSafetyPluginRejectionModeStealth,
+		AiAzureContentSafetyPluginRejectionModeVerbose,
+	}
+}
+func (e *AiAzureContentSafetyPluginRejectionMode) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "none":
+		fallthrough
+	case "stealth":
+		fallthrough
+	case "verbose":
+		*e = AiAzureContentSafetyPluginRejectionMode(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AiAzureContentSafetyPluginRejectionMode: %v", v)
+	}
+}
+
 // AiAzureContentSafetyPluginTextSource - Select where to pick the 'text' for the Azure Content Services request.
 type AiAzureContentSafetyPluginTextSource string
 
@@ -220,6 +276,15 @@ const (
 
 func (e AiAzureContentSafetyPluginTextSource) ToPointer() *AiAzureContentSafetyPluginTextSource {
 	return &e
+}
+
+// AiAzureContentSafetyPluginTextSourceValues returns every known AiAzureContentSafetyPluginTextSource value in schema order.
+func AiAzureContentSafetyPluginTextSourceValues() []AiAzureContentSafetyPluginTextSource {
+	return []AiAzureContentSafetyPluginTextSource{
+		AiAzureContentSafetyPluginTextSourceConcatenateAllContent,
+		AiAzureContentSafetyPluginTextSourceConcatenateUserContent,
+		AiAzureContentSafetyPluginTextSourceLastMessage,
+	}
 }
 func (e *AiAzureContentSafetyPluginTextSource) UnmarshalJSON(data []byte) error {
 	var v string
@@ -258,7 +323,9 @@ type AiAzureContentSafetyPluginConfig struct {
 	ContentSafetyKey *string `json:"content_safety_key,omitempty"`
 	// Full URL, inc protocol, of the Azure Content Safety instance.
 	ContentSafetyURL string `json:"content_safety_url"`
-	// The guard mode to use for the request
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool `json:"continue_on_detection,omitempty"`
+	// The guardrail mode to use for the request.
 	GuardingMode *AiAzureContentSafetyPluginGuardingMode `json:"guarding_mode,omitempty"`
 	// Tells Azure to reject the request if any blocklist filter is hit.
 	HaltOnBlocklistHit *bool `json:"halt_on_blocklist_hit,omitempty"`
@@ -266,13 +333,15 @@ type AiAzureContentSafetyPluginConfig struct {
 	LogBlockedContent *bool `json:"log_blocked_content,omitempty"`
 	// See https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/content-filter#content-filtering-categories
 	OutputType *OutputType `json:"output_type,omitempty"`
-	// The amount of bytes receiving from upstream to be buffered before sending to the guardrails service. This only applies to the response content guard.
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiAzureContentSafetyPluginRejectionMode `json:"rejection_mode,omitempty"`
+	// The amount of bytes receiving from upstream to be buffered before sending to the guardrail service. This only applies to the response content guard.
 	ResponseBufferSize *float64 `json:"response_buffer_size,omitempty"`
 	// Set true to tell the caller why their request was rejected, if so.
 	RevealFailureReason *bool `json:"reveal_failure_reason,omitempty"`
-	// Whether to verify the certificate presented by the Azure Content Safety service when using HTTPS.
+	// Whether to verify the SSL certificate of the guardrail service endpoint.
 	SslVerify *bool `json:"ssl_verify,omitempty"`
-	// Stop processing if an error occurs
+	// Stop processing if an error occurs.
 	StopOnError *bool `json:"stop_on_error,omitempty"`
 	// Select where to pick the 'text' for the Azure Content Services request.
 	TextSource *AiAzureContentSafetyPluginTextSource `json:"text_source,omitempty"`
@@ -352,6 +421,13 @@ func (a *AiAzureContentSafetyPluginConfig) GetContentSafetyURL() string {
 	return a.ContentSafetyURL
 }
 
+func (a *AiAzureContentSafetyPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
+}
+
 func (a *AiAzureContentSafetyPluginConfig) GetGuardingMode() *AiAzureContentSafetyPluginGuardingMode {
 	if a == nil {
 		return nil
@@ -378,6 +454,13 @@ func (a *AiAzureContentSafetyPluginConfig) GetOutputType() *OutputType {
 		return nil
 	}
 	return a.OutputType
+}
+
+func (a *AiAzureContentSafetyPluginConfig) GetRejectionMode() *AiAzureContentSafetyPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiAzureContentSafetyPluginConfig) GetResponseBufferSize() *float64 {
@@ -426,6 +509,16 @@ const (
 
 func (e AiAzureContentSafetyPluginProtocols) ToPointer() *AiAzureContentSafetyPluginProtocols {
 	return &e
+}
+
+// AiAzureContentSafetyPluginProtocolsValues returns every known AiAzureContentSafetyPluginProtocols value in schema order.
+func AiAzureContentSafetyPluginProtocolsValues() []AiAzureContentSafetyPluginProtocols {
+	return []AiAzureContentSafetyPluginProtocols{
+		AiAzureContentSafetyPluginProtocolsGrpc,
+		AiAzureContentSafetyPluginProtocolsGrpcs,
+		AiAzureContentSafetyPluginProtocolsHTTP,
+		AiAzureContentSafetyPluginProtocolsHTTPS,
+	}
 }
 func (e *AiAzureContentSafetyPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

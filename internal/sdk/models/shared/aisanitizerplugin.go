@@ -150,6 +150,32 @@ const (
 func (e Anonymize) ToPointer() *Anonymize {
 	return &e
 }
+
+// AnonymizeValues returns every known Anonymize value in schema order.
+func AnonymizeValues() []Anonymize {
+	return []Anonymize{
+		AnonymizeAll,
+		AnonymizeAllAndCredentials,
+		AnonymizeBank,
+		AnonymizeCredentials,
+		AnonymizeCreditcard,
+		AnonymizeCrypto,
+		AnonymizeCustom,
+		AnonymizeDate,
+		AnonymizeDomain,
+		AnonymizeDriverlicense,
+		AnonymizeEmail,
+		AnonymizeGeneral,
+		AnonymizeIP,
+		AnonymizeMedical,
+		AnonymizeNationalid,
+		AnonymizeNrp,
+		AnonymizePassport,
+		AnonymizePhone,
+		AnonymizeSsn,
+		AnonymizeURL,
+	}
+}
 func (e *Anonymize) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -251,6 +277,14 @@ const (
 func (e RedactType) ToPointer() *RedactType {
 	return &e
 }
+
+// RedactTypeValues returns every known RedactType value in schema order.
+func RedactTypeValues() []RedactType {
+	return []RedactType{
+		RedactTypePlaceholder,
+		RedactTypeSynthetic,
+	}
+}
 func (e *RedactType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -267,6 +301,45 @@ func (e *RedactType) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// AiSanitizerPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiSanitizerPluginRejectionMode string
+
+const (
+	AiSanitizerPluginRejectionModeNone    AiSanitizerPluginRejectionMode = "none"
+	AiSanitizerPluginRejectionModeStealth AiSanitizerPluginRejectionMode = "stealth"
+	AiSanitizerPluginRejectionModeVerbose AiSanitizerPluginRejectionMode = "verbose"
+)
+
+func (e AiSanitizerPluginRejectionMode) ToPointer() *AiSanitizerPluginRejectionMode {
+	return &e
+}
+
+// AiSanitizerPluginRejectionModeValues returns every known AiSanitizerPluginRejectionMode value in schema order.
+func AiSanitizerPluginRejectionModeValues() []AiSanitizerPluginRejectionMode {
+	return []AiSanitizerPluginRejectionMode{
+		AiSanitizerPluginRejectionModeNone,
+		AiSanitizerPluginRejectionModeStealth,
+		AiSanitizerPluginRejectionModeVerbose,
+	}
+}
+func (e *AiSanitizerPluginRejectionMode) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "none":
+		fallthrough
+	case "stealth":
+		fallthrough
+	case "verbose":
+		*e = AiSanitizerPluginRejectionMode(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AiSanitizerPluginRejectionMode: %v", v)
+	}
+}
+
 // SanitizationMode - The sanitization mode to use for the request
 type SanitizationMode string
 
@@ -278,6 +351,15 @@ const (
 
 func (e SanitizationMode) ToPointer() *SanitizationMode {
 	return &e
+}
+
+// SanitizationModeValues returns every known SanitizationMode value in schema order.
+func SanitizationModeValues() []SanitizationMode {
+	return []SanitizationMode{
+		SanitizationModeBoth,
+		SanitizationModeInput,
+		SanitizationModeOutput,
+	}
 }
 func (e *SanitizationMode) UnmarshalJSON(data []byte) error {
 	var v string
@@ -304,6 +386,8 @@ type AiSanitizerPluginConfig struct {
 	Anonymize []Anonymize `json:"anonymize,omitempty"`
 	// Whether to block requests containing PII data
 	BlockIfDetected *bool `json:"block_if_detected,omitempty"`
+	// If true, the guardrail will not block the request or response. Sanitization data and details will still be visible via kong logs. You can expect this field to work coherently with `sanitization_mode` parameter.
+	ContinueOnDetection *bool `json:"continue_on_detection,omitempty"`
 	// List of custom patterns to be used for anonymization
 	CustomPatterns []CustomPatterns `json:"custom_patterns,omitempty"`
 	// The host of the sanitizer
@@ -316,6 +400,8 @@ type AiSanitizerPluginConfig struct {
 	RecoverRedacted *bool `json:"recover_redacted,omitempty"`
 	// What value to be used to redacted to
 	RedactType *RedactType `json:"redact_type,omitempty"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiSanitizerPluginRejectionMode `json:"rejection_mode,omitempty"`
 	// The sanitization mode to use for the request
 	SanitizationMode *SanitizationMode `json:"sanitization_mode,omitempty"`
 	// The protocol can be http and https
@@ -324,7 +410,7 @@ type AiSanitizerPluginConfig struct {
 	SkipLoggingSanitizedItems *bool `json:"skip_logging_sanitized_items,omitempty"`
 	// Stop processing if an error occurs.
 	StopOnError *bool `json:"stop_on_error,omitempty"`
-	// Connection timeout with the sanitizer
+	// Connection timeout with the sanitizer service.
 	Timeout *float64 `json:"timeout,omitempty"`
 }
 
@@ -358,6 +444,13 @@ func (a *AiSanitizerPluginConfig) GetBlockIfDetected() *bool {
 		return nil
 	}
 	return a.BlockIfDetected
+}
+
+func (a *AiSanitizerPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiSanitizerPluginConfig) GetCustomPatterns() []CustomPatterns {
@@ -400,6 +493,13 @@ func (a *AiSanitizerPluginConfig) GetRedactType() *RedactType {
 		return nil
 	}
 	return a.RedactType
+}
+
+func (a *AiSanitizerPluginConfig) GetRejectionMode() *AiSanitizerPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiSanitizerPluginConfig) GetSanitizationMode() *SanitizationMode {
@@ -494,6 +594,16 @@ const (
 
 func (e AiSanitizerPluginProtocols) ToPointer() *AiSanitizerPluginProtocols {
 	return &e
+}
+
+// AiSanitizerPluginProtocolsValues returns every known AiSanitizerPluginProtocols value in schema order.
+func AiSanitizerPluginProtocolsValues() []AiSanitizerPluginProtocols {
+	return []AiSanitizerPluginProtocols{
+		AiSanitizerPluginProtocolsGrpc,
+		AiSanitizerPluginProtocolsGrpcs,
+		AiSanitizerPluginProtocolsHTTP,
+		AiSanitizerPluginProtocolsHTTPS,
+	}
 }
 func (e *AiSanitizerPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

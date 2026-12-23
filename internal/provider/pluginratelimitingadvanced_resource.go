@@ -9,11 +9,14 @@ import (
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -38,23 +41,23 @@ type PluginRateLimitingAdvancedResource struct {
 
 // PluginRateLimitingAdvancedResourceModel describes the resource data model.
 type PluginRateLimitingAdvancedResourceModel struct {
-	Condition     types.String                                   `tfsdk:"condition"`
-	Config        *tfTypes.RateLimitingAdvancedPluginConfig      `tfsdk:"config"`
-	Consumer      *tfTypes.Set                                   `tfsdk:"consumer"`
-	ConsumerGroup *tfTypes.Set                                   `tfsdk:"consumer_group"`
-	CreatedAt     types.Int64                                    `tfsdk:"created_at"`
-	Enabled       types.Bool                                     `tfsdk:"enabled"`
-	Expressions   *tfTypes.RateLimitingAdvancedPluginExpressions `tfsdk:"expressions"`
-	ID            types.String                                   `tfsdk:"id"`
-	InstanceName  types.String                                   `tfsdk:"instance_name"`
-	Ordering      *tfTypes.ACLPluginOrdering                     `tfsdk:"ordering"`
-	Partials      []tfTypes.ACLPluginPartials                    `tfsdk:"partials"`
-	Protocols     []types.String                                 `tfsdk:"protocols"`
-	Route         *tfTypes.Set                                   `tfsdk:"route"`
-	Service       *tfTypes.Set                                   `tfsdk:"service"`
-	Tags          []types.String                                 `tfsdk:"tags"`
-	UpdatedAt     types.Int64                                    `tfsdk:"updated_at"`
-	Workspace     types.String                                   `tfsdk:"workspace"`
+	Condition     types.String                              `tfsdk:"condition"`
+	Config        *tfTypes.RateLimitingAdvancedPluginConfig `tfsdk:"config"`
+	Consumer      *tfTypes.Set                              `tfsdk:"consumer"`
+	ConsumerGroup *tfTypes.Set                              `tfsdk:"consumer_group"`
+	CreatedAt     types.Int64                               `tfsdk:"created_at"`
+	Enabled       types.Bool                                `tfsdk:"enabled"`
+	Expressions   *tfTypes.Expressions                      `tfsdk:"expressions"`
+	ID            types.String                              `tfsdk:"id"`
+	InstanceName  types.String                              `tfsdk:"instance_name"`
+	Ordering      *tfTypes.ACLPluginOrdering                `tfsdk:"ordering"`
+	Partials      []tfTypes.ACLPluginPartials               `tfsdk:"partials"`
+	Protocols     []types.String                            `tfsdk:"protocols"`
+	Route         *tfTypes.Set                              `tfsdk:"route"`
+	Service       *tfTypes.Set                              `tfsdk:"service"`
+	Tags          []types.String                            `tfsdk:"tags"`
+	UpdatedAt     types.Int64                               `tfsdk:"updated_at"`
+	Workspace     types.String                              `tfsdk:"workspace"`
 }
 
 func (r *PluginRateLimitingAdvancedResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -116,7 +119,7 @@ func (r *PluginRateLimitingAdvancedResource) Schema(ctx context.Context, req res
 					"disable_penalty": schema.BoolAttribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `If set to ` + "`" + `true` + "`" + `, this doesn't count denied requests (status = ` + "`" + `429` + "`" + `). If set to ` + "`" + `false` + "`" + `, all requests, including denied ones, are counted. This parameter only affects the ` + "`" + `sliding` + "`" + ` window_type.`,
+						Description: `If set to ` + "`" + `true` + "`" + `, the counters incremented by this instance are rolled back if the request ends up with being denied (by itself or by another instance). If set to ` + "`" + `false` + "`" + `, the counters incremented by this instance are not rolled back on denial.`,
 					},
 					"enforce_consumer_groups": schema.BoolAttribute{
 						Computed:    true,
@@ -170,6 +173,19 @@ func (r *PluginRateLimitingAdvancedResource) Schema(ctx context.Context, req res
 						Computed:    true,
 						Optional:    true,
 						Description: `The shared dictionary where concurrency control locks are stored. The default shared dictionary is ` + "`" + `kong_locks` + "`" + `. The shared dictionary should be declare in nginx-kong.conf.`,
+					},
+					"missing_identifier_behavior": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `What to do when ` + "`" + `identifier` + "`" + ` cannot resolve a value for the request. ` + "`" + `ip` + "`" + ` falls back to the client IP address. ` + "`" + `reject` + "`" + ` responds with ` + "`" + `403 Forbidden` + "`" + ` and does not count the request. ` + "`" + `skip` + "`" + ` lets the request through without counting it. ` + "`" + `fixed_key` + "`" + ` counts the request under one shared, fixed key. must be one of ["fixed_key", "ip", "reject", "skip"]`,
+						Validators: []validator.String{
+							stringvalidator.OneOf(
+								"fixed_key",
+								"ip",
+								"reject",
+								"skip",
+							),
+						},
 					},
 					"namespace": schema.StringAttribute{
 						Computed:    true,
@@ -396,6 +412,9 @@ func (r *PluginRateLimitingAdvancedResource) Schema(ctx context.Context, req res
 									},
 								},
 								Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 							"connect_timeout": schema.Int64Attribute{
 								Computed:    true,
@@ -504,6 +523,9 @@ func (r *PluginRateLimitingAdvancedResource) Schema(ctx context.Context, req res
 									},
 								},
 								Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtLeast(1),
+								},
 							},
 							"sentinel_password": schema.StringAttribute{
 								Computed:    true,
@@ -784,10 +806,13 @@ func (r *PluginRateLimitingAdvancedResource) Schema(ctx context.Context, req res
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

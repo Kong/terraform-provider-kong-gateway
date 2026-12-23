@@ -133,6 +133,15 @@ const (
 func (e AccessTokenConsumerBy) ToPointer() *AccessTokenConsumerBy {
 	return &e
 }
+
+// AccessTokenConsumerByValues returns every known AccessTokenConsumerBy value in schema order.
+func AccessTokenConsumerByValues() []AccessTokenConsumerBy {
+	return []AccessTokenConsumerBy{
+		AccessTokenConsumerByCustomID,
+		AccessTokenConsumerByID,
+		AccessTokenConsumerByUsername,
+	}
+}
 func (e *AccessTokenConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -161,6 +170,15 @@ const (
 
 func (e AccessTokenIntrospectionConsumerBy) ToPointer() *AccessTokenIntrospectionConsumerBy {
 	return &e
+}
+
+// AccessTokenIntrospectionConsumerByValues returns every known AccessTokenIntrospectionConsumerBy value in schema order.
+func AccessTokenIntrospectionConsumerByValues() []AccessTokenIntrospectionConsumerBy {
+	return []AccessTokenIntrospectionConsumerBy{
+		AccessTokenIntrospectionConsumerByCustomID,
+		AccessTokenIntrospectionConsumerByID,
+		AccessTokenIntrospectionConsumerByUsername,
+	}
 }
 func (e *AccessTokenIntrospectionConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -247,6 +265,24 @@ const (
 func (e AccessTokenSigningAlgorithm) ToPointer() *AccessTokenSigningAlgorithm {
 	return &e
 }
+
+// AccessTokenSigningAlgorithmValues returns every known AccessTokenSigningAlgorithm value in schema order.
+func AccessTokenSigningAlgorithmValues() []AccessTokenSigningAlgorithm {
+	return []AccessTokenSigningAlgorithm{
+		AccessTokenSigningAlgorithmEs256,
+		AccessTokenSigningAlgorithmEs384,
+		AccessTokenSigningAlgorithmEs512,
+		AccessTokenSigningAlgorithmEdDsa,
+		AccessTokenSigningAlgorithmHs256,
+		AccessTokenSigningAlgorithmHs384,
+		AccessTokenSigningAlgorithmHs512,
+		AccessTokenSigningAlgorithmPs256,
+		AccessTokenSigningAlgorithmPs384,
+		AccessTokenSigningAlgorithmPs512,
+		AccessTokenSigningAlgorithmRs256,
+		AccessTokenSigningAlgorithmRs512,
+	}
+}
 func (e *AccessTokenSigningAlgorithm) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -294,6 +330,15 @@ const (
 func (e ChannelTokenConsumerBy) ToPointer() *ChannelTokenConsumerBy {
 	return &e
 }
+
+// ChannelTokenConsumerByValues returns every known ChannelTokenConsumerBy value in schema order.
+func ChannelTokenConsumerByValues() []ChannelTokenConsumerBy {
+	return []ChannelTokenConsumerBy{
+		ChannelTokenConsumerByCustomID,
+		ChannelTokenConsumerByID,
+		ChannelTokenConsumerByUsername,
+	}
+}
 func (e *ChannelTokenConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -322,6 +367,15 @@ const (
 
 func (e ChannelTokenIntrospectionConsumerBy) ToPointer() *ChannelTokenIntrospectionConsumerBy {
 	return &e
+}
+
+// ChannelTokenIntrospectionConsumerByValues returns every known ChannelTokenIntrospectionConsumerBy value in schema order.
+func ChannelTokenIntrospectionConsumerByValues() []ChannelTokenIntrospectionConsumerBy {
+	return []ChannelTokenIntrospectionConsumerBy{
+		ChannelTokenIntrospectionConsumerByCustomID,
+		ChannelTokenIntrospectionConsumerByID,
+		ChannelTokenIntrospectionConsumerByUsername,
+	}
 }
 func (e *ChannelTokenIntrospectionConsumerBy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -407,6 +461,24 @@ const (
 
 func (e ChannelTokenSigningAlgorithm) ToPointer() *ChannelTokenSigningAlgorithm {
 	return &e
+}
+
+// ChannelTokenSigningAlgorithmValues returns every known ChannelTokenSigningAlgorithm value in schema order.
+func ChannelTokenSigningAlgorithmValues() []ChannelTokenSigningAlgorithm {
+	return []ChannelTokenSigningAlgorithm{
+		ChannelTokenSigningAlgorithmEs256,
+		ChannelTokenSigningAlgorithmEs384,
+		ChannelTokenSigningAlgorithmEs512,
+		ChannelTokenSigningAlgorithmEdDsa,
+		ChannelTokenSigningAlgorithmHs256,
+		ChannelTokenSigningAlgorithmHs384,
+		ChannelTokenSigningAlgorithmHs512,
+		ChannelTokenSigningAlgorithmPs256,
+		ChannelTokenSigningAlgorithmPs384,
+		ChannelTokenSigningAlgorithmPs512,
+		ChannelTokenSigningAlgorithmRs256,
+		ChannelTokenSigningAlgorithmRs512,
+	}
 }
 func (e *ChannelTokenSigningAlgorithm) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1845,6 +1917,16 @@ const (
 
 func (e JwtSignerPluginProtocols) ToPointer() *JwtSignerPluginProtocols {
 	return &e
+}
+
+// JwtSignerPluginProtocolsValues returns every known JwtSignerPluginProtocols value in schema order.
+func JwtSignerPluginProtocolsValues() []JwtSignerPluginProtocols {
+	return []JwtSignerPluginProtocols{
+		JwtSignerPluginProtocolsGrpc,
+		JwtSignerPluginProtocolsGrpcs,
+		JwtSignerPluginProtocolsHTTP,
+		JwtSignerPluginProtocolsHTTPS,
+	}
 }
 func (e *JwtSignerPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -139,6 +139,21 @@ const (
 func (e Methods) ToPointer() *Methods {
 	return &e
 }
+
+// MethodsValues returns every known Methods value in schema order.
+func MethodsValues() []Methods {
+	return []Methods{
+		MethodsConnect,
+		MethodsDelete,
+		MethodsGet,
+		MethodsHead,
+		MethodsOptions,
+		MethodsPatch,
+		MethodsPost,
+		MethodsPut,
+		MethodsTrace,
+	}
+}
 func (e *Methods) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -275,6 +290,16 @@ const (
 
 func (e CorsPluginProtocols) ToPointer() *CorsPluginProtocols {
 	return &e
+}
+
+// CorsPluginProtocolsValues returns every known CorsPluginProtocols value in schema order.
+func CorsPluginProtocolsValues() []CorsPluginProtocols {
+	return []CorsPluginProtocols{
+		CorsPluginProtocolsGrpc,
+		CorsPluginProtocolsGrpcs,
+		CorsPluginProtocolsHTTP,
+		CorsPluginProtocolsHTTPS,
+	}
 }
 func (e *CorsPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

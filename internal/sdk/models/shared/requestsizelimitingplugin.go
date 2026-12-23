@@ -134,6 +134,15 @@ const (
 func (e SizeUnit) ToPointer() *SizeUnit {
 	return &e
 }
+
+// SizeUnitValues returns every known SizeUnit value in schema order.
+func SizeUnitValues() []SizeUnit {
+	return []SizeUnit{
+		SizeUnitBytes,
+		SizeUnitKilobytes,
+		SizeUnitMegabytes,
+	}
+}
 func (e *SizeUnit) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -227,6 +236,16 @@ const (
 
 func (e RequestSizeLimitingPluginProtocols) ToPointer() *RequestSizeLimitingPluginProtocols {
 	return &e
+}
+
+// RequestSizeLimitingPluginProtocolsValues returns every known RequestSizeLimitingPluginProtocols value in schema order.
+func RequestSizeLimitingPluginProtocolsValues() []RequestSizeLimitingPluginProtocols {
+	return []RequestSizeLimitingPluginProtocols{
+		RequestSizeLimitingPluginProtocolsGrpc,
+		RequestSizeLimitingPluginProtocolsGrpcs,
+		RequestSizeLimitingPluginProtocolsHTTP,
+		RequestSizeLimitingPluginProtocolsHTTPS,
+	}
 }
 func (e *RequestSizeLimitingPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

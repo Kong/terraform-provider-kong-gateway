@@ -158,6 +158,16 @@ const (
 func (e ProxyCacheAdvancedPluginAuthProvider) ToPointer() *ProxyCacheAdvancedPluginAuthProvider {
 	return &e
 }
+
+// ProxyCacheAdvancedPluginAuthProviderValues returns every known ProxyCacheAdvancedPluginAuthProvider value in schema order.
+func ProxyCacheAdvancedPluginAuthProviderValues() []ProxyCacheAdvancedPluginAuthProvider {
+	return []ProxyCacheAdvancedPluginAuthProvider{
+		ProxyCacheAdvancedPluginAuthProviderAws,
+		ProxyCacheAdvancedPluginAuthProviderAzure,
+		ProxyCacheAdvancedPluginAuthProviderGcp,
+		ProxyCacheAdvancedPluginAuthProviderOauth,
+	}
+}
 func (e *ProxyCacheAdvancedPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -190,6 +200,15 @@ const (
 func (e ProxyCacheAdvancedPluginAuthMethod) ToPointer() *ProxyCacheAdvancedPluginAuthMethod {
 	return &e
 }
+
+// ProxyCacheAdvancedPluginAuthMethodValues returns every known ProxyCacheAdvancedPluginAuthMethod value in schema order.
+func ProxyCacheAdvancedPluginAuthMethodValues() []ProxyCacheAdvancedPluginAuthMethod {
+	return []ProxyCacheAdvancedPluginAuthMethod{
+		ProxyCacheAdvancedPluginAuthMethodClientSecretBasic,
+		ProxyCacheAdvancedPluginAuthMethodClientSecretJwt,
+		ProxyCacheAdvancedPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *ProxyCacheAdvancedPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -219,6 +238,14 @@ const (
 func (e ProxyCacheAdvancedPluginClientSecretJwtAlg) ToPointer() *ProxyCacheAdvancedPluginClientSecretJwtAlg {
 	return &e
 }
+
+// ProxyCacheAdvancedPluginClientSecretJwtAlgValues returns every known ProxyCacheAdvancedPluginClientSecretJwtAlg value in schema order.
+func ProxyCacheAdvancedPluginClientSecretJwtAlgValues() []ProxyCacheAdvancedPluginClientSecretJwtAlg {
+	return []ProxyCacheAdvancedPluginClientSecretJwtAlg{
+		ProxyCacheAdvancedPluginClientSecretJwtAlgHs256,
+		ProxyCacheAdvancedPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *ProxyCacheAdvancedPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -245,6 +272,14 @@ const (
 
 func (e ProxyCacheAdvancedPluginGrantType) ToPointer() *ProxyCacheAdvancedPluginGrantType {
 	return &e
+}
+
+// ProxyCacheAdvancedPluginGrantTypeValues returns every known ProxyCacheAdvancedPluginGrantType value in schema order.
+func ProxyCacheAdvancedPluginGrantTypeValues() []ProxyCacheAdvancedPluginGrantType {
+	return []ProxyCacheAdvancedPluginGrantType{
+		ProxyCacheAdvancedPluginGrantTypeClientCredentials,
+		ProxyCacheAdvancedPluginGrantTypePassword,
+	}
 }
 func (e *ProxyCacheAdvancedPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -620,6 +655,15 @@ const (
 func (e ProxyCacheAdvancedPluginSentinelRole) ToPointer() *ProxyCacheAdvancedPluginSentinelRole {
 	return &e
 }
+
+// ProxyCacheAdvancedPluginSentinelRoleValues returns every known ProxyCacheAdvancedPluginSentinelRole value in schema order.
+func ProxyCacheAdvancedPluginSentinelRoleValues() []ProxyCacheAdvancedPluginSentinelRole {
+	return []ProxyCacheAdvancedPluginSentinelRole{
+		ProxyCacheAdvancedPluginSentinelRoleAny,
+		ProxyCacheAdvancedPluginSentinelRoleMaster,
+		ProxyCacheAdvancedPluginSentinelRoleSlave,
+	}
+}
 func (e *ProxyCacheAdvancedPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -863,6 +907,17 @@ const (
 func (e ProxyCacheAdvancedPluginRequestMethod) ToPointer() *ProxyCacheAdvancedPluginRequestMethod {
 	return &e
 }
+
+// ProxyCacheAdvancedPluginRequestMethodValues returns every known ProxyCacheAdvancedPluginRequestMethod value in schema order.
+func ProxyCacheAdvancedPluginRequestMethodValues() []ProxyCacheAdvancedPluginRequestMethod {
+	return []ProxyCacheAdvancedPluginRequestMethod{
+		ProxyCacheAdvancedPluginRequestMethodGet,
+		ProxyCacheAdvancedPluginRequestMethodHead,
+		ProxyCacheAdvancedPluginRequestMethodPatch,
+		ProxyCacheAdvancedPluginRequestMethodPost,
+		ProxyCacheAdvancedPluginRequestMethodPut,
+	}
+}
 func (e *ProxyCacheAdvancedPluginRequestMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -934,6 +989,14 @@ const (
 
 func (e ProxyCacheAdvancedPluginStrategy) ToPointer() *ProxyCacheAdvancedPluginStrategy {
 	return &e
+}
+
+// ProxyCacheAdvancedPluginStrategyValues returns every known ProxyCacheAdvancedPluginStrategy value in schema order.
+func ProxyCacheAdvancedPluginStrategyValues() []ProxyCacheAdvancedPluginStrategy {
+	return []ProxyCacheAdvancedPluginStrategy{
+		ProxyCacheAdvancedPluginStrategyMemory,
+		ProxyCacheAdvancedPluginStrategyRedis,
+	}
 }
 func (e *ProxyCacheAdvancedPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1155,6 +1218,16 @@ const (
 
 func (e ProxyCacheAdvancedPluginProtocols) ToPointer() *ProxyCacheAdvancedPluginProtocols {
 	return &e
+}
+
+// ProxyCacheAdvancedPluginProtocolsValues returns every known ProxyCacheAdvancedPluginProtocols value in schema order.
+func ProxyCacheAdvancedPluginProtocolsValues() []ProxyCacheAdvancedPluginProtocols {
+	return []ProxyCacheAdvancedPluginProtocols{
+		ProxyCacheAdvancedPluginProtocolsGrpc,
+		ProxyCacheAdvancedPluginProtocolsGrpcs,
+		ProxyCacheAdvancedPluginProtocolsHTTP,
+		ProxyCacheAdvancedPluginProtocolsHTTPS,
+	}
 }
 func (e *ProxyCacheAdvancedPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

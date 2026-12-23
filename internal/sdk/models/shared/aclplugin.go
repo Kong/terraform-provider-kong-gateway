@@ -213,6 +213,18 @@ const (
 func (e ACLPluginProtocols) ToPointer() *ACLPluginProtocols {
 	return &e
 }
+
+// ACLPluginProtocolsValues returns every known ACLPluginProtocols value in schema order.
+func ACLPluginProtocolsValues() []ACLPluginProtocols {
+	return []ACLPluginProtocols{
+		ACLPluginProtocolsGrpc,
+		ACLPluginProtocolsGrpcs,
+		ACLPluginProtocolsHTTP,
+		ACLPluginProtocolsHTTPS,
+		ACLPluginProtocolsWs,
+		ACLPluginProtocolsWss,
+	}
+}
 func (e *ACLPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

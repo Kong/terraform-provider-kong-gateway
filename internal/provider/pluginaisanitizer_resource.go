@@ -8,11 +8,14 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -92,6 +95,11 @@ func (r *PluginAiSanitizerResource) Schema(ctx context.Context, req resource.Sch
 						Optional:    true,
 						Description: `Whether to block requests containing PII data`,
 					},
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `If true, the guardrail will not block the request or response. Sanitization data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `sanitization_mode` + "`" + ` parameter.`,
+					},
 					"custom_patterns": schema.ListNestedAttribute{
 						Computed: true,
 						Optional: true,
@@ -126,6 +134,9 @@ func (r *PluginAiSanitizerResource) Schema(ctx context.Context, req resource.Sch
 							},
 						},
 						Description: `List of custom patterns to be used for anonymization`,
+						Validators: []validator.List{
+							listvalidator.SizeAtLeast(1),
+						},
 					},
 					"host": schema.StringAttribute{
 						Computed:    true,
@@ -155,6 +166,18 @@ func (r *PluginAiSanitizerResource) Schema(ctx context.Context, req resource.Sch
 							stringvalidator.OneOf(
 								"placeholder",
 								"synthetic",
+							),
+						},
+					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. must be one of ["none", "stealth", "verbose"]`,
+						Validators: []validator.String{
+							stringvalidator.OneOf(
+								"none",
+								"stealth",
+								"verbose",
 							),
 						},
 					},
@@ -188,7 +211,7 @@ func (r *PluginAiSanitizerResource) Schema(ctx context.Context, req resource.Sch
 					"timeout": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Connection timeout with the sanitizer`,
+						Description: `Connection timeout with the sanitizer service.`,
 					},
 				},
 			},
@@ -334,10 +357,13 @@ func (r *PluginAiSanitizerResource) Schema(ctx context.Context, req resource.Sch
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

@@ -133,6 +133,14 @@ const (
 func (e AckMode) ToPointer() *AckMode {
 	return &e
 }
+
+// AckModeValues returns every known AckMode value in schema order.
+func AckModeValues() []AckMode {
+	return []AckMode{
+		AckModeAuto,
+		AckModeClient,
+	}
+}
 func (e *AckMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -158,6 +166,13 @@ const (
 
 func (e SolaceConsumePluginType) ToPointer() *SolaceConsumePluginType {
 	return &e
+}
+
+// SolaceConsumePluginTypeValues returns every known SolaceConsumePluginType value in schema order.
+func SolaceConsumePluginTypeValues() []SolaceConsumePluginType {
+	return []SolaceConsumePluginType{
+		SolaceConsumePluginTypeQueue,
+	}
 }
 func (e *SolaceConsumePluginType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -304,6 +319,16 @@ const (
 func (e SolaceConsumePluginMode) ToPointer() *SolaceConsumePluginMode {
 	return &e
 }
+
+// SolaceConsumePluginModeValues returns every known SolaceConsumePluginMode value in schema order.
+func SolaceConsumePluginModeValues() []SolaceConsumePluginMode {
+	return []SolaceConsumePluginMode{
+		SolaceConsumePluginModeAuto,
+		SolaceConsumePluginModePolling,
+		SolaceConsumePluginModeServerSentEvents,
+		SolaceConsumePluginModeWebsocket,
+	}
+}
 func (e *SolaceConsumePluginMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -429,6 +454,16 @@ const (
 
 func (e SolaceConsumePluginScheme) ToPointer() *SolaceConsumePluginScheme {
 	return &e
+}
+
+// SolaceConsumePluginSchemeValues returns every known SolaceConsumePluginScheme value in schema order.
+func SolaceConsumePluginSchemeValues() []SolaceConsumePluginScheme {
+	return []SolaceConsumePluginScheme{
+		SolaceConsumePluginSchemeBasic,
+		SolaceConsumePluginSchemeClientCredentials,
+		SolaceConsumePluginSchemeNone,
+		SolaceConsumePluginSchemeOauth2,
+	}
 }
 func (e *SolaceConsumePluginScheme) UnmarshalJSON(data []byte) error {
 	var v string
@@ -772,6 +807,16 @@ const (
 
 func (e SolaceConsumePluginProtocols) ToPointer() *SolaceConsumePluginProtocols {
 	return &e
+}
+
+// SolaceConsumePluginProtocolsValues returns every known SolaceConsumePluginProtocols value in schema order.
+func SolaceConsumePluginProtocolsValues() []SolaceConsumePluginProtocols {
+	return []SolaceConsumePluginProtocols{
+		SolaceConsumePluginProtocolsGrpc,
+		SolaceConsumePluginProtocolsGrpcs,
+		SolaceConsumePluginProtocolsHTTP,
+		SolaceConsumePluginProtocolsHTTPS,
+	}
 }
 func (e *SolaceConsumePluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

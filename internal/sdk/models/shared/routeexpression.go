@@ -22,6 +22,17 @@ const (
 func (e RouteExpressionHTTPSRedirectStatusCode) ToPointer() *RouteExpressionHTTPSRedirectStatusCode {
 	return &e
 }
+
+// RouteExpressionHTTPSRedirectStatusCodeValues returns every known RouteExpressionHTTPSRedirectStatusCode value in schema order.
+func RouteExpressionHTTPSRedirectStatusCodeValues() []RouteExpressionHTTPSRedirectStatusCode {
+	return []RouteExpressionHTTPSRedirectStatusCode{
+		RouteExpressionHTTPSRedirectStatusCodeThreeHundredAndOne,
+		RouteExpressionHTTPSRedirectStatusCodeThreeHundredAndTwo,
+		RouteExpressionHTTPSRedirectStatusCodeThreeHundredAndSeven,
+		RouteExpressionHTTPSRedirectStatusCodeThreeHundredAndEight,
+		RouteExpressionHTTPSRedirectStatusCodeFourHundredAndTwentySix,
+	}
+}
 func (e *RouteExpressionHTTPSRedirectStatusCode) UnmarshalJSON(data []byte) error {
 	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -54,6 +65,14 @@ const (
 
 func (e RouteExpressionPathHandling) ToPointer() *RouteExpressionPathHandling {
 	return &e
+}
+
+// RouteExpressionPathHandlingValues returns every known RouteExpressionPathHandling value in schema order.
+func RouteExpressionPathHandlingValues() []RouteExpressionPathHandling {
+	return []RouteExpressionPathHandling{
+		RouteExpressionPathHandlingV0,
+		RouteExpressionPathHandlingV1,
+	}
 }
 func (e *RouteExpressionPathHandling) UnmarshalJSON(data []byte) error {
 	var v string
@@ -89,6 +108,22 @@ const (
 
 func (e RouteExpressionProtocols) ToPointer() *RouteExpressionProtocols {
 	return &e
+}
+
+// RouteExpressionProtocolsValues returns every known RouteExpressionProtocols value in schema order.
+func RouteExpressionProtocolsValues() []RouteExpressionProtocols {
+	return []RouteExpressionProtocols{
+		RouteExpressionProtocolsGrpc,
+		RouteExpressionProtocolsGrpcs,
+		RouteExpressionProtocolsHTTP,
+		RouteExpressionProtocolsHTTPS,
+		RouteExpressionProtocolsTCP,
+		RouteExpressionProtocolsTLS,
+		RouteExpressionProtocolsTLSPassthrough,
+		RouteExpressionProtocolsUDP,
+		RouteExpressionProtocolsWs,
+		RouteExpressionProtocolsWss,
+	}
 }
 func (e *RouteExpressionProtocols) UnmarshalJSON(data []byte) error {
 	var v string

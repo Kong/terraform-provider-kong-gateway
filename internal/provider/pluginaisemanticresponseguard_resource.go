@@ -8,11 +8,14 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -74,6 +77,11 @@ func (r *PluginAiSemanticResponseGuardResource) Schema(ctx context.Context, req 
 			"config": schema.SingleNestedAttribute{
 				Required: true,
 				Attributes: map[string]schema.Attribute{
+					"continue_on_detection": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with ` + "`" + `guarding_mode` + "`" + ` parameter.`,
+					},
 					"embeddings": schema.SingleNestedAttribute{
 						Required: true,
 						Attributes: map[string]schema.Attribute{
@@ -89,12 +97,12 @@ func (r *PluginAiSemanticResponseGuardResource) Schema(ctx context.Context, req 
 									"aws_access_key_id": schema.StringAttribute{
 										Computed:    true,
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"aws_secret_access_key": schema.StringAttribute{
 										Computed:    true,
 										Optional:    true,
-										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.`,
+										Description: `Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.`,
 									},
 									"azure_client_id": schema.StringAttribute{
 										Computed:    true,
@@ -347,6 +355,18 @@ func (r *PluginAiSemanticResponseGuardResource) Schema(ctx context.Context, req 
 							),
 						},
 					},
+					"rejection_mode": schema.StringAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format. must be one of ["none", "stealth", "verbose"]`,
+						Validators: []validator.String{
+							stringvalidator.OneOf(
+								"none",
+								"stealth",
+								"verbose",
+							),
+						},
+					},
 					"rules": schema.SingleNestedAttribute{
 						Computed: true,
 						Optional: true,
@@ -356,12 +376,18 @@ func (r *PluginAiSemanticResponseGuardResource) Schema(ctx context.Context, req 
 								Optional:    true,
 								ElementType: types.StringType,
 								Description: `List of responses to allow.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtMost(100),
+								},
 							},
 							"deny_responses": schema.ListAttribute{
 								Computed:    true,
 								Optional:    true,
 								ElementType: types.StringType,
 								Description: `List of responses to deny.`,
+								Validators: []validator.List{
+									listvalidator.SizeAtMost(100),
+								},
 							},
 							"max_response_body_size": schema.Int64Attribute{
 								Computed:    true,
@@ -686,6 +712,9 @@ func (r *PluginAiSemanticResponseGuardResource) Schema(ctx context.Context, req 
 											},
 										},
 										Description: `Cluster addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Cluster. The minimum length of the array is 1 element.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
 									},
 									"connect_timeout": schema.Int64Attribute{
 										Computed:    true,
@@ -784,6 +813,9 @@ func (r *PluginAiSemanticResponseGuardResource) Schema(ctx context.Context, req 
 											},
 										},
 										Description: `Sentinel node addresses to use for Redis connections when the ` + "`" + `redis` + "`" + ` strategy is defined. Defining this field implies using a Redis Sentinel. The minimum length of the array is 1 element.`,
+										Validators: []validator.List{
+											listvalidator.SizeAtLeast(1),
+										},
 									},
 									"sentinel_password": schema.StringAttribute{
 										Computed:    true,
@@ -990,10 +1022,13 @@ func (r *PluginAiSemanticResponseGuardResource) Schema(ctx context.Context, req 
 				Description: `Unix epoch when the resource was last updated.`,
 			},
 			"workspace": schema.StringAttribute{
-				Computed:    true,
-				Optional:    true,
-				Default:     stringdefault.StaticString(`default`),
-				Description: `The name of the workspace. Default: "default"`,
+				Computed: true,
+				Optional: true,
+				Default:  stringdefault.StaticString(`default`),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `The name of the workspace. Default: "default"; Requires replacement if changed.`,
 			},
 		},
 	}

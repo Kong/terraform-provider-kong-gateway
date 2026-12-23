@@ -335,6 +335,16 @@ const (
 func (e JqPluginProtocols) ToPointer() *JqPluginProtocols {
 	return &e
 }
+
+// JqPluginProtocolsValues returns every known JqPluginProtocols value in schema order.
+func JqPluginProtocolsValues() []JqPluginProtocols {
+	return []JqPluginProtocols{
+		JqPluginProtocolsGrpc,
+		JqPluginProtocolsGrpcs,
+		JqPluginProtocolsHTTP,
+		JqPluginProtocolsHTTPS,
+	}
+}
 func (e *JqPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

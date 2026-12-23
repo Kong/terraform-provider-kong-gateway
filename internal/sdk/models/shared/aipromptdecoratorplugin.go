@@ -137,6 +137,18 @@ const (
 func (e LlmFormat) ToPointer() *LlmFormat {
 	return &e
 }
+
+// LlmFormatValues returns every known LlmFormat value in schema order.
+func LlmFormatValues() []LlmFormat {
+	return []LlmFormat{
+		LlmFormatAnthropic,
+		LlmFormatBedrock,
+		LlmFormatCohere,
+		LlmFormatGemini,
+		LlmFormatHuggingface,
+		LlmFormatOpenai,
+	}
+}
 func (e *LlmFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -171,6 +183,15 @@ const (
 
 func (e AiPromptDecoratorPluginConfigRole) ToPointer() *AiPromptDecoratorPluginConfigRole {
 	return &e
+}
+
+// AiPromptDecoratorPluginConfigRoleValues returns every known AiPromptDecoratorPluginConfigRole value in schema order.
+func AiPromptDecoratorPluginConfigRoleValues() []AiPromptDecoratorPluginConfigRole {
+	return []AiPromptDecoratorPluginConfigRole{
+		AiPromptDecoratorPluginConfigRoleAssistant,
+		AiPromptDecoratorPluginConfigRoleSystem,
+		AiPromptDecoratorPluginConfigRoleUser,
+	}
 }
 func (e *AiPromptDecoratorPluginConfigRole) UnmarshalJSON(data []byte) error {
 	var v string
@@ -230,6 +251,15 @@ const (
 
 func (e AiPromptDecoratorPluginRole) ToPointer() *AiPromptDecoratorPluginRole {
 	return &e
+}
+
+// AiPromptDecoratorPluginRoleValues returns every known AiPromptDecoratorPluginRole value in schema order.
+func AiPromptDecoratorPluginRoleValues() []AiPromptDecoratorPluginRole {
+	return []AiPromptDecoratorPluginRole{
+		AiPromptDecoratorPluginRoleAssistant,
+		AiPromptDecoratorPluginRoleSystem,
+		AiPromptDecoratorPluginRoleUser,
+	}
 }
 func (e *AiPromptDecoratorPluginRole) UnmarshalJSON(data []byte) error {
 	var v string
@@ -408,6 +438,16 @@ const (
 
 func (e AiPromptDecoratorPluginProtocols) ToPointer() *AiPromptDecoratorPluginProtocols {
 	return &e
+}
+
+// AiPromptDecoratorPluginProtocolsValues returns every known AiPromptDecoratorPluginProtocols value in schema order.
+func AiPromptDecoratorPluginProtocolsValues() []AiPromptDecoratorPluginProtocols {
+	return []AiPromptDecoratorPluginProtocols{
+		AiPromptDecoratorPluginProtocolsGrpc,
+		AiPromptDecoratorPluginProtocolsGrpcs,
+		AiPromptDecoratorPluginProtocolsHTTP,
+		AiPromptDecoratorPluginProtocolsHTTPS,
+	}
 }
 func (e *AiPromptDecoratorPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -133,6 +133,14 @@ const (
 func (e AiSemanticResponseGuardPluginParamLocation) ToPointer() *AiSemanticResponseGuardPluginParamLocation {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginParamLocationValues returns every known AiSemanticResponseGuardPluginParamLocation value in schema order.
+func AiSemanticResponseGuardPluginParamLocationValues() []AiSemanticResponseGuardPluginParamLocation {
+	return []AiSemanticResponseGuardPluginParamLocation{
+		AiSemanticResponseGuardPluginParamLocationBody,
+		AiSemanticResponseGuardPluginParamLocationQuery,
+	}
+}
 func (e *AiSemanticResponseGuardPluginParamLocation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -152,9 +160,9 @@ func (e *AiSemanticResponseGuardPluginParamLocation) UnmarshalJSON(data []byte) 
 type AiSemanticResponseGuardPluginAuth struct {
 	// If enabled, the authorization header or parameter can be overridden in the request by the value configured in the plugin.
 	AllowOverride *bool `json:"allow_override,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_ACCESS_KEY_ID environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_secret_access_key. If neither is set, Kong uses the AWS default credential chain.
 	AwsAccessKeyID *string `json:"aws_access_key_id,omitempty"`
-	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Setting this will override the AWS_SECRET_ACCESS_KEY environment variable for this plugin instance.
+	// Set this if you are using an AWS provider (Bedrock) and you are authenticating using static IAM User credentials. Set it together with aws_access_key_id. If neither is set, Kong uses the AWS default credential chain.
 	AwsSecretAccessKey *string `json:"aws_secret_access_key,omitempty"`
 	// If azure_use_managed_identity is set to true, and you need to use a different user-assigned identity for this LLM instance, set the client ID.
 	AzureClientID *string `json:"azure_client_id,omitempty"`
@@ -588,6 +596,19 @@ const (
 func (e AiSemanticResponseGuardPluginProvider) ToPointer() *AiSemanticResponseGuardPluginProvider {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginProviderValues returns every known AiSemanticResponseGuardPluginProvider value in schema order.
+func AiSemanticResponseGuardPluginProviderValues() []AiSemanticResponseGuardPluginProvider {
+	return []AiSemanticResponseGuardPluginProvider{
+		AiSemanticResponseGuardPluginProviderAzure,
+		AiSemanticResponseGuardPluginProviderBedrock,
+		AiSemanticResponseGuardPluginProviderGemini,
+		AiSemanticResponseGuardPluginProviderHuggingface,
+		AiSemanticResponseGuardPluginProviderMistral,
+		AiSemanticResponseGuardPluginProviderOllama,
+		AiSemanticResponseGuardPluginProviderOpenai,
+	}
+}
 func (e *AiSemanticResponseGuardPluginProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -701,6 +722,19 @@ const (
 func (e AiSemanticResponseGuardPluginGenaiCategory) ToPointer() *AiSemanticResponseGuardPluginGenaiCategory {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginGenaiCategoryValues returns every known AiSemanticResponseGuardPluginGenaiCategory value in schema order.
+func AiSemanticResponseGuardPluginGenaiCategoryValues() []AiSemanticResponseGuardPluginGenaiCategory {
+	return []AiSemanticResponseGuardPluginGenaiCategory{
+		AiSemanticResponseGuardPluginGenaiCategoryAudioSpeech,
+		AiSemanticResponseGuardPluginGenaiCategoryAudioTranscription,
+		AiSemanticResponseGuardPluginGenaiCategoryImageGeneration,
+		AiSemanticResponseGuardPluginGenaiCategoryRealtimeGeneration,
+		AiSemanticResponseGuardPluginGenaiCategoryTextEmbeddings,
+		AiSemanticResponseGuardPluginGenaiCategoryTextGeneration,
+		AiSemanticResponseGuardPluginGenaiCategoryVideoGeneration,
+	}
+}
 func (e *AiSemanticResponseGuardPluginGenaiCategory) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -742,6 +776,18 @@ const (
 func (e AiSemanticResponseGuardPluginLlmFormat) ToPointer() *AiSemanticResponseGuardPluginLlmFormat {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginLlmFormatValues returns every known AiSemanticResponseGuardPluginLlmFormat value in schema order.
+func AiSemanticResponseGuardPluginLlmFormatValues() []AiSemanticResponseGuardPluginLlmFormat {
+	return []AiSemanticResponseGuardPluginLlmFormat{
+		AiSemanticResponseGuardPluginLlmFormatAnthropic,
+		AiSemanticResponseGuardPluginLlmFormatBedrock,
+		AiSemanticResponseGuardPluginLlmFormatCohere,
+		AiSemanticResponseGuardPluginLlmFormatGemini,
+		AiSemanticResponseGuardPluginLlmFormatHuggingface,
+		AiSemanticResponseGuardPluginLlmFormatOpenai,
+	}
+}
 func (e *AiSemanticResponseGuardPluginLlmFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -763,6 +809,45 @@ func (e *AiSemanticResponseGuardPluginLlmFormat) UnmarshalJSON(data []byte) erro
 		return nil
 	default:
 		return fmt.Errorf("invalid value for AiSemanticResponseGuardPluginLlmFormat: %v", v)
+	}
+}
+
+// AiSemanticResponseGuardPluginRejectionMode - Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+type AiSemanticResponseGuardPluginRejectionMode string
+
+const (
+	AiSemanticResponseGuardPluginRejectionModeNone    AiSemanticResponseGuardPluginRejectionMode = "none"
+	AiSemanticResponseGuardPluginRejectionModeStealth AiSemanticResponseGuardPluginRejectionMode = "stealth"
+	AiSemanticResponseGuardPluginRejectionModeVerbose AiSemanticResponseGuardPluginRejectionMode = "verbose"
+)
+
+func (e AiSemanticResponseGuardPluginRejectionMode) ToPointer() *AiSemanticResponseGuardPluginRejectionMode {
+	return &e
+}
+
+// AiSemanticResponseGuardPluginRejectionModeValues returns every known AiSemanticResponseGuardPluginRejectionMode value in schema order.
+func AiSemanticResponseGuardPluginRejectionModeValues() []AiSemanticResponseGuardPluginRejectionMode {
+	return []AiSemanticResponseGuardPluginRejectionMode{
+		AiSemanticResponseGuardPluginRejectionModeNone,
+		AiSemanticResponseGuardPluginRejectionModeStealth,
+		AiSemanticResponseGuardPluginRejectionModeVerbose,
+	}
+}
+func (e *AiSemanticResponseGuardPluginRejectionMode) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "none":
+		fallthrough
+	case "stealth":
+		fallthrough
+	case "verbose":
+		*e = AiSemanticResponseGuardPluginRejectionMode(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AiSemanticResponseGuardPluginRejectionMode: %v", v)
 	}
 }
 
@@ -841,6 +926,14 @@ const (
 func (e AiSemanticResponseGuardPluginDistanceMetric) ToPointer() *AiSemanticResponseGuardPluginDistanceMetric {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginDistanceMetricValues returns every known AiSemanticResponseGuardPluginDistanceMetric value in schema order.
+func AiSemanticResponseGuardPluginDistanceMetricValues() []AiSemanticResponseGuardPluginDistanceMetric {
+	return []AiSemanticResponseGuardPluginDistanceMetric{
+		AiSemanticResponseGuardPluginDistanceMetricCosine,
+		AiSemanticResponseGuardPluginDistanceMetricEuclidean,
+	}
+}
 func (e *AiSemanticResponseGuardPluginDistanceMetric) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -868,6 +961,15 @@ const (
 
 func (e AiSemanticResponseGuardPluginSslVersion) ToPointer() *AiSemanticResponseGuardPluginSslVersion {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginSslVersionValues returns every known AiSemanticResponseGuardPluginSslVersion value in schema order.
+func AiSemanticResponseGuardPluginSslVersionValues() []AiSemanticResponseGuardPluginSslVersion {
+	return []AiSemanticResponseGuardPluginSslVersion{
+		AiSemanticResponseGuardPluginSslVersionAny,
+		AiSemanticResponseGuardPluginSslVersionTlsv12,
+		AiSemanticResponseGuardPluginSslVersionTlsv13,
+	}
 }
 func (e *AiSemanticResponseGuardPluginSslVersion) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1022,6 +1124,16 @@ const (
 func (e AiSemanticResponseGuardPluginAuthProvider) ToPointer() *AiSemanticResponseGuardPluginAuthProvider {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginAuthProviderValues returns every known AiSemanticResponseGuardPluginAuthProvider value in schema order.
+func AiSemanticResponseGuardPluginAuthProviderValues() []AiSemanticResponseGuardPluginAuthProvider {
+	return []AiSemanticResponseGuardPluginAuthProvider{
+		AiSemanticResponseGuardPluginAuthProviderAws,
+		AiSemanticResponseGuardPluginAuthProviderAzure,
+		AiSemanticResponseGuardPluginAuthProviderGcp,
+		AiSemanticResponseGuardPluginAuthProviderOauth,
+	}
+}
 func (e *AiSemanticResponseGuardPluginAuthProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1054,6 +1166,15 @@ const (
 func (e AiSemanticResponseGuardPluginAuthMethod) ToPointer() *AiSemanticResponseGuardPluginAuthMethod {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginAuthMethodValues returns every known AiSemanticResponseGuardPluginAuthMethod value in schema order.
+func AiSemanticResponseGuardPluginAuthMethodValues() []AiSemanticResponseGuardPluginAuthMethod {
+	return []AiSemanticResponseGuardPluginAuthMethod{
+		AiSemanticResponseGuardPluginAuthMethodClientSecretBasic,
+		AiSemanticResponseGuardPluginAuthMethodClientSecretJwt,
+		AiSemanticResponseGuardPluginAuthMethodClientSecretPost,
+	}
+}
 func (e *AiSemanticResponseGuardPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1083,6 +1204,14 @@ const (
 func (e AiSemanticResponseGuardPluginClientSecretJwtAlg) ToPointer() *AiSemanticResponseGuardPluginClientSecretJwtAlg {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginClientSecretJwtAlgValues returns every known AiSemanticResponseGuardPluginClientSecretJwtAlg value in schema order.
+func AiSemanticResponseGuardPluginClientSecretJwtAlgValues() []AiSemanticResponseGuardPluginClientSecretJwtAlg {
+	return []AiSemanticResponseGuardPluginClientSecretJwtAlg{
+		AiSemanticResponseGuardPluginClientSecretJwtAlgHs256,
+		AiSemanticResponseGuardPluginClientSecretJwtAlgHs512,
+	}
+}
 func (e *AiSemanticResponseGuardPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1109,6 +1238,14 @@ const (
 
 func (e AiSemanticResponseGuardPluginGrantType) ToPointer() *AiSemanticResponseGuardPluginGrantType {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginGrantTypeValues returns every known AiSemanticResponseGuardPluginGrantType value in schema order.
+func AiSemanticResponseGuardPluginGrantTypeValues() []AiSemanticResponseGuardPluginGrantType {
+	return []AiSemanticResponseGuardPluginGrantType{
+		AiSemanticResponseGuardPluginGrantTypeClientCredentials,
+		AiSemanticResponseGuardPluginGrantTypePassword,
+	}
 }
 func (e *AiSemanticResponseGuardPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1484,6 +1621,15 @@ const (
 func (e AiSemanticResponseGuardPluginSentinelRole) ToPointer() *AiSemanticResponseGuardPluginSentinelRole {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginSentinelRoleValues returns every known AiSemanticResponseGuardPluginSentinelRole value in schema order.
+func AiSemanticResponseGuardPluginSentinelRoleValues() []AiSemanticResponseGuardPluginSentinelRole {
+	return []AiSemanticResponseGuardPluginSentinelRole{
+		AiSemanticResponseGuardPluginSentinelRoleAny,
+		AiSemanticResponseGuardPluginSentinelRoleMaster,
+		AiSemanticResponseGuardPluginSentinelRoleSlave,
+	}
+}
 func (e *AiSemanticResponseGuardPluginSentinelRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1725,6 +1871,14 @@ const (
 func (e AiSemanticResponseGuardPluginStrategy) ToPointer() *AiSemanticResponseGuardPluginStrategy {
 	return &e
 }
+
+// AiSemanticResponseGuardPluginStrategyValues returns every known AiSemanticResponseGuardPluginStrategy value in schema order.
+func AiSemanticResponseGuardPluginStrategyValues() []AiSemanticResponseGuardPluginStrategy {
+	return []AiSemanticResponseGuardPluginStrategy{
+		AiSemanticResponseGuardPluginStrategyPgvector,
+		AiSemanticResponseGuardPluginStrategyRedis,
+	}
+}
 func (e *AiSemanticResponseGuardPluginStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1808,14 +1962,18 @@ func (a *AiSemanticResponseGuardPluginVectordb) GetThreshold() *float64 {
 }
 
 type AiSemanticResponseGuardPluginConfig struct {
-	Embeddings AiSemanticResponseGuardPluginEmbeddings `json:"embeddings"`
+	// If true, the guardrail will not block the request or response. Block data and details will still be visible via kong logs. You can expect this field to work coherently with `guarding_mode` parameter.
+	ContinueOnDetection *bool                                   `json:"continue_on_detection,omitempty"`
+	Embeddings          AiSemanticResponseGuardPluginEmbeddings `json:"embeddings"`
 	// Generative AI category of the request
 	GenaiCategory *AiSemanticResponseGuardPluginGenaiCategory `json:"genai_category,omitempty"`
 	// LLM input and output format and schema to use
 	LlmFormat *AiSemanticResponseGuardPluginLlmFormat `json:"llm_format,omitempty"`
-	Rules     *AiSemanticResponseGuardPluginRules     `json:"rules,omitempty"`
-	Search    *AiSemanticResponseGuardPluginSearch    `json:"search,omitempty"`
-	Vectordb  AiSemanticResponseGuardPluginVectordb   `json:"vectordb"`
+	// Controls block response format and status code. 'none' returns 400 with plain text block reason, 'stealth' 403 without details and 'verbose' returns 403 with rich JSON details.In streaming mode, the final SSE chunk includes finish_reason='blocked_by_guard' and 'verbose' will include a 'guardrail_result' metadata entry under 'data.choices[0]' in OpenAI format.
+	RejectionMode *AiSemanticResponseGuardPluginRejectionMode `json:"rejection_mode,omitempty"`
+	Rules         *AiSemanticResponseGuardPluginRules         `json:"rules,omitempty"`
+	Search        *AiSemanticResponseGuardPluginSearch        `json:"search,omitempty"`
+	Vectordb      AiSemanticResponseGuardPluginVectordb       `json:"vectordb"`
 }
 
 func (a AiSemanticResponseGuardPluginConfig) MarshalJSON() ([]byte, error) {
@@ -1827,6 +1985,13 @@ func (a *AiSemanticResponseGuardPluginConfig) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AiSemanticResponseGuardPluginConfig) GetContinueOnDetection() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ContinueOnDetection
 }
 
 func (a *AiSemanticResponseGuardPluginConfig) GetEmbeddings() AiSemanticResponseGuardPluginEmbeddings {
@@ -1848,6 +2013,13 @@ func (a *AiSemanticResponseGuardPluginConfig) GetLlmFormat() *AiSemanticResponse
 		return nil
 	}
 	return a.LlmFormat
+}
+
+func (a *AiSemanticResponseGuardPluginConfig) GetRejectionMode() *AiSemanticResponseGuardPluginRejectionMode {
+	if a == nil {
+		return nil
+	}
+	return a.RejectionMode
 }
 
 func (a *AiSemanticResponseGuardPluginConfig) GetRules() *AiSemanticResponseGuardPluginRules {
@@ -1928,6 +2100,16 @@ const (
 
 func (e AiSemanticResponseGuardPluginProtocols) ToPointer() *AiSemanticResponseGuardPluginProtocols {
 	return &e
+}
+
+// AiSemanticResponseGuardPluginProtocolsValues returns every known AiSemanticResponseGuardPluginProtocols value in schema order.
+func AiSemanticResponseGuardPluginProtocolsValues() []AiSemanticResponseGuardPluginProtocols {
+	return []AiSemanticResponseGuardPluginProtocols{
+		AiSemanticResponseGuardPluginProtocolsGrpc,
+		AiSemanticResponseGuardPluginProtocolsGrpcs,
+		AiSemanticResponseGuardPluginProtocolsHTTP,
+		AiSemanticResponseGuardPluginProtocolsHTTPS,
+	}
 }
 func (e *AiSemanticResponseGuardPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

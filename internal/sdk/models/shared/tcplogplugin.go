@@ -122,6 +122,145 @@ func (t *TCPLogPluginPartials) GetPath() *string {
 	return t.Path
 }
 
+// TCPLogPluginConcurrencyLimit - The number of of queue delivery timers. -1 indicates unlimited.
+type TCPLogPluginConcurrencyLimit int64
+
+const (
+	TCPLogPluginConcurrencyLimitMinus1 TCPLogPluginConcurrencyLimit = -1
+	TCPLogPluginConcurrencyLimitOne    TCPLogPluginConcurrencyLimit = 1
+)
+
+func (e TCPLogPluginConcurrencyLimit) ToPointer() *TCPLogPluginConcurrencyLimit {
+	return &e
+}
+
+// TCPLogPluginConcurrencyLimitValues returns every known TCPLogPluginConcurrencyLimit value in schema order.
+func TCPLogPluginConcurrencyLimitValues() []TCPLogPluginConcurrencyLimit {
+	return []TCPLogPluginConcurrencyLimit{
+		TCPLogPluginConcurrencyLimitMinus1,
+		TCPLogPluginConcurrencyLimitOne,
+	}
+}
+func (e *TCPLogPluginConcurrencyLimit) UnmarshalJSON(data []byte) error {
+	var v int64
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case -1:
+		fallthrough
+	case 1:
+		*e = TCPLogPluginConcurrencyLimit(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TCPLogPluginConcurrencyLimit: %v", v)
+	}
+}
+
+type TCPLogPluginQueue struct {
+	// Time in seconds the circuit breaker stays open (fast-shedding entries) before it allows a single batch through to probe whether the destination has recovered.
+	BreakerCooldown *float64 `json:"breaker_cooldown,omitempty"`
+	// The number of of queue delivery timers. -1 indicates unlimited.
+	ConcurrencyLimit *TCPLogPluginConcurrencyLimit `json:"concurrency_limit,omitempty"`
+	// Number of consecutive failed batches after which the queue opens its circuit breaker and drops entries instead of retrying. 0 disables the circuit breaker.
+	FailureThreshold *int64 `json:"failure_threshold,omitempty"`
+	// Time in seconds before the initial retry is made for a failing batch.
+	InitialRetryDelay *float64 `json:"initial_retry_delay,omitempty"`
+	// Maximum number of entries that can be processed at a time.
+	MaxBatchSize *int64 `json:"max_batch_size,omitempty"`
+	// Maximum number of bytes that can be waiting on a queue, requires string content.
+	MaxBytes *int64 `json:"max_bytes,omitempty"`
+	// Maximum number of (fractional) seconds to elapse after the first entry was queued before the queue starts calling the handler.
+	MaxCoalescingDelay *float64 `json:"max_coalescing_delay,omitempty"`
+	// Maximum number of entries that can be waiting on the queue.
+	MaxEntries *int64 `json:"max_entries,omitempty"`
+	// Maximum time in seconds between retries, caps exponential backoff.
+	MaxRetryDelay *float64 `json:"max_retry_delay,omitempty"`
+	// Time in seconds before the queue gives up calling a failed handler for a batch.
+	MaxRetryTime *float64 `json:"max_retry_time,omitempty"`
+}
+
+func (t TCPLogPluginQueue) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(t, "", false)
+}
+
+func (t *TCPLogPluginQueue) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (t *TCPLogPluginQueue) GetBreakerCooldown() *float64 {
+	if t == nil {
+		return nil
+	}
+	return t.BreakerCooldown
+}
+
+func (t *TCPLogPluginQueue) GetConcurrencyLimit() *TCPLogPluginConcurrencyLimit {
+	if t == nil {
+		return nil
+	}
+	return t.ConcurrencyLimit
+}
+
+func (t *TCPLogPluginQueue) GetFailureThreshold() *int64 {
+	if t == nil {
+		return nil
+	}
+	return t.FailureThreshold
+}
+
+func (t *TCPLogPluginQueue) GetInitialRetryDelay() *float64 {
+	if t == nil {
+		return nil
+	}
+	return t.InitialRetryDelay
+}
+
+func (t *TCPLogPluginQueue) GetMaxBatchSize() *int64 {
+	if t == nil {
+		return nil
+	}
+	return t.MaxBatchSize
+}
+
+func (t *TCPLogPluginQueue) GetMaxBytes() *int64 {
+	if t == nil {
+		return nil
+	}
+	return t.MaxBytes
+}
+
+func (t *TCPLogPluginQueue) GetMaxCoalescingDelay() *float64 {
+	if t == nil {
+		return nil
+	}
+	return t.MaxCoalescingDelay
+}
+
+func (t *TCPLogPluginQueue) GetMaxEntries() *int64 {
+	if t == nil {
+		return nil
+	}
+	return t.MaxEntries
+}
+
+func (t *TCPLogPluginQueue) GetMaxRetryDelay() *float64 {
+	if t == nil {
+		return nil
+	}
+	return t.MaxRetryDelay
+}
+
+func (t *TCPLogPluginQueue) GetMaxRetryTime() *float64 {
+	if t == nil {
+		return nil
+	}
+	return t.MaxRetryTime
+}
+
 type TCPLogPluginConfig struct {
 	// A list of key-value pairs, where the key is the name of a log field and the value is a chunk of Lua code, whose return value sets or replaces the log field value.
 	CustomFieldsByLua map[string]string `json:"custom_fields_by_lua,omitempty"`
@@ -130,7 +269,8 @@ type TCPLogPluginConfig struct {
 	// An optional value in milliseconds that defines how long an idle connection lives before being closed.
 	Keepalive *float64 `json:"keepalive,omitempty"`
 	// The port to send data to on the upstream server.
-	Port int64 `json:"port"`
+	Port  int64              `json:"port"`
+	Queue *TCPLogPluginQueue `json:"queue,omitempty"`
 	// When using TLS, this option enables verification of the certificate presented by the server.
 	SslVerify *bool `json:"ssl_verify,omitempty"`
 	// An optional timeout in milliseconds when sending data to the upstream server.
@@ -178,6 +318,13 @@ func (t *TCPLogPluginConfig) GetPort() int64 {
 		return 0
 	}
 	return t.Port
+}
+
+func (t *TCPLogPluginConfig) GetQueue() *TCPLogPluginQueue {
+	if t == nil {
+		return nil
+	}
+	return t.Queue
 }
 
 func (t *TCPLogPluginConfig) GetSslVerify() *bool {
@@ -249,6 +396,22 @@ const (
 
 func (e TCPLogPluginProtocols) ToPointer() *TCPLogPluginProtocols {
 	return &e
+}
+
+// TCPLogPluginProtocolsValues returns every known TCPLogPluginProtocols value in schema order.
+func TCPLogPluginProtocolsValues() []TCPLogPluginProtocols {
+	return []TCPLogPluginProtocols{
+		TCPLogPluginProtocolsGrpc,
+		TCPLogPluginProtocolsGrpcs,
+		TCPLogPluginProtocolsHTTP,
+		TCPLogPluginProtocolsHTTPS,
+		TCPLogPluginProtocolsTCP,
+		TCPLogPluginProtocolsTLS,
+		TCPLogPluginProtocolsTLSPassthrough,
+		TCPLogPluginProtocolsUDP,
+		TCPLogPluginProtocolsWs,
+		TCPLogPluginProtocolsWss,
+	}
 }
 func (e *TCPLogPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

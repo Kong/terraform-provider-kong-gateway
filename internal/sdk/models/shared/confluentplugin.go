@@ -167,6 +167,16 @@ const (
 func (e CompressionType) ToPointer() *CompressionType {
 	return &e
 }
+
+// CompressionTypeValues returns every known CompressionType value in schema order.
+func CompressionTypeValues() []CompressionType {
+	return []CompressionType{
+		CompressionTypeGzip,
+		CompressionTypeLz4,
+		CompressionTypeNone,
+		CompressionTypeSnappy,
+	}
+}
 func (e *CompressionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -221,6 +231,15 @@ const (
 
 func (e RepeatedHeadersBehavior) ToPointer() *RepeatedHeadersBehavior {
 	return &e
+}
+
+// RepeatedHeadersBehaviorValues returns every known RepeatedHeadersBehavior value in schema order.
+func RepeatedHeadersBehaviorValues() []RepeatedHeadersBehavior {
+	return []RepeatedHeadersBehavior{
+		RepeatedHeadersBehaviorConcatenateByComma,
+		RepeatedHeadersBehaviorRetainDuplicates,
+		RepeatedHeadersBehaviorTakeFirst,
+	}
 }
 func (e *RepeatedHeadersBehavior) UnmarshalJSON(data []byte) error {
 	var v string
@@ -390,6 +409,15 @@ const (
 func (e ProducerRequestAcks) ToPointer() *ProducerRequestAcks {
 	return &e
 }
+
+// ProducerRequestAcksValues returns every known ProducerRequestAcks value in schema order.
+func ProducerRequestAcksValues() []ProducerRequestAcks {
+	return []ProducerRequestAcks{
+		ProducerRequestAcksMinus1,
+		ProducerRequestAcksZero,
+		ProducerRequestAcksOne,
+	}
+}
 func (e *ProducerRequestAcks) UnmarshalJSON(data []byte) error {
 	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -450,6 +478,15 @@ const (
 func (e ConfluentPluginMode) ToPointer() *ConfluentPluginMode {
 	return &e
 }
+
+// ConfluentPluginModeValues returns every known ConfluentPluginMode value in schema order.
+func ConfluentPluginModeValues() []ConfluentPluginMode {
+	return []ConfluentPluginMode{
+		ConfluentPluginModeBasic,
+		ConfluentPluginModeNone,
+		ConfluentPluginModeOauth2,
+	}
+}
 func (e *ConfluentPluginMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -478,6 +515,14 @@ const (
 
 func (e ConfluentPluginGrantType) ToPointer() *ConfluentPluginGrantType {
 	return &e
+}
+
+// ConfluentPluginGrantTypeValues returns every known ConfluentPluginGrantType value in schema order.
+func ConfluentPluginGrantTypeValues() []ConfluentPluginGrantType {
+	return []ConfluentPluginGrantType{
+		ConfluentPluginGrantTypeClientCredentials,
+		ConfluentPluginGrantTypePassword,
+	}
 }
 func (e *ConfluentPluginGrantType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -615,6 +660,16 @@ const (
 func (e ConfluentPluginAuthMethod) ToPointer() *ConfluentPluginAuthMethod {
 	return &e
 }
+
+// ConfluentPluginAuthMethodValues returns every known ConfluentPluginAuthMethod value in schema order.
+func ConfluentPluginAuthMethodValues() []ConfluentPluginAuthMethod {
+	return []ConfluentPluginAuthMethod{
+		ConfluentPluginAuthMethodClientSecretBasic,
+		ConfluentPluginAuthMethodClientSecretJwt,
+		ConfluentPluginAuthMethodClientSecretPost,
+		ConfluentPluginAuthMethodNone,
+	}
+}
 func (e *ConfluentPluginAuthMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -645,6 +700,14 @@ const (
 
 func (e ConfluentPluginClientSecretJwtAlg) ToPointer() *ConfluentPluginClientSecretJwtAlg {
 	return &e
+}
+
+// ConfluentPluginClientSecretJwtAlgValues returns every known ConfluentPluginClientSecretJwtAlg value in schema order.
+func ConfluentPluginClientSecretJwtAlgValues() []ConfluentPluginClientSecretJwtAlg {
+	return []ConfluentPluginClientSecretJwtAlg{
+		ConfluentPluginClientSecretJwtAlgHs256,
+		ConfluentPluginClientSecretJwtAlgHs512,
+	}
 }
 func (e *ConfluentPluginClientSecretJwtAlg) UnmarshalJSON(data []byte) error {
 	var v string
@@ -854,6 +917,14 @@ const (
 func (e PayloadEncoding) ToPointer() *PayloadEncoding {
 	return &e
 }
+
+// PayloadEncodingValues returns every known PayloadEncoding value in schema order.
+func PayloadEncodingValues() []PayloadEncoding {
+	return []PayloadEncoding{
+		PayloadEncodingAvroJSON,
+		PayloadEncodingSimpleJSON,
+	}
+}
 func (e *PayloadEncoding) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -921,6 +992,14 @@ const (
 
 func (e ConfluentPluginPayloadEncoding) ToPointer() *ConfluentPluginPayloadEncoding {
 	return &e
+}
+
+// ConfluentPluginPayloadEncodingValues returns every known ConfluentPluginPayloadEncoding value in schema order.
+func ConfluentPluginPayloadEncodingValues() []ConfluentPluginPayloadEncoding {
+	return []ConfluentPluginPayloadEncoding{
+		ConfluentPluginPayloadEncodingAvroJSON,
+		ConfluentPluginPayloadEncodingSimpleJSON,
+	}
 }
 func (e *ConfluentPluginPayloadEncoding) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1145,6 +1224,8 @@ type ConfluentPluginConfig struct {
 	ProducerAsyncHealthRecoveryThreshold *int64 `json:"producer_async_health_recovery_threshold,omitempty"`
 	// Honor the `producer_*` delivery settings (asynchronous mode, request acks/limits/retries). Historically the Confluent plugin ignored these and always produced synchronously; this flag defaults to false to preserve that behavior. Set to true to opt into the configured producer behavior.
 	ProducerConfigEnabled *bool `json:"producer_config_enabled,omitempty"`
+	// Prevent duplicate messages when the plugin retries a request to Kafka. Requires `producer_config_enabled` to be true and `producer_request_acks` to be `-1`.
+	ProducerIdempotent *bool `json:"producer_idempotent,omitempty"`
 	// The number of acknowledgments the producer requires the leader to have received before considering a request complete. Allowed values: 0 for no acknowledgments; 1 for only the leader; and -1 for the full ISR (In-Sync Replica set).
 	ProducerRequestAcks *ProducerRequestAcks `json:"producer_request_acks,omitempty"`
 	// Maximum size of a Produce request in bytes.
@@ -1157,6 +1238,12 @@ type ConfluentPluginConfig struct {
 	ProducerRequestRetriesMaxAttempts *int64 `json:"producer_request_retries_max_attempts,omitempty"`
 	// Time to wait for a Produce response in milliseconds.
 	ProducerRequestTimeout *int64 `json:"producer_request_timeout,omitempty"`
+	// The maximum time in milliseconds that a transaction can stay open. After this time, Kafka aborts it. Must be greater than `producer_request_timeout`, and cannot be greater than the `transaction.max.timeout.ms` setting of the Kafka broker (900000 by default).
+	ProducerTransactionTimeout *int64 `json:"producer_transaction_timeout,omitempty"`
+	// Write the message to all topics of a request in one transaction, so that either all topics get the message or none does. Requests of one plugin instance in one worker run one after the other, and a request that waits longer than `producer_request_timeout` gets 503. Consumers must use `isolation.level=read_committed` to see only committed messages. Requires `producer_config_enabled`, `producer_idempotent`, `topics_query_arg` and `producer_async` set to `false`.
+	ProducerTransactional *bool `json:"producer_transactional,omitempty"`
+	// The prefix of the transactional ID that the plugin uses for Kafka transactions.
+	ProducerTransactionalIDPrefix *string `json:"producer_transactional_id_prefix,omitempty"`
 	// The plugin-global schema registry configuration. This can be overwritten by the topic configuration.
 	SchemaRegistry *SchemaRegistry          `json:"schema_registry,omitempty"`
 	Security       *ConfluentPluginSecurity `json:"security,omitempty"`
@@ -1375,6 +1462,13 @@ func (c *ConfluentPluginConfig) GetProducerConfigEnabled() *bool {
 	return c.ProducerConfigEnabled
 }
 
+func (c *ConfluentPluginConfig) GetProducerIdempotent() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ProducerIdempotent
+}
+
 func (c *ConfluentPluginConfig) GetProducerRequestAcks() *ProducerRequestAcks {
 	if c == nil {
 		return nil
@@ -1415,6 +1509,27 @@ func (c *ConfluentPluginConfig) GetProducerRequestTimeout() *int64 {
 		return nil
 	}
 	return c.ProducerRequestTimeout
+}
+
+func (c *ConfluentPluginConfig) GetProducerTransactionTimeout() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.ProducerTransactionTimeout
+}
+
+func (c *ConfluentPluginConfig) GetProducerTransactional() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ProducerTransactional
+}
+
+func (c *ConfluentPluginConfig) GetProducerTransactionalIDPrefix() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ProducerTransactionalIDPrefix
 }
 
 func (c *ConfluentPluginConfig) GetSchemaRegistry() *SchemaRegistry {
@@ -1486,6 +1601,16 @@ const (
 
 func (e ConfluentPluginProtocols) ToPointer() *ConfluentPluginProtocols {
 	return &e
+}
+
+// ConfluentPluginProtocolsValues returns every known ConfluentPluginProtocols value in schema order.
+func ConfluentPluginProtocolsValues() []ConfluentPluginProtocols {
+	return []ConfluentPluginProtocols{
+		ConfluentPluginProtocolsGrpc,
+		ConfluentPluginProtocolsGrpcs,
+		ConfluentPluginProtocolsHTTP,
+		ConfluentPluginProtocolsHTTPS,
+	}
 }
 func (e *ConfluentPluginProtocols) UnmarshalJSON(data []byte) error {
 	var v string

@@ -17,6 +17,7 @@ func (r *PluginAiSemanticPromptGuardResourceModel) RefreshFromSharedAiSemanticPr
 	if resp != nil {
 		r.Condition = types.StringPointerValue(resp.Condition)
 		r.Config = &tfTypes.AiSemanticPromptGuardPluginConfig{}
+		r.Config.ContinueOnDetection = types.BoolPointerValue(resp.Config.ContinueOnDetection)
 		r.Config.Embeddings = &tfTypes.PartialEmbeddingsConfig{}
 		if resp.Config.Embeddings.Auth == nil {
 			r.Config.Embeddings.Auth = nil
@@ -100,6 +101,11 @@ func (r *PluginAiSemanticPromptGuardResourceModel) RefreshFromSharedAiSemanticPr
 			r.Config.LlmFormat = types.StringNull()
 		}
 		r.Config.MaxRequestBodySize = types.Int64PointerValue(resp.Config.MaxRequestBodySize)
+		if resp.Config.RejectionMode != nil {
+			r.Config.RejectionMode = types.StringValue(string(*resp.Config.RejectionMode))
+		} else {
+			r.Config.RejectionMode = types.StringNull()
+		}
 		if resp.Config.Rules == nil {
 			r.Config.Rules = nil
 		} else {
@@ -521,6 +527,12 @@ func (r *PluginAiSemanticPromptGuardResourceModel) ToSharedAiSemanticPromptGuard
 	} else {
 		updatedAt = nil
 	}
+	continueOnDetection := new(bool)
+	if !r.Config.ContinueOnDetection.IsUnknown() && !r.Config.ContinueOnDetection.IsNull() {
+		*continueOnDetection = r.Config.ContinueOnDetection.ValueBool()
+	} else {
+		continueOnDetection = nil
+	}
 	var auth *shared.AiSemanticPromptGuardPluginAuth
 	if r.Config.Embeddings.Auth != nil {
 		allowOverride := new(bool)
@@ -823,6 +835,12 @@ func (r *PluginAiSemanticPromptGuardResourceModel) ToSharedAiSemanticPromptGuard
 		*maxRequestBodySize = r.Config.MaxRequestBodySize.ValueInt64()
 	} else {
 		maxRequestBodySize = nil
+	}
+	rejectionMode := new(shared.AiSemanticPromptGuardPluginRejectionMode)
+	if !r.Config.RejectionMode.IsUnknown() && !r.Config.RejectionMode.IsNull() {
+		*rejectionMode = shared.AiSemanticPromptGuardPluginRejectionMode(r.Config.RejectionMode.ValueString())
+	} else {
+		rejectionMode = nil
 	}
 	var rules *shared.Rules
 	if r.Config.Rules != nil {
@@ -1360,13 +1378,15 @@ func (r *PluginAiSemanticPromptGuardResourceModel) ToSharedAiSemanticPromptGuard
 		Threshold:      threshold1,
 	}
 	config := shared.AiSemanticPromptGuardPluginConfig{
-		Embeddings:         embeddings,
-		GenaiCategory:      genaiCategory,
-		LlmFormat:          llmFormat,
-		MaxRequestBodySize: maxRequestBodySize,
-		Rules:              rules,
-		Search:             search,
-		Vectordb:           vectordb,
+		ContinueOnDetection: continueOnDetection,
+		Embeddings:          embeddings,
+		GenaiCategory:       genaiCategory,
+		LlmFormat:           llmFormat,
+		MaxRequestBodySize:  maxRequestBodySize,
+		RejectionMode:       rejectionMode,
+		Rules:               rules,
+		Search:              search,
+		Vectordb:            vectordb,
 	}
 	var consumer *shared.AiSemanticPromptGuardPluginConsumer
 	if r.Consumer != nil {
